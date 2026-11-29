@@ -1,35 +1,42 @@
 {
  "version": 3,
- "generated_at": "2026-11-29T02:21:32+00:00",
- "lookback_hours": 5,
- "count": 3,
+ "generated_at": "2026-11-29T03:55:19+00:00",
+ "lookback_hours": 24,
+ "count": 12,
  "stats": {
-  "total": 3,
+  "total": 12,
   "by_tier": {
-   "critical": 3
+   "high": 10,
+   "critical": 2
   },
   "by_urgency": {
-   "P1 重点关注": 3
+   "P1 重点关注": 12
   },
   "by_category": {
+   "未知": 8,
+   "Web框架": 2,
    "Web中间件": 1,
-   "未知": 1,
-   "网络设备": 1
+   "数据库": 1
   },
   "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
- "briefing": [],
+ "briefing": [
+  "- 无在野利用及勒索软件证据，仍须按漏洞等级处置。",
+  "- 两个CVSS 10.0命令注入RCE需立即处置，优先Web中间件。",
+  "- 批量公告呈同类集中趋势：注入、遍历、认证绕过多发。",
+  "- CVE-2026-138082、CVE-2026-138005为最高优先级修复。"
+ ],
  "items": [
   {
-   "id": "CVE-2026-138090",
+   "id": "CVE-2026-138082",
    "tier": "critical",
-   "title": "Tenda AC10U ATE服务命令注入",
-   "title_zh": "Tenda AC10U ATE服务命令注入",
-   "summary_zh": "远程攻击者可向ATE服务ate_ifconfig_set传入恶意参数注入系统命令，完全控制设备",
-   "published": "2026-11-28T23:16:57.713",
+   "title": "Tenda AC10U ATE远程命令注入",
+   "title_zh": "Tenda AC10U ATE远程命令注入",
+   "summary_zh": "远程攻击者可通过ATE服务ate_ifconfig_set参数注入OS命令，完全控制设备",
+   "published": "2026-11-28T21:17:06.570",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
@@ -48,15 +55,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3"
+     "url": "https://github.com/qwq-nm/CVE/tree/dbcc7f5efc5075d62610224c1d8e6b2bb66c83d2/CVE3"
     },
     {
      "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3/poc"
+     "url": "https://vuldb.com/cve/CVE-2026-138082"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138090"
+     "url": "https://vuldb.com/submit/1069611"
     }
    ],
    "poc": [],
@@ -67,23 +74,378 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件并限制ATE/Web管理接口公网访问",
+   "action_zh": "关注Tenda固件更新，限制ATE服务及公网访问",
    "repro_worthy": "一般",
-   "repro_note": "ATE服务ate_ifconfig_set参数；需可达/bin/httpd接口",
-   "impact_scope": "路由器Web/ATE管理面，可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138090",
-   "description": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized."
+   "repro_note": "ATE服务ate_ifconfig_set入口，远程构造参数注入OS命令",
+   "impact_scope": "家用路由器，公网暴露风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138082",
+   "description": "A vulnerability has been found in Tenda AC10U 15.03.06.48_multi_TDE01. This vulnerability affects the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Such manipulation leads to os command injection. The attack can be executed remotely. The exploit has been disclosed to the public and may be used."
   },
   {
-   "id": "CVE-2026-138091",
+   "id": "CVE-2026-138005",
    "tier": "critical",
-   "title": "Tenda AC10U Telnet缺失认证",
-   "title_zh": "Tenda AC10U Telnet缺失认证",
-   "summary_zh": "远程攻击者可未授权调用/goform/telnet开启Telnet，获取设备控制权",
-   "published": "2026-11-28T23:16:57.900",
+   "title": "TEW-751DR UPnP命令注入",
+   "title_zh": "TEW-751DR UPnP命令注入",
+   "summary_zh": "远程攻击者可通过UPnP事件uri参数注入OS命令，控制路由器",
+   "published": "2026-11-28T10:17:00.010",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": 0.03253,
+   "epss_percentile": 0.89127,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://gist.github.com/qwq-nm/70b4fd27c21fd32e68f929261c01757f"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138005"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1066878"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注TRENDnet固件更新，关闭UPnP或限制访问",
+   "repro_worthy": "一般",
+   "repro_note": "UPnP GENA_notify_init入口，uri参数注入OS命令",
+   "impact_scope": "家用路由器UPnP，局域网/公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138005",
+   "description": "A vulnerability was detected in TRENDnet TEW-751DR 1.03B01. Affected by this vulnerability is the function gena.php::GENA_notify_init of the file htdocs/upnpinc/gena.php of the component UPnP Event Handler. Performing a manipulation of the argument uri results in os command injection. It is possible to initiate the attack remotely. The exploit is now public and may be used."
+  },
+  {
+   "id": "CVE-2026-138103",
+   "tier": "high",
+   "title": "magic-api 代码注入漏洞",
+   "title_zh": "magic-api 代码注入漏洞",
+   "summary_zh": "可访问接口的攻击者可能注入代码执行任意逻辑，具体影响待确认",
+   "published": "2026-11-29T02:18:08.467",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/ssssssss-team/magic-api/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/ssssssss-team/magic-api/issues/138"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138103"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注magic-api更新，限制接口访问并校验输入",
+   "repro_worthy": "一般",
+   "repro_note": "定位代码注入接口，构造可控参数触发代码执行",
+   "impact_scope": "低代码API平台，内网应用",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138103",
+   "description": "A vulnerability was detected in ssssssss-team magic-api up to 2.2.2. This issue affects the function saveFile of the file MagicResourceController.java of the component magic-api-core resource save API. The manipulation results in code injection. It is possible to launch the attack remotely. The exploit is now public and may be used. The project was informed of the problem early through an issue report but has not responded yet."
+  },
+  {
+   "id": "CVE-2026-138105",
+   "tier": "high",
+   "title": "driverClassName代码注入",
+   "title_zh": "driverClassName代码注入",
+   "summary_zh": "可控制driverClassName参数的攻击者可能注入代码，具体产品与权限待确认",
+   "published": "2026-11-29T03:17:05.210",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/ssssssss-team/magic-api/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/ssssssss-team/magic-api/issues/140"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138105"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注组件更新，限制接口访问并过滤driverClassName",
+   "repro_worthy": "一般",
+   "repro_note": "driverClassName参数入口，构造恶意驱动类触发注入",
+   "impact_scope": "未知组件，影响面待确认",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138105",
+   "description": "A vulnerability has been found in ssssssss-team magic-api 2.2.2. The affected element is an unknown function of the file /magic/web/datasource/jdbc/test of the component Datasource JDBC Test Endpoint. Such manipulation of the argument driverClassName leads to code injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet."
+  },
+  {
+   "id": "CVE-2026-138294",
+   "tier": "high",
+   "title": "GPAC httpout路径遍历",
+   "title_zh": "GPAC httpout路径遍历",
+   "summary_zh": "未授权远程攻击者可通过GET/HEAD路径穿越读取rdirs外敏感文件",
+   "published": "2026-11-28T17:16:44.200",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/gpac/gpac/blob/v26.02.0/src/filters/out_http.c#L1801-L1852"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/gpac/gpac/commit/c73275d479055ba1f6bcac62d5328c7dec5209f8"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/gpac/gpac/issues/3595"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到26.07.0，限制httpout对外访问",
+   "repro_worthy": "一般",
+   "repro_note": "未授权GET/HEAD构造../路径读取rdirs外文件",
+   "impact_scope": "媒体处理组件，可能对外服务",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138294",
+   "description": "GPAC before 26.07.0 contains a path traversal vulnerability in the httpout filter that allows unauthenticated remote attackers to read files outside the rdirs root by sending unnormalized request paths. Attackers can send GET or HEAD requests containing ../ or %2e%2e%2f sequences to read configuration files, TLS private keys, or credentials readable by the gpac process."
+  },
+  {
+   "id": "CVE-2026-138079",
+   "tier": "high",
+   "title": "TencentCloud Octop路径遍历",
+   "title_zh": "TencentCloud Octop路径遍历",
+   "summary_zh": "远程攻击者可通过path参数目录穿越读取Octop服务器文件",
+   "published": "2026-11-28T20:17:50.537",
+   "cvss": 7.4,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/TencentCloud/Octop/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/TencentCloud/Octop/commit/5670016f1259405f1ffa0876bdbf8a44190adb25"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/TencentCloud/Octop/issues/2733"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注Octop更新，限制管理端与path参数访问",
+   "repro_worthy": "一般",
+   "repro_note": "path参数构造../目录穿越读取服务器文件",
+   "impact_scope": "腾讯云Octop管理组件，内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138079",
+   "description": "A security vulnerability has been detected in TencentCloud Octop up to 1.0.3b7. Affected by this vulnerability is the function _workspace_io_path of the file src/octop/api/routers/workspace.py of the component Workspace File API. The manipulation of the argument path leads to path traversal. The attack may be initiated remotely. Upgrading to version 1.0.3b8 addresses this issue. The identifier of the patch is 5670016f1259405f1ffa0876bdbf8a44190adb25. Upgrading the affected component is advised."
+  },
+  {
+   "id": "CVE-2026-138050",
+   "tier": "high",
+   "title": "Nudr_DR ueId SQL注入",
+   "title_zh": "Nudr_DR ueId SQL注入",
+   "summary_zh": "可访问Nudr_DR接口的攻击者可通过ueId参数注入SQL，影响数据库",
+   "published": "2026-11-28T14:17:49.773",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/openairinterface/oai-cn5g-udr/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/openairinterface/oai-cn5g-udr/issues/8"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138050"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注厂商补丁，使用参数化查询并限制接口",
+   "repro_worthy": "一般",
+   "repro_note": "访问Nudr_DR接口，在ueId参数构造SQL注入",
+   "impact_scope": "5G核心网UDR组件，内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138050",
+   "description": "A weakness has been identified in OpenAirInterface oai-cn5g-udr up to 2.2.2. This vulnerability affects unknown code of the file src/udr_app/database/mysql_db.cpp of the component Nudr_DR. Executing a manipulation of the argument ueId can lead to sql injection. The attack may be launched remotely. The exploit has been made available to the public and could be used for attacks. The vendor was contacted early about this disclosure."
+  },
+  {
+   "id": "CVE-2026-138093",
+   "tier": "high",
+   "title": "yona-cms 登录接口SQL注入",
+   "title_zh": "yona-cms 登录接口SQL注入",
+   "summary_zh": "远程攻击者可通过后台登录接口SQL注入绕过认证或读取数据库",
+   "published": "2026-11-29T00:16:58.283",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/alexander-torosh/yona-cms/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/alexander-torosh/yona-cms/issues/108"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138093"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注yona-cms更新，登录参数参数化并限制访问",
+   "repro_worthy": "一般",
+   "repro_note": "后台登录loginAction入口，构造SQL注入绕过或读库",
+   "impact_scope": "小型CMS后台，公网暴露风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138093",
+   "description": "A weakness has been identified in alexander-torosh yona-cms up to 0.5.0. This issue affects the function loginAction of the file app/modules/Admin/Controller/IndexController.php of the component Admin Login Endpoint. This manipulation causes sql injection. It is possible to initiate the attack remotely."
+  },
+  {
+   "id": "CVE-2026-138077",
+   "tier": "high",
+   "title": "agentdock运行时API认证绕过",
+   "title_zh": "agentdock运行时API认证绕过",
+   "summary_zh": "远程攻击者可能未授权访问Runtime管理API，执行管理操作",
+   "published": "2026-11-28T18:17:27.610",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -99,15 +461,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/18f733ab4be59979078a45fe74420c76b5deccdb/CVE4"
+     "url": "https://github.com/uvwt/agentdock/"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138091"
+     "url": "https://github.com/uvwt/agentdock/commit/69cc02fabbd35f980d471d67306a035f9a5c9a9e"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1071535"
+     "url": "https://github.com/uvwt/agentdock/issues/257"
     }
    ],
    "poc": [],
@@ -118,47 +480,47 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级固件，禁用Telnet并限制/goform管理接口访问",
-   "repro_worthy": "值得",
-   "repro_note": "调用/goform/telnet即可；需Web管理接口可达",
-   "impact_scope": "路由器Web管理面，可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138091",
-   "description": "A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be used."
+   "action_zh": "关注agentdock更新，限制Runtime API并启用认证",
+   "repro_worthy": "一般",
+   "repro_note": "直接访问Runtime管理API，缺少认证校验",
+   "impact_scope": "运行时管理API，内网敏感",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138077",
+   "description": "A security flaw has been discovered in uvwt agentdock up to 1.1.1. This impacts the function runtimeAPIHandler of the file internal/httpx/runtime_api.go of the component Runtime Management API. Performing a manipulation results in missing authentication. The attack can be initiated remotely. The patch is named 69cc02fabbd35f980d471d67306a035f9a5c9a9e. Applying a patch is the recommended action to fix this issue."
   },
   {
-   "id": "CVE-2026-138102",
-   "tier": "critical",
-   "title": "D-Link DIR-620S诊断命令注入",
-   "title_zh": "D-Link DIR-620S诊断命令注入",
-   "summary_zh": "远程攻击者可向诊断处理程序I参数注入系统命令，完全控制路由器",
-   "published": "2026-11-29T02:18:08.273",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "id": "CVE-2026-138080",
+   "tier": "high",
+   "title": "TencentCloud Octop认证绕过",
+   "title_zh": "TencentCloud Octop认证绕过",
+   "summary_zh": "远程攻击者可能绕过Octop认证访问管理功能，具体影响待确认",
+   "published": "2026-11-28T20:17:50.740",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
+    "认证绕过",
+    "缺失认证"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "未授权访问",
    "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
+   "difficulty": "低(远程·免认证)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/MadLies/dlink-dir620s-anweb-cmdinjection"
+     "url": "https://github.com/TencentCloud/Octop/"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138102"
+     "url": "https://github.com/TencentCloud/Octop/commit/5670016f1259405f1ffa0876bdbf8a44190adb25"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1073265"
+     "url": "https://github.com/TencentCloud/Octop/issues/2732"
     }
    ],
    "poc": [],
@@ -169,75 +531,115 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级固件并关闭远程诊断/管理接口公网访问",
+   "action_zh": "关注Octop更新，限制管理端访问并启用认证",
    "repro_worthy": "一般",
-   "repro_note": "诊断处理程序anweb的I参数；需可达诊断接口",
-   "impact_scope": "路由器诊断/管理面，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138102",
-   "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used."
+   "repro_note": "定位Octop认证接口，绕过认证访问管理功能",
+   "impact_scope": "腾讯云Octop管理面，内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138080",
+   "description": "A vulnerability was detected in TencentCloud Octop up to 1.0.3b7. The exploit is now public and may be used."
+  },
+  {
+   "id": "CVE-2026-138096",
+   "tier": "high",
+   "title": "yii2-cms 身份Cookie认证绕过",
+   "title_zh": "yii2-cms 身份Cookie认证绕过",
+   "summary_zh": "远程攻击者可能伪造身份Cookie绕过后台认证，获取管理权限",
+   "published": "2026-11-29T00:16:58.660",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/weison-tech/yii2-cms/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/weison-tech/yii2-cms/issues/7"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138096"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注yii2-cms更新，校验身份Cookie并限制后台",
+   "repro_worthy": "一般",
+   "repro_note": "分析自动登录Cookie生成，伪造身份Cookie绕过认证",
+   "impact_scope": "CMS后台认证，内网/公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138096",
+   "description": "A vulnerability has been found in weison-tech yii2-cms up to 1.0.2. This affects an unknown function of the file protected/core/config/web.php of the component Admin Auto-Login Identity Cookie. The manipulation leads to improper authentication. The attack may be initiated remotely."
+  },
+  {
+   "id": "CVE-2026-138097",
+   "tier": "high",
+   "title": "yii2-cms RBAC越权漏洞",
+   "title_zh": "yii2-cms RBAC越权漏洞",
+   "summary_zh": "已登录攻击者可能利用RBAC鉴权缺失越权访问管理功能",
+   "published": "2026-11-29T01:16:57.650",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)",
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/weison-tech/yii2-cms/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/weison-tech/yii2-cms/issues/8"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138097"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "关注yii2-cms更新，强化RBAC鉴权并限制后台",
+   "repro_worthy": "一般",
+   "repro_note": "使用有效会话调用RBAC管理功能，验证越权",
+   "impact_scope": "CMS后台RBAC，内网管理面",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138097",
+   "description": "A vulnerability was found in weison-tech yii2-cms up to 1.0.2. This impacts the function isActive of the file AccessControl.php of the component RBAC Admin Module. The manipulation results in missing authorization. The attack may be launched remotely."
   }
  ],
  "media": [],
- "commits": [
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "a863cc26d3731b8a353b2a172a7568ff011fcf8d",
-   "url": "https://github.com/wireshark/wireshark/commit/a863cc26d3731b8a353b2a172a7568ff011fcf8d",
-   "title": "CAMEL: Do not treat BER OID callback data as tcap_private_t",
-   "date": "2026-11-28T21:19:22",
-   "score": 2,
-   "matched": [
-    "越界读写"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "890f485ae3ba68734d487bb6c9f099f3bfc1411e",
-   "url": "https://github.com/wireshark/wireshark/commit/890f485ae3ba68734d487bb6c9f099f3bfc1411e",
-   "title": "BTAVDTP: Check that the caller is L2CAP before using its data",
-   "date": "2026-11-28T21:19:22",
-   "score": 2,
-   "matched": [
-    "越界读写"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "2a90ccb1022d55021c0705ef099623c37ae92130",
-   "url": "https://github.com/wireshark/wireshark/commit/2a90ccb1022d55021c0705ef099623c37ae92130",
-   "title": "BLIP: Limit the decompressed data kept per connection",
-   "date": "2026-11-28T21:19:22",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "340a22df20cc290e94e9005c00db71a088f2ce27",
-   "url": "https://github.com/wireshark/wireshark/commit/340a22df20cc290e94e9005c00db71a088f2ce27",
-   "title": "VMS: Only parse two digits of hundredths of a second",
-   "date": "2026-11-28T20:22:22",
-   "score": 2,
-   "matched": [
-    "格式串"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "0cfca09cb7dca89a3a965e65e2bd7b9184deffff",
-   "url": "https://github.com/wireshark/wireshark/commit/0cfca09cb7dca89a3a965e65e2bd7b9184deffff",
-   "title": "Visual: Initialize the start time when writing",
-   "date": "2026-11-28T19:02:03",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  }
- ]
+ "commits": []
 }
