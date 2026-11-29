@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-11-28T17:40:15+00:00",
- "count": 237,
+ "updated_at": "2026-11-29T02:21:32+00:00",
+ "count": 238,
  "count_recommended": 51,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -3778,6 +3778,50 @@
    "patched": null,
    "refs": [],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-138091",
+   "title": "Tenda AC10U Telnet缺失认证",
+   "first_seen": "2026-11-29",
+   "last_seen": "2026-11-29",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-11-28",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "调用/goform/telnet即可；需Web管理接口可达",
+   "impact_scope": "路由器Web管理面，可能暴露公网",
+   "action_zh": "升级固件，禁用Telnet并限制/goform管理接口访问",
+   "summary_zh": "远程攻击者可未授权调用/goform/telnet开启Telnet，获取设备控制权",
+   "category": null,
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/18f733ab4be59979078a45fe74420c76b5deccdb/CVE4"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138091"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1071535"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138091",
    "change_note": null
   },
   {

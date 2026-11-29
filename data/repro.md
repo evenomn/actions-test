@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-11-28 17:40 UTC · 共 **237** 条(强烈推荐 51 / 值得 186)
+**更新**: 2026-11-29 02:21 UTC · 共 **238** 条(强烈推荐 51 / 值得 187)
 
 ---
 
@@ -757,6 +757,13 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### Tenda AC10U Telnet缺失认证
+[CVE-2026-138091](https://nvd.nist.gov/vuln/detail/CVE-2026-138091) | P1 重点关注 | CVSS 10.0 | 披露 2026-11-28 | 入库 2026-11-29
+远程攻击者可未授权调用/goform/telnet开启Telnet，获取设备控制权
+复现: 值得 — 调用/goform/telnet即可；需Web管理接口可达 · 影响面: 路由器Web管理面，可能暴露公网
+处置: 升级固件，禁用Telnet并限制/goform管理接口访问
+参考: [参考](https://github.com/qwq-nm/CVE/tree/18f733ab4be59979078a45fe74420c76b5deccdb/CVE4) · [参考](https://vuldb.com/cve/CVE-2026-138091) · [参考](https://vuldb.com/submit/1071535)
 
 ### TRENDnet路由器UPnP命令注入
 [CVE-2026-138004](https://nvd.nist.gov/vuln/detail/CVE-2026-138004) | P1 重点关注 | CVSS 10.0 | 披露 2026-11-27 | 入库 2026-11-28

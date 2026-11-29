@@ -1,28 +1,214 @@
 {
  "version": 3,
- "generated_at": "2026-11-28T17:40:15+00:00",
+ "generated_at": "2026-11-29T02:21:32+00:00",
  "lookback_hours": 5,
- "count": 0,
+ "count": 3,
  "stats": {
-  "total": 0,
-  "by_tier": {},
-  "by_urgency": {},
-  "by_category": {},
+  "total": 3,
+  "by_tier": {
+   "critical": 3
+  },
+  "by_urgency": {
+   "P1 重点关注": 3
+  },
+  "by_category": {
+   "Web中间件": 1,
+   "未知": 1,
+   "网络设备": 1
+  },
   "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
  "briefing": [],
- "items": [],
+ "items": [
+  {
+   "id": "CVE-2026-138090",
+   "tier": "critical",
+   "title": "Tenda AC10U ATE服务命令注入",
+   "title_zh": "Tenda AC10U ATE服务命令注入",
+   "summary_zh": "远程攻击者可向ATE服务ate_ifconfig_set传入恶意参数注入系统命令，完全控制设备",
+   "published": "2026-11-28T23:16:57.713",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/99748fed609c9e6bbf4804d809fd570caa440861/cve3/poc"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138090"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至最新固件并限制ATE/Web管理接口公网访问",
+   "repro_worthy": "一般",
+   "repro_note": "ATE服务ate_ifconfig_set参数；需可达/bin/httpd接口",
+   "impact_scope": "路由器Web/ATE管理面，可能暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138090",
+   "description": "A vulnerability was determined in Tenda AC10U 15.03.06.48. Affected by this issue is the function ate_ifconfig_set of the file /bin/httpd of the component ATE Service. Executing a manipulation can lead to os command injection. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized."
+  },
+  {
+   "id": "CVE-2026-138091",
+   "tier": "critical",
+   "title": "Tenda AC10U Telnet缺失认证",
+   "title_zh": "Tenda AC10U Telnet缺失认证",
+   "summary_zh": "远程攻击者可未授权调用/goform/telnet开启Telnet，获取设备控制权",
+   "published": "2026-11-28T23:16:57.900",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/18f733ab4be59979078a45fe74420c76b5deccdb/CVE4"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138091"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1071535"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级固件，禁用Telnet并限制/goform管理接口访问",
+   "repro_worthy": "值得",
+   "repro_note": "调用/goform/telnet即可；需Web管理接口可达",
+   "impact_scope": "路由器Web管理面，可能暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138091",
+   "description": "A vulnerability was identified in Tenda AC10U 15.03.06.48. This affects the function TendaTelnet of the file /goform/telnet of the component Web UI. The manipulation leads to missing authentication. The attack is possible to be carried out remotely. The exploit is publicly available and might be used."
+  },
+  {
+   "id": "CVE-2026-138102",
+   "tier": "critical",
+   "title": "D-Link DIR-620S诊断命令注入",
+   "title_zh": "D-Link DIR-620S诊断命令注入",
+   "summary_zh": "远程攻击者可向诊断处理程序I参数注入系统命令，完全控制路由器",
+   "published": "2026-11-29T02:18:08.273",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/MadLies/dlink-dir620s-anweb-cmdinjection"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138102"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1073265"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级固件并关闭远程诊断/管理接口公网访问",
+   "repro_worthy": "一般",
+   "repro_note": "诊断处理程序anweb的I参数；需可达诊断接口",
+   "impact_scope": "路由器诊断/管理面，常暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138102",
+   "description": "A security vulnerability has been detected in D-Link DIR-620S 4.0.2. This vulnerability affects unknown code of the file /usr/sbin/anweb of the component Diagnostic Handler. The manipulation of the argument I leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used."
+  }
+ ],
  "media": [],
  "commits": [
   {
-   "repo": "php/php-src",
-   "sha": "beed61d260d0592f16b89318944d0c2c55f6be3b",
-   "url": "https://github.com/php/php-src/commit/beed61d260d0592f16b89318944d0c2c55f6be3b",
-   "title": "streams: Heap overflow when a read filter grows the chunk size",
-   "date": "2026-11-28T16:04:00",
+   "repo": "wireshark/wireshark",
+   "sha": "a863cc26d3731b8a353b2a172a7568ff011fcf8d",
+   "url": "https://github.com/wireshark/wireshark/commit/a863cc26d3731b8a353b2a172a7568ff011fcf8d",
+   "title": "CAMEL: Do not treat BER OID callback data as tcap_private_t",
+   "date": "2026-11-28T21:19:22",
+   "score": 2,
+   "matched": [
+    "越界读写"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "wireshark/wireshark",
+   "sha": "890f485ae3ba68734d487bb6c9f099f3bfc1411e",
+   "url": "https://github.com/wireshark/wireshark/commit/890f485ae3ba68734d487bb6c9f099f3bfc1411e",
+   "title": "BTAVDTP: Check that the caller is L2CAP before using its data",
+   "date": "2026-11-28T21:19:22",
+   "score": 2,
+   "matched": [
+    "越界读写"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "wireshark/wireshark",
+   "sha": "2a90ccb1022d55021c0705ef099623c37ae92130",
+   "url": "https://github.com/wireshark/wireshark/commit/2a90ccb1022d55021c0705ef099623c37ae92130",
+   "title": "BLIP: Limit the decompressed data kept per connection",
+   "date": "2026-11-28T21:19:22",
    "score": 2,
    "matched": [
     "缓冲区溢出"
@@ -30,26 +216,26 @@
    "cve": null
   },
   {
-   "repo": "sqlite/sqlite",
-   "sha": "ca87e788aa9250e0556cf80008b547c0ffd9ad4e",
-   "url": "https://github.com/sqlite/sqlite/commit/ca87e788aa9250e0556cf80008b547c0ffd9ad4e",
-   "title": "CLI shell: have -deserialize honor the -readonly flag. [bugs:3362a0a00d|Bug report 2026-11-28T09:42:17Z].",
-   "date": "2026-11-28T14:04:54",
+   "repo": "wireshark/wireshark",
+   "sha": "340a22df20cc290e94e9005c00db71a088f2ce27",
+   "url": "https://github.com/wireshark/wireshark/commit/340a22df20cc290e94e9005c00db71a088f2ce27",
+   "title": "VMS: Only parse two digits of hundredths of a second",
+   "date": "2026-11-28T20:22:22",
    "score": 2,
    "matched": [
-    "反序列化"
+    "格式串"
    ],
    "cve": null
   },
   {
-   "repo": "php/php-src",
-   "sha": "972d6673fc25046129cdf986fcbf0e22be5412e0",
-   "url": "https://github.com/php/php-src/commit/972d6673fc25046129cdf986fcbf0e22be5412e0",
-   "title": "ext/phar: phar_archive_delref() double free on shared archive at shutdown.",
-   "date": "2026-11-28T08:59:25",
+   "repo": "wireshark/wireshark",
+   "sha": "0cfca09cb7dca89a3a965e65e2bd7b9184deffff",
+   "url": "https://github.com/wireshark/wireshark/commit/0cfca09cb7dca89a3a965e65e2bd7b9184deffff",
+   "title": "Visual: Initialize the start time when writing",
+   "date": "2026-11-28T19:02:03",
    "score": 2,
    "matched": [
-    "类型混淆/double free"
+    "未初始化/内存破坏"
    ],
    "cve": null
   }
