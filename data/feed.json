@@ -1,69 +1,54 @@
 {
  "version": 3,
- "generated_at": "2026-11-30T04:29:46+00:00",
- "lookback_hours": 24,
- "count": 35,
+ "generated_at": "2026-11-30T10:00:23+00:00",
+ "lookback_hours": 5,
+ "count": 5,
  "stats": {
-  "total": 35,
+  "total": 5,
   "by_tier": {
-   "critical": 23,
-   "high": 12
+   "critical": 5
   },
   "by_urgency": {
-   "P1 重点关注": 34,
-   "P2 保持关注": 1
+   "P1 重点关注": 5
   },
   "by_category": {
-   "网络设备": 18,
-   "未知": 16,
-   "Web中间件": 1
+   "未知": 2,
+   "容器/虚拟化": 1,
+   "操作系统": 1,
+   "网络设备": 1
   },
   "kev": 0,
-  "with_poc": 1,
+  "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
- "briefing": [
-  "- 网络设备命令注入RCE集中披露，多个CVSS 9.9-10.0，呈批量公告趋势。",
-  "- 立即处置CVE-2026-138165：CVSS 10.0、已有POC。",
-  "- 其余多个10.0网络设备RCE暂无POC，仍应排查暴露面并尽快修补。",
-  "- 清单未见KEV/勒索软件标记，暂未证实在野利用；关注POC扩散。"
- ],
+ "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-138166",
-   "tier": "high",
-   "title": "SpringCloud平台 密钥管理缺陷",
-   "title_zh": "SpringCloud平台 密钥管理缺陷",
-   "summary_zh": "wxiaoqi平台远程攻击者可能利用密钥管理缺陷绕过加密或认证，导致数据安全受损",
-   "published": "2026-11-29T05:18:09.797",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-   "epss": 0.00505,
-   "epss_percentile": 0.36302,
+   "id": "CVE-2026-115625",
+   "tier": "critical",
+   "title": "OpenMeetings 路径遍历读任意文件",
+   "title_zh": "OpenMeetings 路径遍历读任意文件",
+   "summary_zh": "持有SOAP接口权限的攻击者可将用户pictureUri设为相对路径，遍历读取服务端任意文件。",
+   "published": "2026-11-30T08:17:55.723",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
    "cwe_labels": [
-    "CWE-320",
-    "CWE-321"
+    "路径遍历"
    ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "vuln_class": "任意文件读写",
+   "fame_term": "apache",
+   "difficulty": null,
    "products": [],
-   "affected": null,
+   "affected": "Apache(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/wxiaoqi/Spring-Cloud-Platform/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/wxiaoqi/Spring-Cloud-Platform/issues/63"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138166"
+     "url": "https://lists.apache.org/thread.html/svooszhxkkpt1nzklnz0ch04cmjv14mf"
     }
    ],
    "poc": [],
@@ -72,698 +57,32 @@
    "kev": false,
    "kev_due": null,
    "ransomware": false,
-   "keyword_hit": "spring",
-   "urgency": "P1 重点关注",
-   "action_zh": "关注厂商修复；轮换弱密钥并限制平台暴露",
-   "repro_worthy": "一般",
-   "repro_note": "审计密钥生成/存储逻辑，验证弱密钥能否预测或复用",
-   "impact_scope": "Java云平台，内网部署常见",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138166",
-   "description": "A vulnerability has been found in wxiaoqi Spring-Cloud-Platform up to 3.0. The exploit has been disclosed to the public and may be used."
-  },
-  {
-   "id": "CVE-2026-138165",
-   "tier": "critical",
-   "title": "D-Link R15 上传命令注入",
-   "title_zh": "D-Link R15 上传命令注入",
-   "summary_zh": "远程攻击者向/flupl/nodered上传接口的filename参数注入系统命令，可执行任意命令",
-   "published": "2026-11-29T05:18:07.430",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": 0.02517,
-   "epss_percentile": 0.85569,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/nenghun/Hacker/tree/main/R15_nb_rce"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138165"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1062797"
-    }
-   ],
-   "poc": [
-    {
-     "url": "https://github.com/nenghun/Hacker",
-     "label": "Exploit-Index nenghun/Hacker(未验证)(仅README)"
-    }
-   ],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
+   "action_zh": "升级至修复版本；收敛SOAP接口权限与文件访问范围",
    "repro_worthy": "一般",
-   "repro_note": "经/flupl/nodered上传接口向filename注入命令，需可访问管理面",
-   "impact_scope": "SOHO路由器，管理面暴露时风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138165",
-   "description": "A flaw has been found in D-Link R15 up to 1.22. Affected is an unknown function of the file /flupl/nodered of the component Upload Handler. Executing a manipulation of the argument filename can lead to os command injection. The attack may be performed from remote. The exploit has been published and may be used."
+   "repro_note": "需SOAP级权限，将pictureUri设为相对路径触发遍历",
+   "impact_scope": "内网会议协作系统，暴露面较低",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115625",
+   "description": "Relative path traversal vulnerability in Apache OpenMeetings, Apache OpenMeetings. Prerequisite: Attacker got SOAP level access and set pictureUri of any user to be relative path to desired resource."
   },
   {
-   "id": "CVE-2026-138199",
+   "id": "CVE-2026-138392",
    "tier": "critical",
-   "title": "DIR-629 DHCP命令注入",
-   "title_zh": "DIR-629 DHCP命令注入",
-   "summary_zh": "远程攻击者经DHCP服务domain参数注入系统命令，可能以高权限执行任意命令",
-   "published": "2026-11-29T06:17:52.367",
+   "title": "Tenda CP3 Pro 命令注入可RCE",
+   "title_zh": "Tenda CP3 Pro 命令注入可RCE",
+   "summary_zh": "远程攻击者通过Kylin中OnConfigNetwork参数注入系统命令，可远程执行代码控制设备。",
+   "published": "2026-11-30T07:16:46.450",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": 0.01874,
-   "epss_percentile": 0.79961,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://gist.github.com/H3rmesk1t/145154c032b4f057e9b804d3a83492c3"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138199"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1069937"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "经DHCP配置的domain参数注入命令，需访问管理/配置接口",
-   "impact_scope": "家用路由器，内网管理面可触达",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138199",
-   "description": "A vulnerability was found in D-Link DIR-629 1.03.B01 CN. This affects the function dhcps4start of the file /etc/services/DHCPS/dhcpserver.php of the component DHCP Server. The manipulation of the argument domain results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138201",
-   "tier": "critical",
-   "title": "DIR-629 NTP命令注入",
-   "title_zh": "DIR-629 NTP命令注入",
-   "summary_zh": "远程攻击者经NTP时间服务的server参数注入系统命令，可能完全控制设备",
-   "published": "2026-11-29T07:17:59.133",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": 0.01838,
-   "epss_percentile": 0.79521,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://gist.github.com/H3rmesk1t/08e501d86a84b34df5037ad7aa24df0f"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138201"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1069944"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "经NTP配置server参数注入命令，需可访问管理接口",
-   "impact_scope": "家用路由器，内网管理面可触达",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138201",
-   "description": "A vulnerability was identified in D-Link DIR-629 1.03.B01_CN. Affected is an unknown function of the file /etc/services/DEVICE.TIME.php of the component NTP Time Service. Such manipulation of the argument server leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used."
-  },
-  {
-   "id": "CVE-2026-138227",
-   "tier": "critical",
-   "title": "D-Link R95 时间设置命令注入",
-   "title_zh": "D-Link R95 时间设置命令注入",
-   "summary_zh": "远程攻击者经DHMAPI的TZLocation参数注入系统命令，可能控制路由器",
-   "published": "2026-11-29T14:17:01.897",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-R95A1"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138227"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074376"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "调用SetTimeSettings时向TZLocation注入命令，需访问管理接口",
-   "impact_scope": "SOHO路由器，管理面暴露时风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138227",
-   "description": "A vulnerability was found in D-Link R95 1.04B04Beta. This affects the function SetTimeSettings of the file /bin/ssi of the component DHMAPI. Performing a manipulation of the argument TZLocation results in os command injection. Remote exploitation of the attack is possible. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138279",
-   "tier": "critical",
-   "title": "DIR-X1860Z telnet命令注入",
-   "title_zh": "DIR-X1860Z telnet命令注入",
-   "summary_zh": "远程攻击者经cgi-bin/telnet的x参数注入系统命令，可能获取设备控制权",
-   "published": "2026-11-29T15:16:58.010",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-DIR-X1860Z"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138279"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074426"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "访问/www/cgi-bin/telnet并向x参数注入命令，需管理面可达",
-   "impact_scope": "SOHO路由器，管理面暴露时风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138279",
-   "description": "A vulnerability has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. Affected is an unknown function of the file /www/cgi-bin/telnet. The manipulation of the argument x leads to os command injection. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used."
-  },
-  {
-   "id": "CVE-2026-138287",
-   "tier": "critical",
-   "title": "DSL-2640B 端口映射命令注入",
-   "title_zh": "DSL-2640B 端口映射命令注入",
-   "summary_zh": "远程攻击者经portmapcfg.cmd的pmapCfgName参数注入命令，可执行任意系统命令",
-   "published": "2026-11-29T17:17:28.297",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/dujiaode/DSL2640B/tree/main/01-portmapcfg-pmapcfgname-cmd-injection"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138287"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074577"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "调用cgiPortMapQrySwitch时向pmapCfgName注入命令",
-   "impact_scope": "家用路由器/调制解调器，管理面暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138287",
-   "description": "A flaw has been found in D-Link DSL-2640B 3.0.6.0.41. The impacted element is the function cgiPortMapQrySwitch of the file portmapcfg.cmd of the component Endpoint. This manipulation of the argument pmapCfgName causes os command injection. The attack can be initiated remotely. The exploit has been published and may be used."
-  },
-  {
-   "id": "CVE-2026-138288",
-   "tier": "critical",
-   "title": "DSL-2640B WAN配置命令注入",
-   "title_zh": "DSL-2640B WAN配置命令注入",
-   "summary_zh": "远程攻击者经/wancfg.cmd的ifname参数注入系统命令，可能控制设备",
-   "published": "2026-11-29T17:17:28.480",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/dujiaode/DSL2640B/tree/main/02-wancfg-ifname-cmd-injection"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138288"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074580"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "调用cgiWanCfg时向ifname参数注入命令，需管理接口可达",
-   "impact_scope": "家用路由器/调制解调器，管理面暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138288",
-   "description": "A vulnerability has been found in D-Link DSL-2640B 3.0.6.0.41. This affects the function cgiWanCfg of the file /wancfg.cmd. Such manipulation of the argument ifname leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used."
-  },
-  {
-   "id": "CVE-2026-138355",
-   "tier": "critical",
-   "title": "D-Link R95 PPPoE命令注入",
-   "title_zh": "D-Link R95 PPPoE命令注入",
-   "summary_zh": "远程攻击者经SetTriggerPPPoEValidate的Username参数注入命令，可能控制路由器",
-   "published": "2026-11-30T01:17:04.677",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-R95A1"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138355"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074377"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "调用DHMAPI SOAP接口向Username注入命令，需管理面可达",
-   "impact_scope": "SOHO路由器，管理面暴露时风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138355",
-   "description": "A vulnerability has been found in D-Link R95 1.04B04Beta. This impacts the function SetTriggerPPPoEValidate of the file /bin/ssi of the component DHMAPI SOAP Handler. The manipulation of the argument Username leads to os command injection. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may be used."
-  },
-  {
-   "id": "CVE-2026-138289",
-   "tier": "critical",
-   "title": "DSL-2640B DMZ主机命令注入",
-   "title_zh": "DSL-2640B DMZ主机命令注入",
-   "summary_zh": "远程攻击者经DMZ主机address参数注入系统命令，可能完全控制设备",
-   "published": "2026-11-29T17:17:28.667",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/dujiaode/DSL2640B/tree/main/03-scdmz-dmz-address-cmd-injection"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138289"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074581"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "调用setDmzHost时向address参数注入命令，需管理接口可达",
-   "impact_scope": "家用路由器/调制解调器，管理面暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138289",
-   "description": "A vulnerability was found in D-Link DSL-2640B 3.0.6.0.41. This impacts the function SecCfgMngr::setDmzHost of the component DMZ Host Handler. Performing a manipulation of the argument address results in os command injection. The attack may be initiated remotely. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138357",
-   "tier": "critical",
-   "title": "DMS-3130 SSL导入命令注入",
-   "title_zh": "DMS-3130 SSL导入命令注入",
-   "summary_zh": "远程攻击者经SSL证书导入的file_name参数注入命令，可能控制DMS/DXS交换机",
-   "published": "2026-11-30T02:17:48.933",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138357"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075832"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "经SSL证书导入端点向file_name注入命令，通常需管理权限",
-   "impact_scope": "企业交换机，管理面暴露风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138357",
-   "description": "A vulnerability was determined in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this vulnerability is an unknown functionality of the file 898_ssl_global.lua of the component SSL Certificate Import Endpoint. This manipulation of the argument file_name causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized."
-  },
-  {
-   "id": "CVE-2026-138358",
-   "tier": "critical",
-   "title": "DMS-3130 配置文件名命令注入",
-   "title_zh": "DMS-3130 配置文件名命令注入",
-   "summary_zh": "远程攻击者经Nuclias配置文件名参数注入命令，可能控制DMS/DXS交换机",
-   "published": "2026-11-30T02:17:49.133",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138358"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075833"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "向nuclias_manager_profile_src_file_name注入命令，需管理面",
-   "impact_scope": "企业交换机，管理面暴露风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138358",
-   "description": "A vulnerability was identified in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected by this issue is the function http_import_nuclias_manager_profile of the file 464_Nuclias_Manager_Settings.lua of the component Nuclias Manager Profile Import. Such manipulation of the argument nuclias_manager_profile_src_file_name leads to os command injection. It is possible to launch the attack remotely. The exploit is publicly available and might be used."
-  },
-  {
-   "id": "CVE-2026-138332",
-   "tier": "high",
-   "title": "OpenAgents 代码注入缺陷",
-   "title_zh": "OpenAgents 代码注入缺陷",
-   "summary_zh": "攻击者可能通过可控输入触发代码注入，导致代理执行环境被控制，入口未明",
-   "published": "2026-11-29T23:17:01.340",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
     "注入",
-    "代码注入(RCE)"
+    "命令注入"
    ],
    "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/xlang-ai/OpenAgents/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/xlang-ai/OpenAgents/issues/164"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/xlang-ai/OpenAgents/pull/167"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "关注上游修复；隔离运行环境并限制不可信输入",
-   "repro_worthy": "一般",
-   "repro_note": "审计输入到代码执行路径，构造可控输入在隔离环境验证",
-   "impact_scope": "AI代理运行环境，可能影响宿主",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138332",
-   "description": "A weakness has been identified in xlang-ai OpenAgents up to ff2e46440699af1324eb25655b622c4a131265bb. Executing a manipulation can lead to code injection."
-  },
-  {
-   "id": "CVE-2015-20131",
-   "tier": "high",
-   "title": "D-Link路由器未授权TFTP泄凭据",
-   "title_zh": "D-Link路由器未授权TFTP泄凭据",
-   "summary_zh": "未授权攻击者请求tftpd_ready.txt启动TFTP服务，下载cfg.txt获取明文管理员凭据并接管路由器。",
-   "published": "2026-11-29T16:17:50.200",
-   "cvss": 7.1,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(需相邻网络·免认证)",
-   "products": [],
-   "affected": "D-Link(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/darkarnium/secpub/tree/master/Vulnerabilities/Multivendor/ncc2"
-    },
-    {
-     "label": "参考",
-     "url": "https://legacyfiles.us.dlink.com/DIR-820L/DIR-820L_END_OF_SUPPORT_NOTICE.pdf"
-    },
-    {
-     "label": "参考",
-     "url": "https://legacyfiles.us.dlink.com/DIR-820L/REVA/FIRMWARE/DIR-820L_REVA_FIRMWARE_1.06B02.ZIP"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至1.06B02/2.03B01或更高；临时关闭TFTP并限制管理面",
-   "repro_worthy": "值得",
-   "repro_note": "请求tftpd_ready.txt启动TFTP，再下载/var/tmp/cfg.txt读取凭据",
-   "impact_scope": "家用/小型路由器，公网暴露风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2015-20131",
-   "description": "D-Link DIR-820L rev A before 1.06B02 and rev B before 2.03B01 contain a missing authentication vulnerability in the ncc2 tftpd_ready hook that lets unauthenticated attackers start a TFTP server. Attackers can request tftpd_ready.txt over HTTP, then download /var/tmp/cfg.txt via TFTP to obtain plaintext admin credentials and gain router control."
-  },
-  {
-   "id": "CVE-2026-138445",
-   "tier": "critical",
-   "title": "Umami Reports接口SQL注入",
-   "title_zh": "Umami Reports接口SQL注入",
-   "summary_zh": "持有分享令牌或已认证用户向/api/reports/的prefix注入SQL，可越权读改数据",
-   "published": "2026-11-29T23:17:01.870",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -772,15 +91,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/umami-software/umami"
+     "url": "https://vuldb.com/cve/CVE-2026-138392"
     },
     {
      "label": "参考",
-     "url": "https://github.com/umami-software/umami/blob/d3c62a805beda8643cb468924dda38617fb4c286/src/lib/params.ts#L84-L91"
+     "url": "https://vuldb.com/submit/1078323"
     },
     {
      "label": "参考",
-     "url": "https://github.com/umami-software/umami/blob/d3c62a805beda8643cb468924dda38617fb4c286/src/lib/prisma.ts#L194"
+     "url": "https://vuldb.com/vuln/445195"
     }
    ],
    "poc": [],
@@ -791,82 +110,81 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至3.5.0之后版本；限制分享令牌与报表接口",
+   "action_zh": "升级CP3 Pro固件至修复版本；隔离摄像头管理网段",
    "repro_worthy": "一般",
-   "repro_note": "登录或持分享令牌，在Reports filters.prefix注入SQL",
-   "impact_scope": "Web分析平台，存在跨站点数据泄露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138445",
-   "description": "Umami through 3.5.0 contains an sql injection vulnerability that allows share token holders or authenticated users to inject SQL by supplying a crafted prefix field in Reports API object filters. Attackers can send crafted filters to /api/reports/ endpoints, which getFilterQuery concatenates unquoted into Postgres WHERE clauses, to read or modify data beyond the requested website."
+   "repro_note": "请求Kylin内OnConfigNetwork对应接口，向参数注入命令",
+   "impact_scope": "IoT摄像头固件，多在监控内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138392",
+   "description": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely."
   },
   {
-   "id": "CVE-2026-138354",
+   "id": "CVE-2026-138407",
    "tier": "critical",
-   "title": "Tenda AC6 配置值栈溢出",
-   "title_zh": "Tenda AC6 配置值栈溢出",
-   "summary_zh": "远程攻击者向配置管理接口的Value传入超长字符串，触发栈溢出，可能执行代码",
-   "published": "2026-11-30T01:17:04.463",
-   "cvss": 9.9,
+   "title": "未明组件 认证绕过 CVSS10.0",
+   "title_zh": "未明组件 认证绕过 CVSS10.0",
+   "summary_zh": "攻击者构造特定请求造成身份认证不当，可绕过认证获得系统访问权限。",
+   "published": "2026-11-30T09:17:23.320",
+   "cvss": 10.0,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://gist.github.com/raghav20232023/5b4cc45af31cd12fc10afd0a6fca4660"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-138407"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1063785"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "尽快确认受影响产品并升级；临时收紧访问控制",
+   "repro_worthy": "一般",
+   "repro_note": "针对认证处理入口构造请求绕过后台校验",
+   "impact_scope": "产品未明，影响面待评估",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138407",
+   "description": "A vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. This issue affects some unknown processing of the component Router Management Console. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+  },
+  {
+   "id": "CVE-2026-138391",
+   "tier": "critical",
+   "title": "D-Link DI-8100 远程堆溢出",
+   "title_zh": "D-Link DI-8100 远程堆溢出",
+   "summary_zh": "远程攻击者向jhttpd的httpd_do_recv发送特制请求触发堆溢出,可致设备崩溃或被完全控制",
+   "published": "2026-11-30T06:17:25.487",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
     "内存破坏",
-    "栈溢出"
+    "堆溢出"
    ],
    "vuln_class": null,
    "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://gist.github.com/aaaakkun/a93cfdcfd1fd89d980a0fe907a49a5ce"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138354"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1069923"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "经httpd配置管理接口向Value传超长字符串触发溢出",
-   "impact_scope": "家用路由器，管理面暴露时风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138354",
-   "description": "A flaw has been found in Tenda AC6 15.03.05.19. This affects the function GetValue in the library libCfm.so of the file /bin/httpd of the component Configuration Management. Executing a manipulation of the argument Value as part of String can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been published and may be used."
-  },
-  {
-   "id": "CVE-2026-138218",
-   "tier": "high",
-   "title": "Stock管理系统 订单SQL注入",
-   "title_zh": "Stock管理系统 订单SQL注入",
-   "summary_zh": "远程攻击者操纵/orders.php的i参数注入SQL，可读取或篡改订单库存数据",
-   "published": "2026-11-29T11:16:59.473",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "注入",
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
    "affected": null,
@@ -874,15 +192,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/bw2912/submit/issues/2"
+     "url": "https://c0bn2osv604.feishu.cn/wiki/HEKQwg5ueixsoGkwhrQcC3xZnuf?from=from_copylink"
     },
     {
      "label": "参考",
-     "url": "https://itsourcecode.com/"
+     "url": "https://vuldb.com/cve/CVE-2026-138391"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138218"
+     "url": "https://vuldb.com/submit/1078090"
     }
    ],
    "poc": [],
@@ -893,833 +211,28 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "关注厂商修复；过滤i参数并限制后台暴露",
-   "repro_worthy": "一般",
-   "repro_note": "访问/orders.php?o=editOrd并操纵i参数进行SQL注入",
-   "impact_scope": "库存管理系统，后台暴露可致数据泄露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138218",
-   "description": "A vulnerability was found in itsourcecode Stock Management System 1.0. This issue affects some unknown processing of the file /orders.php?o=editOrd. The manipulation of the argument i results in sql injection. The attack can be executed remotely. The exploit has been made public and could be used."
+   "action_zh": "跟进厂商固件更新;将HTTP管理接口限制在内网,禁止公网暴露",
+   "repro_worthy": "值得",
+   "repro_note": "入口为jhttpd的httpd_do_recv收包逻辑,发送超长请求即可触发堆溢出",
+   "impact_scope": "SOHO路由器,常暴露于公网边界",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391",
+   "description": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used."
   },
   {
-   "id": "CVE-2026-138219",
-   "tier": "high",
-   "title": "Stock管理系统 登录SQL注入",
-   "title_zh": "Stock管理系统 登录SQL注入",
-   "summary_zh": "远程攻击者向登录表单Username注入SQL，可能绕过认证或读取数据库",
-   "published": "2026-11-29T12:17:06.263",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "注入",
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/bw2912/submit/issues/3"
-    },
-    {
-     "label": "参考",
-     "url": "https://itsourcecode.com/"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138219"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "关注厂商修复；过滤Username参数并限制登录面暴露",
-   "repro_worthy": "一般",
-   "repro_note": "向index.php登录表单Username参数注入SQL验证绕过",
-   "impact_scope": "库存管理系统，登录面暴露风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138219",
-   "description": "A vulnerability was determined in itsourcecode Stock Management System 1.0. Impacted is an unknown function of the file index.php of the component Login Form. This manipulation of the argument Username causes sql injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized."
-  },
-  {
-   "id": "CVE-2026-138335",
-   "tier": "high",
-   "title": "imagor 文件存储路径遍历",
-   "title_zh": "imagor 文件存储路径遍历",
-   "summary_zh": "远程攻击者操控存储路径穿越目录，读取或写入非预期文件，泄露敏感数据",
-   "published": "2026-11-30T00:18:00.197",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "路径遍历/任意文件读取"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/cshum/imagor/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/cshum/imagor/commit/ee774fc7cab381b21f75055686489046741fa3a7"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/cshum/imagor/issues/857"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级到1.9.13；限制文件存储路径访问",
-   "repro_worthy": "一般",
-   "repro_note": "使用filestorage时向Path传入../序列穿越目录，需可访问服务",
-   "impact_scope": "图像处理服务，可能读取宿主文件",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138335",
-   "description": "A flaw has been found in cshum imagor up to 1.9.12. Affected is the function Path of the file storage/filestorage/filestorage.go. This manipulation causes path traversal. The attack is possible to be carried out remotely. Upgrading to version 1.9.13 is able to address this issue. Patch name: ee774fc7cab381b21f75055686489046741fa3a7. The affected component should be upgraded."
-  },
-  {
-   "id": "CVE-2026-138280",
+   "id": "CVE-2026-127148",
    "tier": "critical",
-   "title": "Tenda FH1201 登录认证绕过",
-   "title_zh": "Tenda FH1201 登录认证绕过",
-   "summary_zh": "远程攻击者经/login.asp的authSecurityHandler绕过认证，可能接管路由器后台",
-   "published": "2026-11-29T15:16:58.200",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/dujiaode/FH1201_CVE/tree/main/01-auth-bypass-login-asp"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138280"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074567"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "未见官方修复信息，限制管理面暴露并关注固件更新",
-   "repro_worthy": "一般",
-   "repro_note": "访问/login.asp并构造认证请求绕过authSecurityHandler校验",
-   "impact_scope": "家用路由器，管理面暴露可被接管",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138280",
-   "description": "A vulnerability was found in Tenda FH1201 1.2.0.19(946). Affected by this vulnerability is the function authSecurityHandler of the file /login.asp. The manipulation results in improper authentication. The attack may be launched remotely. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138286",
-   "tier": "critical",
-   "title": "AutoCua 认证绕过缺陷",
-   "title_zh": "AutoCua 认证绕过缺陷",
-   "summary_zh": "远程攻击者可能利用认证处理不当绕过访问控制，控制计算机代理，入口未明",
-   "published": "2026-11-29T17:17:27.180",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/ComputerUseAgent/AutoCua/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ComputerUseAgent/AutoCua/commit/c3191faadf0922f0a446196a0f4aec6877431a6f"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ComputerUseAgent/AutoCua/issues/85"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "关注厂商修复；限制服务暴露并强化认证校验",
-   "repro_worthy": "一般",
-   "repro_note": "审计认证逻辑定位绕过点，构造未授权请求验证",
-   "impact_scope": "计算机代理服务，暴露可被接管",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138286",
-   "description": "A vulnerability was detected in ComputerUseAgent AutoCua up to 0.1.9. The manipulation results in improper authentication."
-  },
-  {
-   "id": "CVE-2017-20292",
-   "tier": "critical",
-   "title": "Cerio DT-300N默认口令接管",
-   "title_zh": "Cerio DT-300N默认口令接管",
-   "summary_zh": "未授权攻击者可用硬编码operator账号默认密码1234登录Web管理面，调用Save.cgi控制设备。",
-   "published": "2026-11-29T16:17:51.280",
+   "title": "CODESYS 运行时未授权越界写RCE",
+   "title_zh": "CODESYS 运行时未授权越界写RCE",
+   "summary_zh": "未认证远程攻击者向在线服务端口发送特制报文触发越界写,可在目标设备执行任意代码",
+   "published": "2026-11-30T09:17:19.433",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "默认凭据"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://download.cerio.cc/user_download/fw/indoor/DT-300N/3.0/Cerio_DT-300N_OS30_firmware_v1.1.12.zip"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.exploit-db.com/exploits/42079"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/cerio-dt-300n-cenos-3.0-firmware-through-1.1.12-default-operator-credentials"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "核查厂商修复版本并升级；临时禁用operator账号并限制管理面访问",
-   "repro_worthy": "一般",
-   "repro_note": "Web管理面使用operator/1234登录，访问Save.cgi；需管理面可达",
-   "impact_scope": "小型路由器Web管理面，暴露风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2017-20292",
-   "description": "Cerio DT-300N CenOS 3.0 firmware through 1.1.12 contains an undocumented operator web account with hard-coded default password 1234 that allows unauthenticated attackers to log in. Attackers can authenticate to the web management interface as operator and reach functions including Save.cgi to gain control of the device."
-  },
-  {
-   "id": "CVE-2026-138356",
-   "tier": "critical",
-   "title": "D-Link交换机命令注入RCE",
-   "title_zh": "D-Link交换机命令注入RCE",
-   "summary_zh": "远程攻击者可通过369_copyfile.lua的http_src_file参数注入系统命令，执行任意代码控制交换机。",
-   "published": "2026-11-30T02:17:48.737",
-   "cvss": 9.1,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "中(远程·需高权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-DMS_DXS-3130"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138356"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075827"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复版本；临时限制Web管理面并过滤http_src_file参数",
-   "repro_worthy": "一般",
-   "repro_note": "访问369_copyfile.lua对应接口，控制http_src_file参数注入命令；需Web管理面可达",
-   "impact_scope": "企业交换机Web管理面，内网横向风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138356",
-   "description": "A vulnerability was found in D-Link DMS-3130 and DXS-3130 1.20.P006. Affected is an unknown function of the file application/webroot/lua/DataStore/369_copyfile.lua. The manipulation of the argument http_src_file results in os command injection. The attack may be performed from remote. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138278",
-   "tier": "critical",
-   "title": "DIR-X1860Z栈溢出RCE",
-   "title_zh": "DIR-X1860Z栈溢出RCE",
-   "summary_zh": "远程攻击者可通过routerd处理key_index参数触发栈缓冲区溢出，可能导致任意代码执行或设备崩溃。",
-   "published": "2026-11-29T15:16:56.913",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-DIR-X1860Z"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138278"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1074425"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复版本；临时限制管理接口并过滤key_index参数",
-   "repro_worthy": "值得",
-   "repro_note": "向routerd的key_index参数发送超长输入触发栈溢出；需管理/服务接口可达",
-   "impact_scope": "SOHO路由器，公网边界暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138278",
-   "description": "A flaw has been found in D-Link DIR-X1860Z 1.0.7.260821.161908. This impacts the function hexString2bin of the file liblubus.so of the component routerd. Executing a manipulation of the argument key_index can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used."
-  },
-  {
-   "id": "CVE-2026-138361",
-   "tier": "critical",
-   "title": "D-Link R18 未授权 内存破坏",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-30T03:17:28.590",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-R18A1"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138361"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075852"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138361",
-   "description": "A security vulnerability has been detected in D-Link R18 1.20.B01. This issue affects the function is_session_valid of the file /bin/httpd of the component DHMAPI. The manipulation of the argument API-AUTH leads to stack-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used."
-  },
-  {
-   "id": "CVE-2026-138362",
-   "tier": "critical",
-   "title": "D-Link R18 A1 未授权 内存破坏",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-30T03:17:28.790",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jiangnandiyishenqin/D-link-R18A1"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138362"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075854"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138362",
-   "description": "A vulnerability was detected in D-Link R18 A1 1.20.B01. Impacted is the function GetDeviceSettings of the component httpd. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit is now public and may be used."
-  },
-  {
-   "id": "CVE-2026-138365",
-   "tier": "critical",
-   "title": "D-Link R18 A1 未授权 内存破坏",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-30T04:17:15.837",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/FoundTL/D-LINK-R18A1-FW120B01-"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138365"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075954"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138365",
-   "description": "A vulnerability was found in D-Link R18 A1 1.20.B01. This affects the function is_session_valid of the file /bin/httpd. Performing a manipulation results in stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-138366",
-   "tier": "critical",
-   "title": "D-Link R18 A1 未授权 内存破坏",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-30T04:17:16.037",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/FoundTL/D-LINK-R18A1-FW120B01-"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138366"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075955"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138366",
-   "description": "A vulnerability was determined in D-Link R18 A1 1.20.B01. This impacts the function GetDeviceSettings_put of the component httpd. Executing a manipulation of the argument Target can lead to stack-based buffer overflow. The attack may be performed from remote. The exploit has been publicly disclosed and may be utilized."
-  },
-  {
-   "id": "CVE-2026-138444",
-   "tier": "high",
-   "title": "CHGNet模型反序列化RCE",
-   "title_zh": "CHGNet模型反序列化RCE",
-   "summary_zh": "攻击者可构造恶意.pth.tar模型，经CHGNet.from_file加载触发反序列化并以当前用户权限执行代码。",
-   "published": "2026-11-29T23:17:01.717",
-   "cvss": 7.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·免认证·需用户交互)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/CederGroupHub/chgnet"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/CederGroupHub/chgnet/blob/8d04abc467630b30cd8349c2fe12eeab10f62171/chgnet/model/model.py#L686"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/CederGroupHub/chgnet/commit/5403c44c6c1ac053010252988da77dc14e7c811c"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "使用weights_only=True加载模型；仅加载可信模型并关注修复版本",
-   "repro_worthy": "一般",
-   "repro_note": "调用CHGNet.from_file加载恶意.pth.tar，触发torch.load反序列化",
-   "impact_scope": "AI模型加载环境，供应链风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138444",
-   "description": "CHGNet through 0.4.2 contains an insecure deserialization vulnerability that allows attackers to execute code because CHGNet.from_file() calls torch.load() with weights_only=False. Attackers can supply a crafted .pth.tar model file containing a pickle __reduce__ gadget to execute code with the privileges of the user loading it."
-  },
-  {
-   "id": "CVE-2026-138306",
-   "tier": "high",
-   "title": "插件安装Add接口认证绕过",
-   "title_zh": "插件安装Add接口认证绕过",
-   "summary_zh": "攻击者可绕过插件安装Add功能认证，未授权新增插件，可能导致恶意插件落地或权限扩大。",
-   "published": "2026-11-29T19:17:01.397",
-   "cvss": 7.3,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过",
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/youzan/zan-proxy/issues/153"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138306"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1075366"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本；限制插件安装Add接口访问并校验请求鉴权",
-   "repro_worthy": "一般",
-   "repro_note": "访问插件安装Add接口，构造缺失认证的安装请求；需可访问管理端",
-   "impact_scope": "插件安装管理接口，后台风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138306",
-   "description": "A flaw has been found in Youzan ZanProxy up to 5.1.0. This vulnerability affects the function Add of the file src/core/manager/controller/plugin.ts of the component Plugin Installation. This manipulation of the argument registry causes missing authentication. It is possible to initiate the attack remotely. The exploit has been published and may be used. The project was informed of the problem early through an issue report but has not responded yet."
-  },
-  {
-   "id": "CVE-2026-138374",
-   "tier": "high",
-   "title": "AsyncSSH代理命令参数注入",
-   "title_zh": "AsyncSSH代理命令参数注入",
-   "summary_zh": "攻击者可控主机名或用户名经%h/%n/%r拼入ProxyCommand，注入参数调用本地代理程序。",
-   "published": "2026-11-29T14:17:03.563",
-   "cvss": 7.5,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "参数拼接注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": null,
-   "difficulty": "中(远程·利用条件苛刻·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/ronf/asyncssh/blob/v2.24.1/asyncssh/config.py#L148-L152"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ronf/asyncssh/blob/v2.24.2/docs/changes.rst"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ronf/asyncssh/commit/43dfcb81b86d29b605873f7c77df06f9e9920ce1"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至2.24.2或更高；对ProxyCommand变量严格引用和校验",
-   "repro_worthy": "一般",
-   "repro_note": "配置含%h/%n/%r的ProxyCommand，使用含空格或引号的主机/用户名触发",
-   "impact_scope": "SSH客户端代理场景，运维终端",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138374",
-   "description": "AsyncSSH 2.7.0 before 2.24.2 contains an argument injection vulnerability that allows attackers supplying host or user names to add arguments to the local proxy program by embedding whitespace or quote characters substituted into %h, %n or %r ProxyCommand tokens before splitting. Attackers can inject an -o option into the common ssh -W %h:%p bastion ProxyCommand to make the local ssh client run attacker-chosen commands as the application user."
-  },
-  {
-   "id": "CVE-2026-104378",
-   "tier": "high",
-   "title": "Zephyr I3C系统调用越界写",
-   "title_zh": "Zephyr I3C系统调用越界写",
-   "summary_zh": "非特权线程可传入超大num_targets触发i3c_do_ccc内核态越界写，导致权限提升或拒绝服务。",
-   "published": "2026-11-29T21:17:01.310",
-   "cvss": 8.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
     "越界写入"
    ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/a7986d606ce0a78060abf1ac37f2dfc69568c7a5"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-gfvp-74wv-q953"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本；限制不可信线程访问I3C CCC系统调用",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "Zephyr RTOS设备，本地内核提权",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104378",
-   "description": "In released versions the z_vrfy_i3c_do_ccc() handler only checked that the caller's target array was accessible user memory and placed no upper bound on num_targets; the driver therefore performed the out-of-bounds writes in supervisor mode. This lets an unprivileged thread corrupt kernel memory, which can lead to privilege escalation or denial of service."
-  },
-  {
-   "id": "CVE-2026-136125",
-   "tier": "high",
-   "title": "Red Hat入口Operator提权",
-   "title_zh": "Red Hat入口Operator提权",
-   "summary_zh": "已获取ingress-operator令牌的攻击者可创建并绑定集群管理员级ClusterRole，实现集群权限提升。",
-   "published": "2026-11-30T04:17:14.987",
-   "cvss": 8.7,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "权限提升"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "中(远程·需高权限)",
-   "products": [],
-   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://access.redhat.com/security/cve/CVE-2026-136125"
-    },
-    {
-     "label": "参考",
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2514334"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/openshift/cluster-ingress-operator/pull/1548"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本；轮换ingress-operator令牌并收紧RBAC绑定权限",
-   "repro_worthy": "一般",
-   "repro_note": "持有ingress-operator令牌后创建ClusterRole并绑定任意主体；需先取得令牌",
-   "impact_scope": "OpenShift/K8s集群，横向提权",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136125",
-   "description": "An attacker able to compromise the ingress-operator service account token could use these permissions to create a cluster-admin-equivalent ClusterRole and bind it to an arbitrary subject, escalating privileges across the cluster."
-  },
-  {
-   "id": "CVE-2026-138223",
-   "tier": "critical",
-   "title": "Databasement图标参数模板注入",
-   "title_zh": "Databasement图标参数模板注入",
-   "summary_zh": "攻击者可操纵icon参数向模板引擎注入特殊元素，可能导致服务端模板注入、代码执行或信息泄露。",
-   "published": "2026-11-29T13:17:04.543",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-791",
-    "CWE-1336"
-   ],
    "vuln_class": null,
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
@@ -1729,15 +242,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/David-Crty/databasement/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/David-Crty/databasement/commit/713f71f5336663493e8c4dc07e7f3e96a291775b"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/David-Crty/databasement/pull/605"
+     "url": "https://www.certvde.com/en/advisories/VDE-2026-169/"
     }
    ],
    "poc": [],
@@ -1748,81 +253,22 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至1.7.12之后版本；对icon参数白名单校验并禁用动态模板",
-   "repro_worthy": "一般",
-   "repro_note": "向icon参数注入模板表达式，观察服务端模板解析；需访问对应功能",
-   "impact_scope": "Databasement Web应用，服务端模板",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138223",
-   "description": "A security vulnerability has been detected in David-Crty Databasement up to 1.7.12. The manipulation of the argument icon leads to improper neutralization of special elements used in a template engine."
-  },
-  {
-   "id": "CVE-2026-105415",
-   "tier": "high",
-   "title": "RAM 越界写入",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-29T21:17:01.883",
-   "cvss": 7.0,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "越界写入"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·利用条件苛刻·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/zephyrproject-rtos/zephyr/commit/4e42cd021b1b41e4d80cf56839432adb8360fe88"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-wjc6-4j74-9wrh"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": null,
-   "repro_worthy": "一般",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105415",
-   "description": "The driver then wrote channel->freq, channel->duty and channel->inverted through the out-of-bounds element and used out-of-bounds timer_id/operator_id/generator_id values to index MCPWM hardware registers. The configuration object is a writable static in kernel RAM, so this gives a user thread a partially controlled kernel memory write (and stray peripheral register writes), which can crash the system and may be leveraged for privilege escalation."
+   "action_zh": "升级CODESYS Control至已修复版本;隔离控制网并限制在线服务端口",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问在线服务端口,向CmpChannelMgr发送畸形长度报文触发越界写",
+   "impact_scope": "工业PLC运行时,OT网络核心组件",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148",
+   "description": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "7a1b6c9025084b893cbf325327879ec8c3158e3b",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/7a1b6c9025084b893cbf325327879ec8c3158e3b",
-   "title": "avformat/whip: fix leak of the RTP buffer when avformat_write_header() fails",
-   "date": "2026-11-29T23:57:24",
-   "score": 3,
-   "matched": [
-    "类型混淆/double free",
-    "泄露"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "c2c99c6296aba761aa9147ab6617dc6498a0de41",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/c2c99c6296aba761aa9147ab6617dc6498a0de41",
-   "title": "avformat/whip: fix double free of the RTP buffer of an earlier stream",
-   "date": "2026-11-29T23:57:24",
+   "repo": "wireshark/wireshark",
+   "sha": "25450dbbe34f4c1b96e2502b374af93ae2f42025",
+   "url": "https://github.com/wireshark/wireshark/commit/25450dbbe34f4c1b96e2502b374af93ae2f42025",
+   "title": "H.223: Add tests for the repeat bound, missing data and H.245 type confusion",
+   "date": "2026-11-30T00:20:38",
    "score": 2,
    "matched": [
     "类型混淆/double free"
@@ -1831,13 +277,25 @@
   },
   {
    "repo": "wireshark/wireshark",
-   "sha": "c01b767662f2c087c39b82c273b18b71107075d4",
-   "url": "https://github.com/wireshark/wireshark/commit/c01b767662f2c087c39b82c273b18b71107075d4",
-   "title": "ENIP: Fix use after free and NULL address in Forward Open handling",
-   "date": "2026-11-29T23:17:55",
+   "sha": "a84966b11e4db666378316912d1947873a7d6e04",
+   "url": "https://github.com/wireshark/wireshark/commit/a84966b11e4db666378316912d1947873a7d6e04",
+   "title": "NAS-5GS: Do not pass foreign data to the GSM A DTAP dissector",
+   "date": "2026-11-30T00:20:35",
    "score": 2,
    "matched": [
-    "UAF"
+    "越界读写"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "wireshark/wireshark",
+   "sha": "939b30ec78384eb24f8f547f5d982dd156ef9d43",
+   "url": "https://github.com/wireshark/wireshark/commit/939b30ec78384eb24f8f547f5d982dd156ef9d43",
+   "title": "H.223: Keep the VC info apart from the call info",
+   "date": "2026-11-30T00:20:34",
+   "score": 2,
+   "matched": [
+    "越界读写"
    ],
    "cve": null
   }

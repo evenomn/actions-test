@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-11-30 04:29 UTC · 共 **239** 条(强烈推荐 51 / 值得 188)
+**更新**: 2026-11-30 10:00 UTC · 共 **241** 条(强烈推荐 51 / 值得 190)
 
 ---
 
@@ -765,6 +765,13 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级至厂商修复版本；临时限制管理接口并过滤key_index参数
 参考: [参考](https://github.com/jiangnandiyishenqin/D-link-DIR-X1860Z) · [参考](https://vuldb.com/cve/CVE-2026-138278) · [参考](https://vuldb.com/submit/1074425)
 
+### D-Link DI-8100 远程堆溢出
+[CVE-2026-138391](https://nvd.nist.gov/vuln/detail/CVE-2026-138391) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-11-30 | 入库 2026-11-30
+远程攻击者向jhttpd的httpd_do_recv发送特制请求触发堆溢出,可致设备崩溃或被完全控制
+复现: 值得 — 入口为jhttpd的httpd_do_recv收包逻辑,发送超长请求即可触发堆溢出 · 影响面: SOHO路由器,常暴露于公网边界
+处置: 跟进厂商固件更新;将HTTP管理接口限制在内网,禁止公网暴露
+参考: [参考](https://c0bn2osv604.feishu.cn/wiki/HEKQwg5ueixsoGkwhrQcC3xZnuf?from=from_copylink) · [参考](https://vuldb.com/cve/CVE-2026-138391) · [参考](https://vuldb.com/submit/1078090)
+
 ### Tenda AC10U Telnet缺失认证
 [CVE-2026-138091](https://nvd.nist.gov/vuln/detail/CVE-2026-138091) | P1 重点关注 | CVSS 10.0 | 披露 2026-11-28 | 入库 2026-11-29
 远程攻击者可未授权调用/goform/telnet开启Telnet，获取设备控制权
@@ -1020,6 +1027,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CODESYS 运行时未授权越界写RCE
+[CVE-2026-127148](https://nvd.nist.gov/vuln/detail/CVE-2026-127148) | P1 重点关注 | CVSS 9.8 | 披露 2026-11-30 | 入库 2026-11-30
+未认证远程攻击者向在线服务端口发送特制报文触发越界写,可在目标设备执行任意代码
+复现: 值得 — 未授权访问在线服务端口,向CmpChannelMgr发送畸形长度报文触发越界写 · 影响面: 工业PLC运行时,OT网络核心组件
+处置: 升级CODESYS Control至已修复版本;隔离控制网并限制在线服务端口
+参考: [参考](https://www.certvde.com/en/advisories/VDE-2026-169/)
 
 ### vCenter目录服务认证绕过
 [CVE-2026-123903](https://nvd.nist.gov/vuln/detail/CVE-2026-123903) | P1 重点关注 | 容器/虚拟化 | CVSS 9.8 | EPSS 0.6% | 披露 2026-11-26 | 入库 2026-11-27
