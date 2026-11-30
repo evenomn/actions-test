@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-11-29 23:13 UTC · 共 **238** 条(强烈推荐 51 / 值得 187)
+**更新**: 2026-11-30 04:29 UTC · 共 **239** 条(强烈推荐 51 / 值得 188)
 
 ---
 
@@ -757,6 +757,13 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### DIR-X1860Z栈溢出RCE
+[CVE-2026-138278](https://nvd.nist.gov/vuln/detail/CVE-2026-138278) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-11-29 | 入库 2026-11-30
+远程攻击者可通过routerd处理key_index参数触发栈缓冲区溢出，可能导致任意代码执行或设备崩溃。
+复现: 值得 — 向routerd的key_index参数发送超长输入触发栈溢出；需管理/服务接口可达 · 影响面: SOHO路由器，公网边界暴露
+处置: 升级至厂商修复版本；临时限制管理接口并过滤key_index参数
+参考: [参考](https://github.com/jiangnandiyishenqin/D-link-DIR-X1860Z) · [参考](https://vuldb.com/cve/CVE-2026-138278) · [参考](https://vuldb.com/submit/1074425)
 
 ### Tenda AC10U Telnet缺失认证
 [CVE-2026-138091](https://nvd.nist.gov/vuln/detail/CVE-2026-138091) | P1 重点关注 | CVSS 10.0 | 披露 2026-11-28 | 入库 2026-11-29
