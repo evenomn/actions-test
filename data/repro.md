@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-11-30 10:00 UTC · 共 **241** 条(强烈推荐 51 / 值得 190)
+**更新**: 2026-12-01 04:00 UTC · 共 **242** 条(强烈推荐 51 / 值得 191)
 
 ---
 
@@ -471,6 +471,15 @@ PoC: [abraxas/CVE-2026-5430 1★(有源码)](https://github.com/abraxas/CVE-2026
 处置: 升级至5.2.3.18或6.1.3.10以上，并限制VCO管理接口公网暴露
 影响: arista velocloud_orchestrator >=5.2.0 <5.2.3.18; arista velocloud_orchestrator >=6.1.0 <6.1.3.10
 参考: [厂商通告](https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-114625)
+
+### Rejetto HFS 弱随机数密钥伪造
+[CVE-2026-61500](https://nvd.nist.gov/vuln/detail/CVE-2026-61500) | P0 立即处置 | CVSS 9.8 | EPSS 2.3% | 披露 2026-07-13 | 入库 2026-12-01
+🔥 KEV 在野利用,限期 2026-12-03 | PoC 源码可用
+未认证攻击者观测登录时泄露的 Math.random 输出，重建随机序列预测会话签名密钥，伪造 Cookie 绕过登录。
+复现: 值得 — 调用登录接口获取 Math.random 输出序列，推算 Cookie 签名密钥 · 影响面: 常暴露公网的文件分享服务，易被接管
+处置: 升级到 3.2.0 之后的官方修复版本；临时限制登录接口对外暴露
+PoC: [Exploit-Index aramosf/CVE-2026-61500(未验证)(有源码)](https://github.com/aramosf/CVE-2026-61500)
+参考: [参考](https://github.com/rejetto/hfs/releases/tag/v3.2.1) · [参考](https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500)
 
 ### Drupal核心关键功能缺失认证
 [CVE-2026-132165](https://nvd.nist.gov/vuln/detail/CVE-2026-132165) | P0 立即处置 | CMS | CVSS 9.8 | EPSS 8.4% | 披露 2026-11-26 | 入库 2026-11-28

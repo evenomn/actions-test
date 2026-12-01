@@ -1,6 +1,6 @@
 {
  "version": 3,
- "generated_at": "2026-11-30T10:00:23+00:00",
+ "generated_at": "2026-12-01T04:00:02+00:00",
  "lookback_hours": 5,
  "count": 5,
  "stats": {
@@ -9,97 +9,155 @@
    "critical": 5
   },
   "by_urgency": {
-   "P1 重点关注": 5
+   "P1 重点关注": 3,
+   "P0 立即处置": 2
   },
   "by_category": {
-   "未知": 2,
-   "容器/虚拟化": 1,
-   "操作系统": 1,
-   "网络设备": 1
+   "未知": 3,
+   "ERP/业务系统": 1,
+   "开发库/依赖": 1
   },
-  "kev": 0,
-  "with_poc": 0,
-  "with_poc_source": 0,
+  "kev": 2,
+  "with_poc": 1,
+  "with_poc_source": 1,
   "repro_recommended": 0
  },
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-115625",
+   "id": "CVE-2026-61500",
    "tier": "critical",
-   "title": "OpenMeetings 路径遍历读任意文件",
-   "title_zh": "OpenMeetings 路径遍历读任意文件",
-   "summary_zh": "持有SOAP接口权限的攻击者可将用户pictureUri设为相对路径，遍历读取服务端任意文件。",
-   "published": "2026-11-30T08:17:55.723",
-   "cvss": null,
-   "severity": null,
-   "vector": null,
-   "epss": null,
-   "epss_percentile": null,
+   "title": "Rejetto HFS 弱随机数密钥伪造",
+   "title_zh": "Rejetto HFS 弱随机数密钥伪造",
+   "summary_zh": "未认证攻击者观测登录时泄露的 Math.random 输出，重建随机序列预测会话签名密钥，伪造 Cookie 绕过登录。",
+   "published": "2026-07-13T18:16:29.903",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.02274,
+   "epss_percentile": 0.8382,
    "cwe_labels": [
-    "路径遍历"
+    "CWE-338"
    ],
-   "vuln_class": "任意文件读写",
-   "fame_term": "apache",
-   "difficulty": null,
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
    "products": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
+   "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://lists.apache.org/thread.html/svooszhxkkpt1nzklnz0ch04cmjv14mf"
+     "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500"
+    }
+   ],
+   "poc": [
+    {
+     "url": "https://github.com/aramosf/CVE-2026-61500",
+     "label": "Exploit-Index aramosf/CVE-2026-61500(未验证)(有源码)"
+    }
+   ],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-03",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": "升级到 3.2.0 之后的官方修复版本；临时限制登录接口对外暴露",
+   "repro_worthy": "值得",
+   "repro_note": "调用登录接口获取 Math.random 输出序列，推算 Cookie 签名密钥",
+   "impact_scope": "常暴露公网的文件分享服务，易被接管",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+   "description": "Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator's state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature."
+  },
+  {
+   "id": "CVE-2026-125160",
+   "tier": "critical",
+   "title": "TYPO3 表单上传致存储型XSS",
+   "title_zh": "TYPO3 表单上传致存储型XSS",
+   "summary_zh": "攻击者向允许上传 HTML 的表单投递恶意文件，缺少推荐 CSP 的站点会在受害者浏览器执行脚本窃取会话。",
+   "published": "2026-11-17T11:17:25.030",
+   "cvss": 6.3,
+   "severity": "MEDIUM",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": 0.00524,
+   "epss_percentile": 0.37827,
+   "cwe_labels": [
+    "CWE-209"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/TYPO3/typo3/commit/a85657b507e3f4c6fb62a94c1a41ad13441af655"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/TYPO3/typo3/commit/aecfd9afaffdb9c924df7b62ef39aacd26a34c3c"
     }
    ],
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": false,
-   "kev_due": null,
+   "kev": true,
+   "kev_due": "2026-12-14",
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至修复版本；收敛SOAP接口权限与文件访问范围",
+   "urgency": "P0 立即处置",
+   "action_zh": "升级 TYPO3 修复版本；为上传目录补上厂商推荐 CSP 头",
    "repro_worthy": "一般",
-   "repro_note": "需SOAP级权限，将pictureUri设为相对路径触发遍历",
-   "impact_scope": "内网会议协作系统，暴露面较低",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115625",
-   "description": "Relative path traversal vulnerability in Apache OpenMeetings, Apache OpenMeetings. Prerequisite: Attacker got SOAP level access and set pictureUri of any user to be relative path to desired resource."
+   "repro_note": "向允许 HTML 上传的表单传文件，上传目录需未启用推荐 CSP",
+   "impact_scope": "PHP CMS 站点，后台与前台均受影响",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+   "description": "If a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited."
   },
   {
-   "id": "CVE-2026-138392",
+   "id": "CVE-2026-140094",
    "tier": "critical",
-   "title": "Tenda CP3 Pro 命令注入可RCE",
-   "title_zh": "Tenda CP3 Pro 命令注入可RCE",
-   "summary_zh": "远程攻击者通过Kylin中OnConfigNetwork参数注入系统命令，可远程执行代码控制设备。",
-   "published": "2026-11-30T07:16:46.450",
+   "title": "Red Hat 模板实例伪造组提权",
+   "title_zh": "Red Hat 模板实例伪造组提权",
+   "summary_zh": "仅有模板创建权限的普通自助用户提交含 system:cluster-admins 伪造组的 TemplateInstance，直接取得集群管理员权限。",
+   "published": "2026-12-01T02:18:04.507",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "注入",
-    "命令注入"
+    "信任边界缺失"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "提权",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
-   "affected": null,
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138392"
+     "url": "https://access.redhat.com/security/cve/CVE-2026-140094"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1078323"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/445195"
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2587603"
     }
    ],
    "poc": [],
@@ -110,139 +168,42 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级CP3 Pro固件至修复版本；隔离摄像头管理网段",
+   "action_zh": "升级集群修复版本；限制模板创建并对组字段强校验",
    "repro_worthy": "一般",
-   "repro_note": "请求Kylin内OnConfigNetwork对应接口，向参数注入命令",
-   "impact_scope": "IoT摄像头固件，多在监控内网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138392",
-   "description": "A vulnerability was found in Tenda CP3 Pro 27.5.52.101. This affects the function CNetApp::OnConfigNetwork of the file /bin/Kylin. The manipulation results in command injection. The attack may be launched remotely."
+   "repro_note": "以普通自助账号提交 TemplateInstance，注入 system:cluster-admins 组",
+   "impact_scope": "OpenShift/K8s 控制面，提权即全控",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140094",
+   "description": "An authenticated attacker with standard template creation permissions (such as the default self-provisioner role) can exploit this flaw by submitting a TemplateInstance request containing forged administrative groups (e.g., system:cluster-admins). This flaw allows an attacker to achieve privilege escalation, potentially gaining full administrative control over the cluster."
   },
   {
-   "id": "CVE-2026-138407",
+   "id": "CVE-2026-108122",
    "tier": "critical",
-   "title": "未明组件 认证绕过 CVSS10.0",
-   "title_zh": "未明组件 认证绕过 CVSS10.0",
-   "summary_zh": "攻击者构造特定请求造成身份认证不当，可绕过认证获得系统访问权限。",
-   "published": "2026-11-30T09:17:23.320",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://gist.github.com/raghav20232023/5b4cc45af31cd12fc10afd0a6fca4660"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138407"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1063785"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "尽快确认受影响产品并升级；临时收紧访问控制",
-   "repro_worthy": "一般",
-   "repro_note": "针对认证处理入口构造请求绕过后台校验",
-   "impact_scope": "产品未明，影响面待评估",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138407",
-   "description": "A vulnerability has been found in Beetel 777VR1 Broadband Router 01.00.09/01.00.09_55. This issue affects some unknown processing of the component Router Management Console. The manipulation leads to improper authentication. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
-  },
-  {
-   "id": "CVE-2026-138391",
-   "tier": "critical",
-   "title": "D-Link DI-8100 远程堆溢出",
-   "title_zh": "D-Link DI-8100 远程堆溢出",
-   "summary_zh": "远程攻击者向jhttpd的httpd_do_recv发送特制请求触发堆溢出,可致设备崩溃或被完全控制",
-   "published": "2026-11-30T06:17:25.487",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "堆溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://c0bn2osv604.feishu.cn/wiki/HEKQwg5ueixsoGkwhrQcC3xZnuf?from=from_copylink"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-138391"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1078090"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "跟进厂商固件更新;将HTTP管理接口限制在内网,禁止公网暴露",
-   "repro_worthy": "值得",
-   "repro_note": "入口为jhttpd的httpd_do_recv收包逻辑,发送超长请求即可触发堆溢出",
-   "impact_scope": "SOHO路由器,常暴露于公网边界",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138391",
-   "description": "A vulnerability has been found in D-Link DI-8100 16.07.26A1. Affected by this issue is the function httpd_do_recv of the file /usr/sbin/jhttpd. The manipulation leads to heap-based buffer overflow. The attack may be initiated remotely. The exploit has been disclosed to the public and may be used."
-  },
-  {
-   "id": "CVE-2026-127148",
-   "tier": "critical",
-   "title": "CODESYS 运行时未授权越界写RCE",
-   "title_zh": "CODESYS 运行时未授权越界写RCE",
-   "summary_zh": "未认证远程攻击者向在线服务端口发送特制报文触发越界写,可在目标设备执行任意代码",
-   "published": "2026-11-30T09:17:19.433",
+   "title": "FreeIPA SMB 免密哈希传递",
+   "title_zh": "FreeIPA SMB 免密哈希传递",
+   "summary_zh": "知道有效用户名即可用 SMB/NTLM pass-the-hash 免密登录，AD 信任场景下可冒充特权账号改信任配置。",
+   "published": "2026-11-30T23:17:22.700",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "越界写入"
+    "硬编码凭据"
    ],
-   "vuln_class": null,
+   "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
-   "affected": null,
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.certvde.com/en/advisories/VDE-2026-169/"
+     "url": "https://access.redhat.com/security/cve/CVE-2026-108122"
+    },
+    {
+     "label": "参考",
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2548605"
     }
    ],
    "poc": [],
@@ -253,49 +214,131 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级CODESYS Control至已修复版本;隔离控制网并限制在线服务端口",
-   "repro_worthy": "值得",
-   "repro_note": "未授权访问在线服务端口,向CmpChannelMgr发送畸形长度报文触发越界写",
-   "impact_scope": "工业PLC运行时,OT网络核心组件",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127148",
-   "description": "The CmpChannelMgr and CmpChannelMgrEmbedded components of the CODESYS Control runtime system performs improper length checking when handling online service packets, resulting in an out-of-bounds write. By sending a specially crafted packet, an unauthenticated remote attacker can exploit this flaw to execute arbitrary code on the affected product."
+   "action_zh": "升级 FreeIPA 修复版本；关闭不必要的 AD 信任与 SMB",
+   "repro_worthy": "一般",
+   "repro_note": "向 Samba passdb 提交哈希值认证，需开启 AD 信任与 SMB 支持",
+   "impact_scope": "企业身份域核心组件，横向移动跳板",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108122",
+   "description": "FreeIPA's Samba passdb backend accepts this value without validating its contents, allowing a remote attacker who knows a valid username to authenticate as that user via Samba NTLM pass-the-hash, without a password. On servers configured for Active Directory trust, this can allow impersonation of privileged accounts and unauthorized access to, or modification of, cross-forest trust configuration."
+  },
+  {
+   "id": "CVE-2026-115422",
+   "tier": "critical",
+   "title": "389目录服务器VLV越权读属性",
+   "title_zh": "389目录服务器VLV越权读属性",
+   "summary_zh": "有 VLV 权限的客户端对受保护属性提交排序断言，通过 contentCount 变化推断属性值，无需读权限。",
+   "published": "2026-11-30T23:17:22.990",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-115422"
+    },
+    {
+     "label": "参考",
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2558786"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级 389-ds 修复版本；收紧 VLV 排序断言与属性可见性",
+   "repro_worthy": "一般",
+   "repro_note": "构造 VLV 排序断言查询受保护属性，观察 contentCount 差异",
+   "impact_scope": "企业 LDAP 目录，身份敏感数据外泄",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115422",
+   "description": "A flaw was found in 389 Directory Server. The Virtual List View (VLV) candidate-list construction evaluates LDAP search filters without enforcing attribute access controls, then publishes the resulting candidate count in the VLV response control. A client permitted to issue VLV requests can submit chosen ordering assertions against protected attributes and observe changes in contentCount, disclosing protected attribute values without read or search permission on those attributes."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "wireshark/wireshark",
-   "sha": "25450dbbe34f4c1b96e2502b374af93ae2f42025",
-   "url": "https://github.com/wireshark/wireshark/commit/25450dbbe34f4c1b96e2502b374af93ae2f42025",
-   "title": "H.223: Add tests for the repeat bound, missing data and H.245 type confusion",
-   "date": "2026-11-30T00:20:38",
+   "repo": "envoyproxy/envoy",
+   "sha": "4d7c4f8897b63f0805a5494af075d06b7a3c9418",
+   "url": "https://github.com/envoyproxy/envoy/commit/4d7c4f8897b63f0805a5494af075d06b7a3c9418",
+   "title": "formatter: pre-serialize keys in the omit-empty JSON formatter (#49580)",
+   "date": "2026-12-01T02:52:04",
    "score": 2,
    "matched": [
-    "类型混淆/double free"
+    "格式串"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "qemu/qemu",
+   "sha": "29daa8a45eb78caa237ccce6d1cea2bae8278aa6",
+   "url": "https://github.com/qemu/qemu/commit/29daa8a45eb78caa237ccce6d1cea2bae8278aa6",
+   "title": "hw/block/pflash_cfi02: register VM change state handler once",
+   "date": "2026-11-30T21:42:44",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "qemu/qemu",
+   "sha": "4c3e4cd88527f865718b2e74df619728f72e675b",
+   "url": "https://github.com/qemu/qemu/commit/4c3e4cd88527f865718b2e74df619728f72e675b",
+   "title": "hw/nvram/spapr_nvram: register VM change state handler once",
+   "date": "2026-11-30T21:42:44",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "qemu/qemu",
+   "sha": "93e8960718e5aef36a1146831c673d428fa87367",
+   "url": "https://github.com/qemu/qemu/commit/93e8960718e5aef36a1146831c673d428fa87367",
+   "title": "hw/misc/mac_via: register VM change state handler once",
+   "date": "2026-11-30T21:42:44",
+   "score": 2,
+   "matched": [
+    "UAF"
    ],
    "cve": null
   },
   {
    "repo": "wireshark/wireshark",
-   "sha": "a84966b11e4db666378316912d1947873a7d6e04",
-   "url": "https://github.com/wireshark/wireshark/commit/a84966b11e4db666378316912d1947873a7d6e04",
-   "title": "NAS-5GS: Do not pass foreign data to the GSM A DTAP dissector",
-   "date": "2026-11-30T00:20:35",
+   "sha": "5bb41af7195d915ce2bdda4212dd5eff8f9fd627",
+   "url": "https://github.com/wireshark/wireshark/commit/5bb41af7195d915ce2bdda4212dd5eff8f9fd627",
+   "title": "IEEE 802.15.4: Fix use-after-free of the packet pointer in the hints",
+   "date": "2026-11-30T20:59:29",
    "score": 2,
    "matched": [
-    "越界读写"
+    "UAF"
    ],
    "cve": null
   },
   {
-   "repo": "wireshark/wireshark",
-   "sha": "939b30ec78384eb24f8f547f5d982dd156ef9d43",
-   "url": "https://github.com/wireshark/wireshark/commit/939b30ec78384eb24f8f547f5d982dd156ef9d43",
-   "title": "H.223: Keep the VC info apart from the call info",
-   "date": "2026-11-30T00:20:34",
+   "repo": "nodejs/node",
+   "sha": "f9257a013f5964f9c0fe5dc649182fa26fea1c4e",
+   "url": "https://github.com/nodejs/node/commit/f9257a013f5964f9c0fe5dc649182fa26fea1c4e",
+   "title": "quic: pin session and stream lifetimes across re-entrant JS",
+   "date": "2026-11-30T17:27:51",
    "score": 2,
    "matched": [
-    "越界读写"
+    "UAF"
    ],
    "cve": null
   }

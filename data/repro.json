@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-11-30T10:00:23+00:00",
- "count": 241,
+ "updated_at": "2026-12-01T04:00:02+00:00",
+ "count": 242,
  "count_recommended": 51,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -2294,6 +2294,55 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-114625",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-61500",
+   "title": "Rejetto HFS 弱随机数密钥伪造",
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-07-13",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "调用登录接口获取 Math.random 输出序列，推算 Cookie 签名密钥",
+   "impact_scope": "常暴露公网的文件分享服务，易被接管",
+   "action_zh": "升级到 3.2.0 之后的官方修复版本；临时限制登录接口对外暴露",
+   "summary_zh": "未认证攻击者观测登录时泄露的 Math.random 输出，重建随机序列预测会话签名密钥，伪造 Cookie 绕过登录。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": 0.02274,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-03",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/aramosf/CVE-2026-61500",
+     "label": "Exploit-Index aramosf/CVE-2026-61500(未验证)(有源码)"
+    }
+   ],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
    "change_note": null
   },
   {
