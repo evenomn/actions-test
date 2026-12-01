@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-01T04:00:02+00:00",
- "count": 242,
- "count_recommended": 51,
+ "updated_at": "2026-12-01T12:10:39+00:00",
+ "count": 246,
+ "count_recommended": 52,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -1716,6 +1716,42 @@
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-14269",
    "change_note": null
+  },
+  {
+   "id": "CVE-2026-107240",
+   "title": "Versa OS用户名字段命令注入",
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-11-10",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权GET获取CSRF令牌，向用户名字段注入换行符执行命令",
+   "impact_scope": "Versa SD-WAN/安全网关，边界暴露",
+   "action_zh": "升级至21.2.3以上/23.1.2以上，或限制管理面访问",
+   "summary_zh": "未认证攻击者从公开页面获取CSRF令牌，在用户名字段注入换行符，以服务用户执行任意命令。",
+   "category": null,
+   "cvss": 9.6,
+   "epss": 0.00479,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "versa-networks versa_operating_system >=21.1.1 <=21.2.3; versa-networks versa_operating_system >=23.1.0 <23.1.2",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://security-portal.versa-networks.com/emailbulletins/6af2299bdd1c93ddc0a3e832"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107240",
+   "change_note": "评分 7.6→9.6(升分)"
   },
   {
    "id": "CVE-2026-107406",
@@ -5428,6 +5464,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2023-54425",
+   "title": "科达凤凰监控平台任意文件上传",
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-11-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权POST /pmc-bin/upload_fcgi，构造filename穿越写入Web目录",
+   "impact_scope": "视频监控流媒体服务器，常暴露公网",
+   "action_zh": "暂无明确修复信息，限制/pmc-bin/upload_fcgi对外访问并监控上传目录",
+   "summary_zh": "未授权攻击者向upload_fcgi上传构造文件，可写出上传目录并在Web路径执行代码",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://mp.weixin.qq.com/s/QpM0p82W49mz5rAmLMUM1Q"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.kedacom.com/cn/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.lsgx.com.cn/info/tzgg_info/8908.html"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-54425",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-127148",
    "title": "CODESYS 运行时未授权越界写RCE",
    "first_seen": "2026-11-30",
@@ -8040,6 +8120,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-125615",
+   "title": "Movable Type向导脚本命令注入",
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-01",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "向mt-wizard.cgi发送特制请求注入OS命令，前置为该脚本可访问",
+   "impact_scope": "Movable Type CMS，公网Web站点",
+   "action_zh": "升级修复版本，或临时禁用/限制mt-wizard.cgi访问",
+   "summary_zh": "远程攻击者向mt-wizard.cgi发送特制请求，注入并执行任意OS命令，控制服务器。",
+   "category": null,
+   "cvss": 9.3,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://jvn.jp/en/jp/JVN73624238/"
+    },
+    {
+     "label": "参考",
+     "url": "https://movabletype.org/news/2026/12/mt-932-released.html"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-137481",
    "title": "Web中间件路径遍历认证绕过",
    "first_seen": "2026-11-27",
@@ -9177,6 +9301,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107194",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-137182",
+   "title": "Tinyauth路径引用认证绕过",
+   "first_seen": "2026-12-01",
+   "last_seen": "2026-12-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-11-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问受保护应用时伪造公共路径引用；前置为多应用路径配置",
+   "impact_scope": "认证代理，保护内网应用入口",
+   "action_zh": "升级至修复提交847d8325c70b或更高版本",
+   "summary_zh": "未授权者引用其他应用公共路径绕过认证；受限用户可引用已授权应用绕过应用级限制。",
+   "category": null,
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "go:github.com/tinyauthapp/tinyauth >= 1.0.1-0.20260314175615-dc3fa58d2187, < 1.0.1-0.20260825140756-847d8325c70b(修复: 1.0.1-0.20260825140756-847d8325c70b)",
+   "patched": true,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/tinyauthapp/tinyauth/commit/847d8325c70b64775fdeaf61343c75fdac855009"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/tinyauthapp/tinyauth/pull/1089"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/tinyauthapp/tinyauth/releases/tag/v5.2.0"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137182",
    "change_note": null
   },
   {

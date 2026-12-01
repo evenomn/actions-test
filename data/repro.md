@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-01 04:00 UTC · 共 **242** 条(强烈推荐 51 / 值得 191)
+**更新**: 2026-12-01 12:10 UTC · 共 **246** 条(强烈推荐 52 / 值得 194)
 
 ---
 
@@ -345,6 +345,14 @@ PoC: [Ghost-Bx1/Fortinet-Exploits-CVE-2026-39808-106173-107656 0★(仅README)](
 复现: 强烈推荐 — 未认证向网关服务发送恶意请求触发堆溢出 · 影响面: 边界网关设备，常暴露公网
 处置: 立即升级至修复版本；限制网关服务公网暴露
 参考: [参考](https://www.ibm.com/support/pages/node/7289775)
+
+### Versa OS用户名字段命令注入
+[CVE-2026-107240](https://nvd.nist.gov/vuln/detail/CVE-2026-107240) | P1 重点关注 | CVSS 9.6 | EPSS 0.5% | 披露 2026-11-10 | 入库 2026-12-01
+未认证攻击者从公开页面获取CSRF令牌，在用户名字段注入换行符，以服务用户执行任意命令。
+复现: 强烈推荐 — 未授权GET获取CSRF令牌，向用户名字段注入换行符执行命令 · 影响面: Versa SD-WAN/安全网关，边界暴露
+处置: 升级至21.2.3以上/23.1.2以上，或限制管理面访问
+影响: versa-networks versa_operating_system >=21.1.1 <=21.2.3; versa-networks versa_operating_system >=23.1.0 <23.1.2
+参考: [厂商通告](https://security-portal.versa-networks.com/emailbulletins/6af2299bdd1c93ddc0a3e832)
 
 ### NetScaler ADC 内存溢出 RCE
 [CVE-2026-107406](https://nvd.nist.gov/vuln/detail/CVE-2026-107406) | P1 重点关注 | 边界设备/VPN | CVSS 9.5 | 披露 2026-10-08 | 入库 2026-10-09
@@ -1037,6 +1045,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
 
+### 科达凤凰监控平台任意文件上传
+[CVE-2023-54425](https://nvd.nist.gov/vuln/detail/CVE-2023-54425) | P1 重点关注 | CVSS 9.8 | 披露 2026-11-30 | 入库 2026-12-01
+未授权攻击者向upload_fcgi上传构造文件，可写出上传目录并在Web路径执行代码
+复现: 值得 — 未授权POST /pmc-bin/upload_fcgi，构造filename穿越写入Web目录 · 影响面: 视频监控流媒体服务器，常暴露公网
+处置: 暂无明确修复信息，限制/pmc-bin/upload_fcgi对外访问并监控上传目录
+参考: [参考](https://mp.weixin.qq.com/s/QpM0p82W49mz5rAmLMUM1Q) · [参考](https://www.kedacom.com/cn/) · [参考](https://www.lsgx.com.cn/info/tzgg_info/8908.html)
+
 ### CODESYS 运行时未授权越界写RCE
 [CVE-2026-127148](https://nvd.nist.gov/vuln/detail/CVE-2026-127148) | P1 重点关注 | CVSS 9.8 | 披露 2026-11-30 | 入库 2026-11-30
 未认证远程攻击者向在线服务端口发送特制报文触发越界写,可在目标设备执行任意代码
@@ -1496,6 +1511,13 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 复现: 值得
 参考: [参考](https://www.veeam.com/KB4934)
 
+### Movable Type向导脚本命令注入
+[CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | P1 重点关注 | CVSS 9.3 | 披露 2026-12-01 | 入库 2026-12-01
+远程攻击者向mt-wizard.cgi发送特制请求，注入并执行任意OS命令，控制服务器。
+复现: 值得 — 向mt-wizard.cgi发送特制请求注入OS命令，前置为该脚本可访问 · 影响面: Movable Type CMS，公网Web站点
+处置: 升级修复版本，或临时禁用/限制mt-wizard.cgi访问
+参考: [参考](https://jvn.jp/en/jp/JVN73624238/) · [参考](https://movabletype.org/news/2026/12/mt-932-released.html) · [参考](https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html)
+
 ### Web中间件路径遍历认证绕过
 [CVE-2026-137481](https://nvd.nist.gov/vuln/detail/CVE-2026-137481) | P1 重点关注 | Web中间件 | CVSS 9.3 | 披露 2026-11-26 | 入库 2026-11-27
 未授权攻击者可构造/public/..;x/admin请求绕过认证中间件，访问受保护资源
@@ -1652,6 +1674,15 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### Tinyauth路径引用认证绕过
+[CVE-2026-137182](https://nvd.nist.gov/vuln/detail/CVE-2026-137182) | P1 重点关注 | CVSS 9.1 | 披露 2026-11-30 | 入库 2026-12-01
+开源,可源码审计复现
+未授权者引用其他应用公共路径绕过认证；受限用户可引用已授权应用绕过应用级限制。
+复现: 值得 — 未授权访问受保护应用时伪造公共路径引用；前置为多应用路径配置 · 影响面: 认证代理，保护内网应用入口
+处置: 升级至修复提交847d8325c70b或更高版本
+影响: go:github.com/tinyauthapp/tinyauth >= 1.0.1-0.20260314175615-dc3fa58d2187, < 1.0.1-0.20260825140756-847d8325c70b(修复: 1.0.1-0.20260825140756-847d8325c70b)
+参考: [参考](https://github.com/tinyauthapp/tinyauth/commit/847d8325c70b64775fdeaf61343c75fdac855009) · [参考](https://github.com/tinyauthapp/tinyauth/pull/1089) · [参考](https://github.com/tinyauthapp/tinyauth/releases/tag/v5.2.0)
 
 ### 容器网关路径混淆认证绕过
 [CVE-2026-135150](https://nvd.nist.gov/vuln/detail/CVE-2026-135150) | P1 重点关注 | 容器/虚拟化 | CVSS 9.1 | 披露 2026-11-25 | 入库 2026-11-26
