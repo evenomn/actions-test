@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-02 00:03 UTC · 共 **246** 条(强烈推荐 52 / 值得 194)
+**更新**: 2026-12-02 18:28 UTC · 共 **246** 条(强烈推荐 52 / 值得 194)
 
 ---
 
