@@ -3,27 +3,471 @@
   <channel>
     <title>CVE 漏洞监控日报</title>
     <link>https://github.com/evenomn/actions-test/blob/main/data/</link>
-    <description>过去 5 小时符合条件的高价值漏洞(KEV/EPSS/PoC/关注词)</description>
+    <description>过去 24 小时符合条件的高价值漏洞(KEV/EPSS/PoC/关注词)</description>
     <language>zh-CN</language>
-    <pubDate>Wed, 02 Dec 2026 22:53:08 +0000</pubDate>
-    <lastBuildDate>Wed, 02 Dec 2026 22:53:08 +0000</lastBuildDate>
+    <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    <lastBuildDate>Thu, 03 Dec 2026 22:17:47 +0000</lastBuildDate>
     <item>
-      <title>[critical]NASA Trick变量服务器未授权RCE</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-141353</link>
-      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-141353-2026-12-02</guid>
-      <description>CVE-2026-141353 · P1 重点关注 · 披露 2026-12-02 · CVSS 10.0 · 类型 缺失认证 · 难度 低(远程·免认证)
-A remote, unauthenticated attacker who can secure a connection to a simulation with variable server enabled can execute arbitrary python commands on the simulat…
-信号:</description>
-      <pubDate>Wed, 02 Dec 2026 22:53:08 +0000</pubDate>
+      <title>[critical]Acronis备份插件授权不当致信息泄露</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-87887</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-87887-2026-12-03</guid>
+      <description>CVE-2026-87887 · P0 立即处置 · 披露 2026-12-03 · 组件 ERP/业务系统 · CVSS 7.5 · 类型 授权错误 · 难度 低(远程·免认证)
+Sensitive information disclosure due to improper authorization.
+信号: KEV 在野利用(CISA 限期 2026-12-17)</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
     </item>
     <item>
-      <title>[critical]Joinly MCP服务未授权反射RCE</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-142487</link>
-      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-142487-2026-12-02</guid>
-      <description>CVE-2026-142487 · P1 重点关注 · 披露 2026-12-02 · CVSS 9.8 · 类型 CWE-470 · 难度 低(远程·免认证)
-Joinly 0.3.2 before 0.5.4 contains an unsafe reflection vulnerability in the MCP server that allows unauthenticated network clients to execute code via the join…
+      <title>[high]Mongoose TLS证书校验绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-141471</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-141471-2026-12-03</guid>
+      <description>CVE-2026-141471 · P1 重点关注 · 披露 2026-12-01 · CVSS 7.4 · EPSS 0.4%,前 37% · 类型 证书校验缺陷 · 难度 低(远程·利用条件苛刻·免认证)
+A crafted issuer with the trusted CA subject and public-key bytes but an unparseable RSA encoding can pair with an attacker-self-signed leaf that is not signed …
+信号: 有 PoC | 命中关注词 exchange
+[github.com/cesanta/mongoose/security/adv](https://github.com/cesanta/mongoose/security/advisories/GHSA-wv74-vfp5-x4cp)</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]ToolJet发布流程命令注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137964</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137964-2026-12-03</guid>
+      <description>CVE-2026-137964 · P1 重点关注 · 披露 2026-11-27 · CVSS 9.8 · EPSS 2.3%,前 84% · 类型 代码注入(RCE) · 难度 低(远程·免认证)
+ToolJet before 3.21.96-LTS contains a command injection vulnerability in its GitHub Actions release workflow, which interpolates the pull request title directly…
+信号: 有 PoC
+[github.com/ToolJet/ToolJet/security/advi](https://github.com/ToolJet/ToolJet/security/advisories/GHSA-74h3-686h-cmvf)</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel Netty反序列化RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-121883</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-121883-2026-12-03</guid>
+      <description>CVE-2026-121883 · P1 重点关注 · 披露 2026-12-03 · CVSS 8.1 · 类型 反序列化(RCE) · 难度 低(远程·利用条件苛刻·免认证)
+An unauthenticated network attacker could transmit a crafted serialized DefaultExchangeHolder to take control of the resulting Exchange state, replacing its bod…
+信号: 命中关注词 exchange</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel Hazelcast反序列化RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-122029</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-122029-2026-12-03</guid>
+      <description>CVE-2026-122029 · P1 重点关注 · 披露 2026-12-03 · CVSS 8.1 · 类型 反序列化(RCE) · 难度 低(远程·利用条件苛刻·免认证)
+The camel-hazelcast hazelcast-seda consumer unmarshalled a DefaultExchangeHolder taken from the shared Hazelcast structure without checking that transferExchang…
+信号: 命中关注词 exchange</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]FreeRDP影子服务缺失认证可注入输入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137457</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137457-2026-12-03</guid>
+      <description>CVE-2026-137457 · P1 重点关注 · 披露 2026-11-26 · CVSS 7.5 · EPSS 0.6%,前 49% · 类型 缺失认证 · 难度 低(远程·免认证)
+FreeRDP from 3.0.0 before 3.33.0 contains a missing authentication vulnerability in the shadow server's fast-path input handlers in fastpath.c that allows unaut…
+信号: 有 PoC
+[Exploit-Index FreeRDP/FreeRDP(未验证)(仅README)](https://github.com/FreeRDP/FreeRDP) · [www.vulncheck.com/advisories/freerdp-3.0](https://www.vulncheck.com/advisories/freerdp-3.0.0-before-3.33.0-missing-authentication-via-fast-path-input-pdus)</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel OData敏感信息泄露</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-126635</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-126635-2026-12-03</guid>
+      <description>CVE-2026-126635 · P1 重点关注 · 披露 2026-12-03 · 组件 ERP/业务系统 · CVSS 7.5 · 类型 信息泄露 · 难度 低(远程·免认证)
+Exposure of Sensitive Information to an Unauthorized Actor vulnerability in Apache Camel OData component.
+信号: 命中关注词 exchange</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Theia终端RPC缺失认证可执行命令</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-10054</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-10054-2026-12-03</guid>
+      <description>CVE-2026-10054 · P1 重点关注 · 披露 2026-12-03 · CVSS 8.8 · EPSS 0.2%,前 12% · 类型 缺失认证/CWE-1385 · 难度 低(远程·免认证·需用户交互)
+Affected code paths: - packages/core/src/node/hosting/ws-origin-validator.ts: fail-open when Origin is absent or THEIA_HOSTS is unset - packages/core…
+信号: 有 PoC | 命中关注词 gitlab
+[googlesky/CVE-2026-10054 0★(有源码)](https://github.com/googlesky/CVE-2026-10054)</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]salt-ssh过滤绕过致主控RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-47811</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-47811-2026-12-03</guid>
+      <description>CVE-2026-47811 · P1 重点关注 · 披露 2026-12-03 · CVSS 8.8 · EPSS 0.5%,前 47% · 类型 参数拼接注入 · 难度 低(远程·需低权限)
+The salt-ssh option filter that blocks ProxyCommand used a case-sensitive check, but OpenSSH treats option names case-insensitively.
+信号: 命中关注词 openssh</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel Redis反序列化可致RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-133005</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-133005-2026-12-03</guid>
+      <description>CVE-2026-133005 · P1 重点关注 · 披露 2026-12-03 · 组件 数据库 · CVSS 8.8 · 类型 反序列化(RCE) · 难度 低(远程·需低权限)
+An attacker able to write to the Redis store used as the aggregation repository could place a crafted serialized value that leads to remote code execution when …
 信号:</description>
-      <pubDate>Wed, 02 Dec 2026 22:53:08 +0000</pubDate>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Drupal GraphQL模块授权错误</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-126725</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-126725-2026-12-03</guid>
+      <description>CVE-2026-126725 · P1 重点关注 · 披露 2026-11-26 · 组件 CMS · CVSS 9.1 · EPSS 0.4%,前 40% · 类型 授权错误 · 难度 低(远程·免认证)
+Incorrect Authorization vulnerability in Drupal GraphQL Core Schema allows Forceful Browsing.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]RabbitMQ短字符串校验缺失致连接中断</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-144246</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-144246-2026-12-03</guid>
+      <description>CVE-2026-144246 · P1 重点关注 · 披露 2026-12-03 · CVSS 7.7 · 类型 输入校验缺失 · 难度 低(远程·需低权限)
+RabbitMQ 4.1.0 before 4.1.17, 4.2.0 before 4.2.12, and 4.3.0 before 4.3.7 does not enforce the 255-byte shortstr key limit when converting nested maps in AMQP 1…
+信号: 命中关注词 exchange</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Camel Netty HTTP认证绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-115689</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-115689-2026-12-03</guid>
+      <description>CVE-2026-115689 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.1 · 类型 认证绕过 · 难度 低(远程·免认证)
+Improper Authentication vulnerability in Apache Camel Netty HTTP component.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Zimbra OnlyOffice令牌越权</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-93646</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-93646-2026-12-03</guid>
+      <description>CVE-2026-93646 · P1 重点关注 · 披露 2026-12-03 · 组件 OA/协同办公 · CVSS 9.8 · 类型 授权错误 · 难度 低(远程·免认证)
+An authorization vulnerability in the OnlyOffice integration of Zimbra Collaboration Suite (ZCS) allows an editor-session JSON Web Token to authorize an arbitra…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel平台HTTP认证绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-107485</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-107485-2026-12-03</guid>
+      <description>CVE-2026-107485 · P1 重点关注 · 披露 2026-12-03 · CVSS 8.6 · 类型 认证绕过 · 难度 低(远程·免认证)
+Improper Authentication vulnerability in Apache Camel Platform HTTP Main component.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Camel LRA关键功能缺失认证</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-109128</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-109128-2026-12-03</guid>
+      <description>CVE-2026-109128 · P1 重点关注 · 披露 2026-12-03 · CVSS 7.5 · 类型 缺失认证 · 难度 低(远程·免认证)
+Missing Authentication for Critical Function vulnerability in Apache Camel LRA component.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM AIX 未授权 命令注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-121835</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-121835-2026-12-03</guid>
+      <description>CVE-2026-121835 · P1 重点关注 · 披露 2026-12-03 · 组件 操作系统 · CVSS 9.8 · EPSS 1.9%,前 81% · 类型 命令注入 · 难度 低(远程·免认证)
+IBM AIX 7.2, and 7.3 and VIOS 4.1 could allow a remote attacker to execute arbitrary commands due to improper neutralization of special elements used in an OS c…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM Langflow OSS 代码注入(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-115550</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-115550-2026-12-03</guid>
+      <description>CVE-2026-115550 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.8%,前 59% · 类型 代码注入(RCE) · 难度 低(远程·需低权限)
+IBM Langflow OSS 1.0.0 through 1.13.0 could allow a remote authenticated attacker to execute arbitrary code due to improper neutralization of special elements u…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM Langflow OSS 代码注入(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-115555</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-115555-2026-12-03</guid>
+      <description>CVE-2026-115555 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.8%,前 57% · 类型 代码注入(RCE) · 难度 低(远程·需低权限)
+IBM Langflow OSS 1.0.0 through 1.13.0 could allow a remote authenticated attacker to execute arbitrary code due to improper control of code generation during th…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]未授权 命令注入(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-125618</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-125618-2026-12-03</guid>
+      <description>CVE-2026-125618 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.8 · EPSS 0.7%,前 55% · 类型 命令注入(RCE) · 难度 低(远程·免认证)
+IBM Aspera HTTP Gateway 1.4.1 through 2.3.5 could allow an unauthenticated user to execute arbitrary commands with elevated privileges on the system due to impr…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Submarine API认证绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-129817</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-129817-2026-12-03</guid>
+      <description>CVE-2026-129817 · P1 重点关注 · 披露 2026-11-27 · CVSS 9.8 · EPSS 0.4%,前 39% · 类型 认证绕过 · 难度 低(远程·免认证)
+ UNSUPPORTED WHEN ASSIGNED  Improper Authentication vulnerability in Apache Submarine. Authorization rules on the API can be bypassed.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM Financial Transaction Manager 未授权 代码注入(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-18168</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-18168-2026-12-03</guid>
+      <description>CVE-2026-18168 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.8 · 类型 代码注入(RCE) · 难度 低(远程·免认证)
+IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1 could allow a remote a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM Financial Transaction Manager 反序列化(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-18155</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-18155-2026-12-03</guid>
+      <description>CVE-2026-18155 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.6 · 类型 反序列化(RCE) · 难度 低(需相邻网络·免认证)
+IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1 and could allow a remo…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]IBM Financial Transaction Manager 反序列化(RCE)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-18158</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-18158-2026-12-03</guid>
+      <description>CVE-2026-18158 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.6 · 类型 反序列化(RCE) · 难度 低(需相邻网络·免认证)
+IBM Financial Transaction Manager (FTM) 4.0.6.0 through 4.0.6.0 iFix6, 4.0.7.0, 4.0.8.0, 4.0.9.0, 4.0.10.0, and 4.0.11.0 through 4.0.11.1 could allow a remote a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Nik Voice插件未授权文件上传RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-143966</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-143966-2026-12-03</guid>
+      <description>CVE-2026-143966 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.8 · 类型 任意文件上传 · 难度 低(远程·免认证)
+Nik Voice Ticketing AI before 1.2.5 contains an unrestricted file upload vulnerability that allows unauthenticated attackers to upload PHP files via the /nikvot…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]OFBiz图片功能路径遍历越权读写</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-129917</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-129917-2026-12-03</guid>
+      <description>CVE-2026-129917 · P1 重点关注 · 披露 2026-12-03 · CVSS 待定(NVD 未评分) · 类型 路径遍历/任意文件读取
+Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the image frame feature of the Catalog Manager in Apache OFBiz 24.09 before 24…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]OFBiz目录URL过滤未授权路径遍历</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-134928</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-134928-2026-12-03</guid>
+      <description>CVE-2026-134928 · P1 重点关注 · 披露 2026-12-03 · CVSS 待定(NVD 未评分) · 类型 路径遍历/任意文件读取
+Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') in the catalog URL filters in Apache OFBiz 24.09 before 24.09.09 on all platforms…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Net 未授权 CWE-777</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-124294</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-124294-2026-12-03</guid>
+      <description>CVE-2026-124294 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.8 · EPSS 0.6%,前 49% · 类型 CWE-777 · 难度 低(远程·免认证)
+Net::Server versions through 2.018 for Perl admit unlisted clients when an allow rule contains top-level alternation, as allow_deny anchors only the first and l…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Dag 未授权 CWE-1336</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-120353</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-120353-2026-12-03</guid>
+      <description>CVE-2026-120353 · P1 重点关注 · 披露 2026-11-26 · 组件 容器/虚拟化 · CVSS 9.8 · EPSS 0.4%,前 34% · 类型 CWE-1336 · 难度 低(远程·免认证)
+An attacker who can only trigger a Dag run (for example a user with trigger permission supplying run conf), or who controls text that a Dag passes into one of t…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Email 未授权 CWE-116</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-120362</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-120362-2026-12-03</guid>
+      <description>CVE-2026-120362 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.8 · EPSS 0.4%,前 32% · 类型 CWE-116 · 难度 低(远程·免认证)
+Email::Address::XS versions before 1.06 for Perl allow injection of extra addresses when formatting a display name that contains "=?".
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Net 未授权 CWE-436</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-124306</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-124306-2026-12-03</guid>
+      <description>CVE-2026-124306 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.4 · EPSS 0.3%,前 22% · 类型 CWE-436 · 难度 低(远程·免认证)
+Net::Server::HTTP versions through 2.018 for Perl allow a remote client to reach an app handler that a reverse proxy blocks, via dot segments that app dispatch …
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Net 未授权 资源分配无限制</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-135843</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-135843-2026-12-03</guid>
+      <description>CVE-2026-135843 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.1 · EPSS 0.4%,前 36% · 类型 资源分配无限制 · 难度 低(远程·免认证)
+Net::Server::PSGI versions through 2.018 for Perl allow a client that stops reading a response to hold a server process indefinitely, as the timeout_idle alarm …
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Message 未授权 资源分配无限制</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-138258</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-138258-2026-12-03</guid>
+      <description>CVE-2026-138258 · P1 重点关注 · 披露 2026-11-29 · CVSS 9.1 · EPSS 0.4%,前 31% · 类型 资源分配无限制 · 难度 低(远程·免认证)
+HTTP::Message::Signature versions before 0.1.1 for Perl download public keys from a client-named host without a response size limit.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Net 未授权 CWE-789</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-124296</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-124296-2026-12-03</guid>
+      <description>CVE-2026-124296 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.1 · EPSS 0.3%,前 22% · 类型 CWE-789/死循环(DoS) · 难度 低(远程·免认证)
+Net::Server::HTTP versions through 2.018 for Perl allow a single request to abort a worker with out-of-memory via the client's Content-Length used as a read siz…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Net 未授权 CWE-243</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-124299</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-124299-2026-12-03</guid>
+      <description>CVE-2026-124299 · P1 重点关注 · 披露 2026-11-30 · CVSS 9.1 · EPSS 0.3%,前 21% · 类型 CWE-243 · 难度 低(远程·免认证)
+Net::Server versions through 2.018 for Perl allow file access outside the chroot jail via relative paths when post_bind calls chroot without chdir.
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]JooDatabase搜索参数未授权SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-142141</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-142141-2026-12-03</guid>
+      <description>CVE-2026-142141 · P1 重点关注 · 披露 2026-12-03 · 组件 CMS · CVSS 8.7 · 类型 SQL注入 · 难度 低(远程·免认证)
+Joomla Extension - joodb.feenders.de - Unauthenticated SQL injection in catalog search and ordering in JooDatabase extension 1.0.0-5.2.0 - The searchfield and o…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Foodle插件未授权SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-143961</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-143961-2026-12-03</guid>
+      <description>CVE-2026-143961 · P1 重点关注 · 披露 2026-12-03 · CVSS 7.5 · 类型 SQL注入 · 难度 低(远程·免认证)
+Foodle Add-on for Democracy Poll before 2.6.1.3 contains an sql injection vulnerability that allows unauthenticated attackers to inject SQL through the foodle_i…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]OFBiz培训审批Groovy注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-133711</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-133711-2026-12-03</guid>
+      <description>CVE-2026-133711 · P2 保持关注 · 披露 2026-12-03 · CVSS 待定(NVD 未评分) · 类型 代码注入(RCE)
+Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') in the Human Resources training approvals form in Apache OFBiz 24.09 befo…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]TeamCity代理注册认证绕过接管构建节点</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-136858</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-136858-2026-12-03</guid>
+      <description>CVE-2026-136858 · P1 重点关注 · 披露 2026-12-02 · 组件 开发运维/CI · CVSS 9.1 · EPSS 1.5%,前 76% · 类型 越权(IDOR) · 难度 低(远程·免认证)
+In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Zimbra归档扩展委派管理员提权</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137848</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137848-2026-12-03</guid>
+      <description>CVE-2026-137848 · P1 重点关注 · 披露 2026-12-03 · 组件 邮件系统 · CVSS 8.8 · 类型 缺失授权(越权) · 难度 低(远程·需低权限)
+A privilege escalation vulnerability in the archiving extension of Zimbra Collaboration Suite (ZCS) allows a scoped delegated administrator to create a global a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Zimbra OnlyOffice编辑令牌SSRF</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-93644</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-93644-2026-12-03</guid>
+      <description>CVE-2026-93644 · P1 重点关注 · 披露 2026-12-03 · 组件 OA/协同办公 · CVSS 8.6 · 类型 授权错误/SSRF · 难度 低(远程·免认证)
+A server-side request forgery vulnerability in the OnlyOffice integration of Zimbra Collaboration Suite (ZCS) allows a holder of an editor token to retrieve inf…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Retainful插件空密钥伪造HMAC绕过认证</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-143968</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-143968-2026-12-03</guid>
+      <description>CVE-2026-143968 · P1 重点关注 · 披露 2026-12-03 · CVSS 7.5 · 类型 CWE-1394 · 难度 低(远程·免认证)
+Retainful - WooCommerce Abandoned Cart Recovery plugin before 2.6.46 contains an authentication bypass vulnerability in the /retainful-api/v1/coupon REST route …
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Central Management System SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-19214</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-19214-2026-12-03</guid>
+      <description>CVE-2026-19214 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.9%,前 60% · 类型 SQL注入 · 难度 低(远程·需低权限)
+An improper neutralization of special elements used in an SQL command vulnerability in Central Management System package in DSM before 2.1.5-0744, 3.1.2-1025, a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Central Management System SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-19215</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-19215-2026-12-03</guid>
+      <description>CVE-2026-19215 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.9%,前 60% · 类型 SQL注入 · 难度 低(远程·需低权限)
+An improper neutralization of special elements used in an SQL command vulnerability in Central Management System package in DSM before 2.1.5-0744, 3.1.2-1025, a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Central Management System SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-19216</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-19216-2026-12-03</guid>
+      <description>CVE-2026-19216 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.9%,前 60% · 类型 SQL注入 · 难度 低(远程·需低权限)
+An improper neutralization of special elements used in an SQL command vulnerability in Central Management System package in DSM before 2.1.5-0744, 3.1.2-1025, a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Central Management System SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-18919</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-18919-2026-12-03</guid>
+      <description>CVE-2026-18919 · P1 重点关注 · 披露 2026-12-03 · CVSS 9.9 · EPSS 0.8%,前 57% · 类型 SQL注入 · 难度 低(远程·需低权限)
+An improper neutralization of special elements used in an SQL command vulnerability in Central Management System package in DSM before 2.1.5-0744, 3.1.2-1025, a…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Classic Web Client 未授权 XSS</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137834</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137834-2026-12-03</guid>
+      <description>CVE-2026-137834 · P1 重点关注 · 披露 2026-12-03 · 组件 邮件系统 · CVSS 9.3 · 类型 XSS · 难度 低(远程·免认证·需用户交互)
+A stored cross-site scripting vulnerability in the Classic Web Client of Zimbra Collaboration Suite (ZCS) allows an unauthenticated email sender to execute Java…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Attach Mail Zimlet 未授权 XSS</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137835</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137835-2026-12-03</guid>
+      <description>CVE-2026-137835 · P1 重点关注 · 披露 2026-12-03 · 组件 邮件系统 · CVSS 9.3 · 类型 XSS · 难度 低(远程·免认证·需用户交互)
+A stored cross-site scripting vulnerability in the bundled Attach Mail Zimlet of Zimbra Collaboration Suite (ZCS) allows an unauthenticated sender to execute Ja…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Zimbra Collaboration Suite 未授权 XSS</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137836</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137836-2026-12-03</guid>
+      <description>CVE-2026-137836 · P1 重点关注 · 披露 2026-12-03 · 组件 邮件系统 · CVSS 9.3 · 类型 XSS/CWE-1116 · 难度 低(远程·免认证·需用户交互)
+A stored cross-site scripting vulnerability in the XML sanitizer of Zimbra Collaboration Suite (ZCS) allows an unauthenticated sender to execute JavaScript thro…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Zimbra Collaboration Suite 未授权 XSS</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137837</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137837-2026-12-03</guid>
+      <description>CVE-2026-137837 · P1 重点关注 · 披露 2026-12-03 · 组件 邮件系统 · CVSS 9.3 · 类型 XSS · 难度 低(远程·免认证·需用户交互)
+A stored cross-site scripting vulnerability in the XML sanitizer of Zimbra Collaboration Suite (ZCS) allows an unauthenticated sender to execute JavaScript thro…
+信号:</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
+    </item>
+    <item>
+      <title>今日要点</title>
+      <description>- Acronis备份授权错误已入KEV，确认在野利用。
+- ToolJet代码注入CVSS9.8且已有PoC，优先排查暴露实例。
+- 批量公告含多个9.8+ RCE，Apache两处反序列化缺版本信息。
+- 清单未见勒索软件标记，但备份与OA系统仍是高风险入口。</description>
+      <pubDate>Thu, 03 Dec 2026 22:17:47 +0000</pubDate>
     </item>
   </channel>
 </rss>

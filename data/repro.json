@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-12-02T22:53:08+00:00",
- "count": 246,
+ "updated_at": "2026-12-03T22:17:47+00:00",
+ "count": 248,
  "count_recommended": 52,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -5464,6 +5464,46 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-93646",
+   "title": "Zimbra OnlyOffice令牌越权",
+   "first_seen": "2026-12-03",
+   "last_seen": "2026-12-03",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-03",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "需公开Briefcase文档或普通用户文档获编辑令牌，换绑任意脚本",
+   "impact_scope": "邮件协作系统，常直接暴露公网",
+   "action_zh": "升级Zimbra修复版本，不需要时禁用OnlyOffice集成",
+   "summary_zh": "持编辑会话JWT者可授权任意DocBuilder脚本，公开Briefcase文档可被未认证者取令牌",
+   "category": "OA/协同办公",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/jburgess-r7/zimbra-vulnerability-tracker"
+    },
+    {
+     "label": "参考",
+     "url": "https://rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-93646",
+   "change_note": null
+  },
+  {
    "id": "CVE-2023-54425",
    "title": "科达凤凰监控平台任意文件上传",
    "first_seen": "2026-12-01",
@@ -10001,6 +10041,42 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-16516",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-10054",
+   "title": "Theia终端RPC缺失认证可执行命令",
+   "first_seen": "2026-12-03",
+   "last_seen": "2026-12-03",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-12-03",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "终端RPC无认证，Origin缺失或THEIA_HOSTS未设",
+   "impact_scope": "云IDE/开发平台，常暴露内网",
+   "action_zh": "升级@theia/core与@theia/terminal至1.73.0",
+   "summary_zh": "未授权攻击者可绕过WebSocket Origin校验并调用终端RPC，在服务端执行命令。",
+   "category": null,
+   "cvss": 8.8,
+   "epss": 0.0021,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/googlesky/CVE-2026-10054",
+     "label": "googlesky/CVE-2026-10054 0★(有源码)"
+    }
+   ],
+   "affected": "npm:@theia/core >= 1.8.1, < 1.73.0(修复: 1.73.0); npm:@theia/terminal >= 1.8.1, < 1.73.0(修复: 1.73.0)",
+   "patched": true,
+   "refs": [],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-10054",
    "change_note": null
   }
  ],

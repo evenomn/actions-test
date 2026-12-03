@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-02 22:53 UTC · 共 **246** 条(强烈推荐 52 / 值得 194)
+**更新**: 2026-12-03 22:17 UTC · 共 **248** 条(强烈推荐 52 / 值得 196)
 
 ---
 
@@ -1045,6 +1045,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
 
+### Zimbra OnlyOffice令牌越权
+[CVE-2026-93646](https://nvd.nist.gov/vuln/detail/CVE-2026-93646) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-12-03 | 入库 2026-12-03
+持编辑会话JWT者可授权任意DocBuilder脚本，公开Briefcase文档可被未认证者取令牌
+复现: 值得 — 需公开Briefcase文档或普通用户文档获编辑令牌，换绑任意脚本 · 影响面: 邮件协作系统，常直接暴露公网
+处置: 升级Zimbra修复版本，不需要时禁用OnlyOffice集成
+参考: [参考](https://github.com/jburgess-r7/zimbra-vulnerability-tracker) · [参考](https://rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2)
+
 ### 科达凤凰监控平台任意文件上传
 [CVE-2023-54425](https://nvd.nist.gov/vuln/detail/CVE-2023-54425) | P1 重点关注 | CVSS 9.8 | 披露 2026-11-30 | 入库 2026-12-01
 未授权攻击者向upload_fcgi上传构造文件，可写出上传目录并在Web路径执行代码
@@ -1806,3 +1813,12 @@ PoC: [abraxas/cve-2026-135150-lab 1★(有源码)](https://github.com/abraxas/cv
 [CVE-2026-16516](https://nvd.nist.gov/vuln/detail/CVE-2026-16516) | CVSS 9.0 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://github.com/wolfSSL/wolfssh/commit/31d13697a608fa1bf9eec11aa6eff1503ade836f) · [参考](https://github.com/wolfSSL/wolfssh/issues/1012)
+
+### Theia终端RPC缺失认证可执行命令
+[CVE-2026-10054](https://nvd.nist.gov/vuln/detail/CVE-2026-10054) | P1 重点关注 | CVSS 8.8 | EPSS 0.2% | 披露 2026-12-03 | 入库 2026-12-03
+PoC 源码可用 | 开源,可源码审计复现
+未授权攻击者可绕过WebSocket Origin校验并调用终端RPC，在服务端执行命令。
+复现: 值得 — 终端RPC无认证，Origin缺失或THEIA_HOSTS未设 · 影响面: 云IDE/开发平台，常暴露内网
+处置: 升级@theia/core与@theia/terminal至1.73.0
+影响: npm:@theia/core >= 1.8.1, < 1.73.0(修复: 1.73.0); npm:@theia/terminal >= 1.8.1, < 1.73.0(修复: 1.73.0)
+PoC: [googlesky/CVE-2026-10054 0★(有源码)](https://github.com/googlesky/CVE-2026-10054)
