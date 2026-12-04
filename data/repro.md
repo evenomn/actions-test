@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-04 02:06 UTC · 共 **248** 条(强烈推荐 52 / 值得 196)
+**更新**: 2026-12-04 11:40 UTC · 共 **249** 条(强烈推荐 53 / 值得 196)
 
 ---
 
@@ -443,6 +443,13 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 处置: 应用Oracle CPU补丁；限制不可信网络访问受影响API
 影响: Oracle(产品与版本待 NVD/厂商补充)
 参考: [参考](https://www.oracle.com/security-alerts/alert-cve-2026-91403.html)
+
+### BDCOM路由器Boa认证绕过
+[CVE-2026-105102](https://nvd.nist.gov/vuln/detail/CVE-2026-105102) | P1 重点关注 | OA/协同办公 | CVSS 8.8 | 披露 2026-12-04 | 入库 2026-12-04
+未认证攻击者利用Boa Web接口认证缺陷下载含明文管理员凭据的完整设备配置
+复现: 强烈推荐 — 未授权访问Boa Web配置下载接口 · 影响面: 边界路由器，管理面暴露
+处置: 升级固件；限制Boa管理接口公网访问并更换管理员密码
+参考: [参考](https://github.com/BlackHatExploitation/bdcom-router-vulns) · [参考](https://www.cve.org/CVERecord?id=CVE-2026-105108)
 
 ### FortiMail认证缺陷可越权操作隔离邮件
 [CVE-2026-126160](https://nvd.nist.gov/vuln/detail/CVE-2026-126160) | P0 立即处置 | 边界设备/VPN | CVSS 8.2 | 披露 2026-11-11 | 入库 2026-11-11
