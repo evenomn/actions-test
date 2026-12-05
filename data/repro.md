@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-05 09:18 UTC · 共 **250** 条(强烈推荐 53 / 值得 197)
+**更新**: 2026-12-05 18:14 UTC · 共 **251** 条(强烈推荐 53 / 值得 198)
 
 ---
 
@@ -781,6 +781,13 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### TOTOLINK CA1200登录认证绕过
+[CVE-2026-144988](https://nvd.nist.gov/vuln/detail/CVE-2026-144988) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-05 | 入库 2026-12-05
+远程攻击者可构造 authCode 绕过登录认证，控制设备管理面
+复现: 值得 — 入口Form_Login的authCode参数，构造值绕过认证 · 影响面: PoE无线AP/路由器，管理面暴露
+处置: 升级至厂商修复固件；临时限制Web管理接口访问
+参考: [参考](https://vuldb.com/cve/CVE-2026-144988) · [参考](https://vuldb.com/submit/1097351) · [参考](https://vuldb.com/vuln/449766)
 
 ### DIR-X1860Z栈溢出RCE
 [CVE-2026-138278](https://nvd.nist.gov/vuln/detail/CVE-2026-138278) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-11-29 | 入库 2026-11-30
