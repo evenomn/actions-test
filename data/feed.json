@@ -1,179 +1,2278 @@
 {
  "version": 3,
- "generated_at": "2026-12-04T23:58:50+00:00",
- "lookback_hours": 5,
- "count": 4,
+ "generated_at": "2026-12-05T04:42:53+00:00",
+ "lookback_hours": 24,
+ "count": 86,
  "stats": {
-  "total": 4,
+  "total": 86,
   "by_tier": {
-   "critical": 4
+   "high": 51,
+   "critical": 35
   },
   "by_urgency": {
-   "P0 立即处置": 3,
-   "P1 重点关注": 1
+   "P1 重点关注": 58,
+   "P2 保持关注": 28
   },
   "by_category": {
-   "未知": 3,
-   "网络设备": 1
+   "未知": 57,
+   "容器/虚拟化": 7,
+   "CMS": 6,
+   "开发库/依赖": 5,
+   "Web框架": 3,
+   "安全设备": 2,
+   "操作系统": 2,
+   "网络设备": 1,
+   "ERP/业务系统": 1,
+   "数据库": 1,
+   "监控运维": 1
   },
-  "kev": 3,
+  "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
- "briefing": [],
+ "briefing": [
+  "- 清单无KEV、勒索软件或PoC/模板情报，暂未见在野利用证据。",
+  "- Drupal集中披露3个漏洞，容器/虚拟化多项9.8分认证绕过。",
+  "- 最急：CVE-2026-120361代码注入RCE，立即修补。",
+  "- SQL注入与容器认证绕过同为9.8，建议纳入首批排查。",
+  "- engine.io <6.6.13已修复；缺版本信息漏洞需待厂商补充。"
+ ],
  "items": [
   {
-   "id": "CVE-2026-80325",
-   "tier": "critical",
-   "title": "PingIDM权限错误致任意脚本执行",
-   "title_zh": "PingIDM权限错误致任意脚本执行",
-   "summary_zh": "已认证用户借策略对象校验执行任意脚本，夺取IDM控制权",
-   "published": "2026-12-02T21:18:17.430",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": 0.00697,
-   "epss_percentile": 0.54434,
+   "id": "CVE-2026-142395",
+   "tier": "high",
+   "title": "Drupal Mail Safety反序列化",
+   "title_zh": "Drupal Mail Safety反序列化",
+   "summary_zh": "能向Mail Safety提交受控数据的攻击者可触发对象注入，进而执行任意代码。",
+   "published": "2026-12-04T23:16:51.273",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
    "cwe_labels": [
-    "权限错误"
+    "反序列化(RCE)"
    ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [
-    "pingidentity pingidm"
-   ],
-   "affected": "pingidentity pingidm >=7.3.0 <=7.3.3; pingidentity pingidm >=7.4.0 <=7.4.3",
+   "vuln_class": "RCE",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://product-downloads.pingidentity.com/browse/idm/featured"
-    },
-    {
-     "label": "参考",
-     "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325"
+     "url": "https://www.drupal.org/sa-contrib-2026-341"
     }
    ],
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-07",
+   "kev": false,
+   "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": "升级至7.3.4/7.4.4以上，收紧策略管理权限",
-   "repro_worthy": "一般",
-   "repro_note": "认证后经策略对象校验入口提交脚本，需策略管理权限",
-   "impact_scope": "身份管理服务器，常为内网核心",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
-   "description": "Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update."
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Mail Safety至厂商修复版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方模块，需启用",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142395",
+   "description": "Deserialization of Untrusted Data vulnerability in Drupal Mail Safety allows Object Injection. This issue affects Mail Safety versions: from 0.0.0 to 2.1.1, from 2.2.0 to 2.2.1."
   },
   {
-   "id": "CVE-2026-139934",
+   "id": "CVE-2026-142428",
+   "tier": "high",
+   "title": "Drupal ECA表达式注入RCE",
+   "title_zh": "Drupal ECA表达式注入RCE",
+   "summary_zh": "具备表达式输入权限的攻击者可注入表达式语言，导致代码执行。",
+   "published": "2026-12-04T23:16:54.927",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-917"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.drupal.org/sa-contrib-2026-374"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级ECA Expression Language至修复版",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方模块，需启用",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142428",
+   "description": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Drupal ECA Expression Language allows Code Injection. This issue affects ECA Expression Language versions: from 0.0.0 to 1.0.1, from 2.0.0 to 2.0.1."
+  },
+  {
+   "id": "CVE-2026-120361",
    "tier": "critical",
-   "title": "Azure API管理授权错误提权",
-   "title_zh": "Azure API管理授权错误提权",
-   "summary_zh": "未授权攻击者可经网络利用授权缺陷提升权限，控制API管理资源",
-   "published": "2026-12-04T00:19:11.340",
+   "title": "FindBin::Bin脚本目录代码注入",
+   "title_zh": "FindBin::Bin脚本目录代码注入",
+   "summary_zh": "可命名脚本所在目录的攻击者能通过目录名触发字符串eval，以运行脚本用户权限执行代码。",
+   "published": "2026-11-30T01:17:03.823",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": 0.01499,
-   "epss_percentile": 0.75151,
+   "epss": 0.00399,
+   "epss_percentile": 0.36245,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://metacpan.org/release/LEMBARK/FindBin-libs-v5.4.0/changes"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级FindBin::Bin至5.4.0及以上",
+   "repro_worthy": "一般",
+   "repro_note": "需控制脚本目录名并诱导运行脚本；入口为目录名字符串eval",
+   "impact_scope": "Perl脚本运行环境，开发/运维链",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120361",
+   "description": "FindBin::Bin versions from 4.0.1 before 5.4.0 for Perl execute code from the script's directory name via a string eval. An attacker who can name a directory can run code as any user who runs a script inside it."
+  },
+  {
+   "id": "CVE-2026-137097",
+   "tier": "critical",
+   "title": "Net::WoRMS SOAP响应注入",
+   "title_zh": "Net::WoRMS SOAP响应注入",
+   "summary_zh": "能控制SOAP响应的攻击者可注入SQL，并在生成脚本导入数据库时执行任意SQL。",
+   "published": "2026-11-30T22:17:27.813",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.0046,
+   "epss_percentile": 0.41557,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://metacpan.org/release/HUCKFINN/Net-WoRMS-1.901/diff/HUCKFINN/Net-WoRMS-1.9"
+    },
+    {
+     "label": "参考",
+     "url": "https://metacpan.org/release/HUCKFINN/Net-WoRMS-1.901/source/CHANGELOG"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/30/23"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Net::WoRMS至1.901及以上",
+   "repro_worthy": "一般",
+   "repro_note": "需控制默认SOAP端点响应中的字段，再加载生成SQL脚本",
+   "impact_scope": "Perl数据导入链，网络中间人可触发",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137097",
+   "description": "Net::WoRMS versions before 1.901 for Perl allow SQL injection via SOAP response fields in the SQL output of printRecord. An attacker who controls the SOAP response, including anyone on the network path to the default endpoint, can run arbitrary SQL when the generated script is loaded into a database."
+  },
+  {
+   "id": "CVE-2026-142400",
+   "tier": "high",
+   "title": "Drupal OIDC/OAuth大小写提权",
+   "title_zh": "Drupal OIDC/OAuth大小写提权",
+   "summary_zh": "攻击者可利用大小写处理差异绕过身份匹配，获取更高权限账户。",
+   "published": "2026-12-04T23:16:51.837",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "大小写处理不一致"
+   ],
+   "vuln_class": "提权",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.drupal.org/sa-contrib-2026-346"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OIDC/OAuth客户端至厂商修复版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方认证模块",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142400",
+   "description": "Improper Handling of Case Sensitivity vulnerability in Drupal OpenID Connect / OAuth client allows Privilege Escalation. This issue affects OpenID Connect / OAuth client versions: from 0.0.0 to 1.7.0."
+  },
+  {
+   "id": "CVE-2026-142401",
+   "tier": "high",
+   "title": "Drupal SAML大小写提权",
+   "title_zh": "Drupal SAML大小写提权",
+   "summary_zh": "攻击者可利用大小写处理差异绕过身份校验，获取更高权限。",
+   "published": "2026-12-04T23:16:51.970",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "大小写处理不一致"
+   ],
+   "vuln_class": "提权",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.drupal.org/sa-contrib-2026-347"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级SAML Authentication至厂商修复版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方认证模块",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142401",
+   "description": "Improper Handling of Case Sensitivity vulnerability in Drupal SAML Authentication allows Privilege Escalation. This issue affects SAML Authentication versions: from 0.0.0 to 3.16.0."
+  },
+  {
+   "id": "CVE-2026-142413",
+   "tier": "high",
+   "title": "Drupal数据库导出权限错误",
+   "title_zh": "Drupal数据库导出权限错误",
+   "summary_zh": "低权限用户可利用错误权限配置访问数据库导出功能，获取敏感数据。",
+   "published": "2026-12-04T23:16:53.283",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限错误"
+   ],
+   "vuln_class": "提权",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.drupal.org/sa-contrib-2026-359"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Database Export UI至厂商修复版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方模块，数据泄露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142413",
+   "description": "Incorrect Permission Assignment for Critical Resource vulnerability in Drupal Database Export UI allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Database Export UI versions: from 0.0.0 to 1.0.6."
+  },
+  {
+   "id": "CVE-2026-142417",
+   "tier": "high",
+   "title": "Drupal ID4me大小写提权",
+   "title_zh": "Drupal ID4me大小写提权",
+   "summary_zh": "攻击者可利用大小写处理差异绕过身份校验，获取更高权限。",
+   "published": "2026-12-04T23:16:53.787",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "大小写处理不一致"
+   ],
+   "vuln_class": "提权",
+   "fame_term": "drupal",
+   "difficulty": null,
+   "products": [],
+   "affected": "Drupal(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.drupal.org/sa-contrib-2026-363"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级ID4me至厂商修复版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Drupal站点第三方认证模块",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142417",
+   "description": "Improper Handling of Case Sensitivity vulnerability in Drupal ID4me allows Privilege Escalation. This issue affects ID4me versions: from 0.0.0 to 2.0.3."
+  },
+  {
+   "id": "CVE-2026-112162",
+   "tier": "critical",
+   "title": "OpenMeetings空密码认证绕过",
+   "title_zh": "OpenMeetings空密码认证绕过",
+   "summary_zh": "未认证远程攻击者提交LDAP用户登录名并将密码置空，即可冒充任意用户登录。",
+   "published": "2026-11-30T08:17:55.597",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00474,
+   "epss_percentile": 0.42599,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/pmw9gto6pc9f05oy6hr4v8vbs56fx5vc"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Apache OpenMeetings至厂商修复版本",
+   "repro_worthy": "一般",
+   "repro_note": "向登录接口提交已有LDAP用户名与空密码，验证是否登录成功",
+   "impact_scope": "Web会议系统，可能暴露公网/内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-112162",
+   "description": "Authentication bypass using an alternate path or channel vulnerability in Apache OpenMeetings. An unauthenticated remote attacker can log in as any existing LDAP-backed user by submitting that user's login with an EMPTY password."
+  },
+  {
+   "id": "CVE-2026-133644",
+   "tier": "critical",
+   "title": "Apache Struts方法级授权绕过",
+   "title_zh": "Apache Struts方法级授权绕过",
+   "summary_zh": "远程攻击者可用非预期HTTP方法访问受@HttpPost等限制的Action，绕过授权。",
+   "published": "2026-11-30T12:18:02.860",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00378,
+   "epss_percentile": 0.33863,
    "cwe_labels": [
     "授权错误"
    ],
    "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
-   "products": [
-    "microsoft azure_api_management"
-   ],
-   "affected": "microsoft azure_api_management",
+   "products": [],
+   "affected": null,
    "ghsa_url": null,
    "refs": [
     {
-     "label": "厂商通告",
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+     "label": "参考",
+     "url": "https://cwiki.apache.org/confluence/display/WW/S2-088"
     },
     {
      "label": "参考",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934"
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/30/13"
     }
    ],
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-07",
+   "kev": false,
+   "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": "按微软公告修复并审计API管理权限",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Apache Struts至厂商修复版本并核查方法注解",
    "repro_worthy": "一般",
-   "repro_note": "未授权经网络调用API管理接口，触发授权校验缺陷",
-   "impact_scope": "云上API网关，暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
-   "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network."
+   "repro_note": "对受@HttpPost等限制的Action改用GET等非预期方法请求",
+   "impact_scope": "Java Web框架，广泛部署于业务系统",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133644",
+   "description": "Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost."
   },
   {
-   "id": "CVE-2026-80326",
+   "id": "CVE-2026-80257",
    "tier": "critical",
-   "title": "PingIDM权限保留缺陷致提权",
-   "title_zh": "PingIDM权限保留缺陷致提权",
-   "summary_zh": "低权限用户通过复制托管对象绕过字段级访问控制，获取更高权限",
-   "published": "2026-12-02T21:18:17.590",
+   "title": "OpenMeetings邀请链接重放越权",
+   "title_zh": "OpenMeetings邀请链接重放越权",
+   "summary_zh": "攻击者截获并重放生成邀请链接请求，篡改参数后可以任意用户身份获得授权。",
+   "published": "2026-11-30T08:17:58.730",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00358,
+   "epss_percentile": 0.31591,
+   "cwe_labels": [
+    "认证绕过(中间人)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/6zngxzy1428k42tgntrb2v0ccgj2lw23"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OpenMeetings至厂商修复版本并校验邀请请求",
+   "repro_worthy": "一般",
+   "repro_note": "截获“生成URL”请求后篡改参数重放，验证邀请链接越权",
+   "impact_scope": "Web会议系统，邀请链接可外泄",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80257",
+   "description": "Authentication bypass by capture-replay vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 2.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Attacker can use \"Generate URL\" UI dialog to capture valid request and resend it with modified parameters to get invitation URL and be authorized as any other OM user. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-89194",
+   "tier": "critical",
+   "title": "OpenMeetings邀请链接免密登录",
+   "title_zh": "OpenMeetings邀请链接免密登录",
+   "summary_zh": "攻击者跟随受密码保护的邀请链接且不输入密码，即可取得已认证Web会话。",
+   "published": "2026-11-30T08:18:00.960",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.0034,
+   "epss_percentile": 0.29364,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/k4kwtjgbq0910wfc9qm0o6kpr3rojt5w"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OpenMeetings至厂商修复版本并限制邀请链接",
+   "repro_worthy": "一般",
+   "repro_note": "获取受密码保护的邀请链接，直接访问并检查是否建立会话",
+   "impact_scope": "Web会议系统，邀请链接是入口",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-89194",
+   "description": "Improper Authentication vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. An attacker can get authenticated WebSession by following password-protected invitation link without entering password. As a result room files and/or recordings can be accessed by \"guessing\" their ID. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-134747",
+   "tier": "critical",
+   "title": "OpenMeetings房间越权修改",
+   "title_zh": "OpenMeetings房间越权修改",
+   "summary_zh": "任意已登录OpenMeetings用户可通过构造WebService调用修改系统中任意房间。",
+   "published": "2026-11-30T08:17:57.097",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.00279,
+   "epss_percentile": 0.21866,
+   "cwe_labels": [
+    "越权(IDOR)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/8wh5h0vxo68skz669n969o6k81q84sjw"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OpenMeetings至9.2.0及以上",
+   "repro_worthy": "一般",
+   "repro_note": "以普通用户身份调用房间WebService并替换目标房间ID",
+   "impact_scope": "Web会议系统，普通用户可横向篡改",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134747",
+   "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings, Apache OpenMeetings Docker. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0; Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any OM user can modify any Room in a system via crafted webservice call. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-87728",
+   "tier": "critical",
+   "title": "OpenMeetings日历预约越权",
+   "title_zh": "OpenMeetings日历预约越权",
+   "summary_zh": "任意已登录用户可通过构造WebService调用夺取任意日历预约的所有权。",
+   "published": "2026-11-30T08:18:00.733",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.00279,
+   "epss_percentile": 0.21866,
+   "cwe_labels": [
+    "越权(IDOR)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/rk6pons869zvoo6nhonoqyxnc4z60soy"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OpenMeetings至9.2.0及以上",
+   "repro_worthy": "一般",
+   "repro_note": "以普通用户调用日历WebService并篡改预约所有者",
+   "impact_scope": "Web会议系统，协作数据可被篡改",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87728",
+   "description": "Authorization bypass through User-Controlled key vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Any OM user can take ownership of any calendar appointment via crafted webservice call Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-81037",
+   "tier": "critical",
+   "title": "OpenMeetings私聊房主持人越权",
+   "title_zh": "OpenMeetings私聊房主持人越权",
+   "summary_zh": "普通用户可在私有房间取得主持人权限，进而对其他房间参与者禁言或踢出。",
+   "published": "2026-11-30T08:18:00.180",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.00274,
+   "epss_percentile": 0.21126,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/d36xp08xvx5q7tkdzk3tbt7t39041hp5"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级OpenMeetings至9.2.0及以上",
+   "repro_worthy": "一般",
+   "repro_note": "以普通用户进入私有房间获取主持人权限，再操作其他房间",
+   "impact_scope": "Web会议系统，会议秩序可被破坏",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81037",
+   "description": "Incorrect Authorization vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any user is moderator in their private room. As moderator they can grant/deny rights (and kick/mute) participants in any other room. Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-144410",
+   "tier": "high",
+   "title": "Emby Server缺失授权致RCE",
+   "title_zh": "Emby Server缺失授权致RCE",
+   "summary_zh": "攻击者可利用缺失授权取得管理员会话，再借插件加载或文件上传执行代码。",
+   "published": "2026-12-04T18:17:29.730",
    "cvss": 8.8,
    "severity": "HIGH",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": 0.00605,
-   "epss_percentile": 0.5041,
+   "epss": null,
+   "epss_percentile": null,
    "cwe_labels": [
-    "CWE-281"
+    "越权(IDOR)",
+    "缺失授权(越权)"
    ],
    "vuln_class": null,
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
-   "products": [
-    "pingidentity pingidm"
-   ],
-   "affected": "pingidentity pingidm >=7.0.0 <=7.0.4; pingidentity pingidm >=7.1.0 <=7.1.6",
+   "products": [],
+   "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://product-downloads.pingidentity.com/browse/idm/featured"
+     "url": "https://emby.media/community/topic/150329-new-emby-server-41020-released"
     },
     {
      "label": "参考",
-     "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+     "url": "https://emby.media/community/topic/21348-emby-latest-versions"
     },
     {
      "label": "参考",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80326"
+     "url": "https://github.com/EmbySupport/Emby.Security/security/advisories/GHSA-vhxj-2424-338h"
     }
    ],
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-07",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": "exchange",
+   "urgency": "P2 保持关注",
+   "action_zh": "升级Emby Server至厂商修复版本并核查管理员账户",
+   "repro_worthy": "一般",
+   "repro_note": "入口为账户/会话相关接口；需验证缺失授权能否取得管理员会话",
+   "impact_scope": "媒体服务器，常暴露内网/公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144410",
+   "description": "Emby Server is a personal media server. On a standard installation the first-created account is the administrator, so the caller can gain an administrator session and use administrative file upload and plugin loading to execute code in the server process."
+  },
+  {
+   "id": "CVE-2026-144306",
+   "tier": "high",
+   "title": "engine.io资源分配无限制",
+   "title_zh": "engine.io资源分配无限制",
+   "summary_zh": "攻击者可建立连接并触发无界资源分配，造成内存耗尽或拒绝服务。",
+   "published": "2026-12-04T21:53:24Z",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": null,
+   "epss": 0.00811,
+   "epss_percentile": 0.58278,
+   "cwe_labels": [
+    "资源分配无限制"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": "npm:engine.io < 6.6.13(修复: 6.6.13)",
+   "ghsa_url": "https://github.com/advisories/GHSA-c8pq-854x-25q2",
+   "refs": [],
+   "poc": [],
+   "nuclei": false,
+   "patched": true,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": "nginx",
+   "urgency": "P2 保持关注",
+   "action_zh": "升级engine.io至6.6.13及以上",
+   "repro_worthy": "一般",
+   "repro_note": "需建立Engine.IO会话后发送构造请求触发资源耗尽",
+   "impact_scope": "Node.js实时通信组件，影响可用性",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144306",
+   "description": "### Proof of concept ```js import http from \"node:http\"; import { Server } from \"engine.io\"; import { Socket } from \"engine.io-client\"; // Start a vulnerable Engine.IO server const engine = new Server(); const server = http.createServer(); engine.attach(server); server.listen(3000, async () => { console.log(\"Vulnerable server listening on port 3000\"); // Create a connection first to get a session ID const client = new Socket(\"ws://localhost:3000\", { transports: [\"polling\"] }); await new Promise(…"
+  },
+  {
+   "id": "CVE-2026-118325",
+   "tier": "critical",
+   "title": "BioTime Pro硬编码密钥提权",
+   "title_zh": "BioTime Pro硬编码密钥提权",
+   "summary_zh": "攻击者可读取程序内硬编码密钥/IV伪造密码重置令牌，绕过认证获取管理员权限。",
+   "published": "2026-12-04T23:16:49.997",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-321",
+    "CWE-329"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0055.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://zktecolatinoamerica.com/software/biotime-pro-2/"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": "升级修复版本，限制托管对象复制与字段权限",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级BioTime Pro至2.0.2及以上",
    "repro_worthy": "一般",
-   "repro_note": "低权限账户复制托管对象，绕过字段级权限校验",
-   "impact_scope": "身份管理平台，内网核心",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
-   "description": "Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application."
+   "repro_note": "需获取客户端程序并提取硬编码密钥/IV，伪造重置令牌",
+   "impact_scope": "考勤/安防管理平台，管理员权限风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118325",
+   "description": "Hard-coded cryptographic key and initialization vector in password reset token validation in ZKTeco BioTime Pro versions before 2.0.2 allows attackers to obtain BioTime Pro administrative access via reading sensitive constants within an executable followed by authentication bypass"
+  },
+  {
+   "id": "CVE-2026-145040",
+   "tier": "critical",
+   "title": "AVideo未授权排序参数SQL注入",
+   "title_zh": "AVideo未授权排序参数SQL注入",
+   "summary_zh": "未认证攻击者向公开视频列表排序参数注入,盲注窃取密码重置令牌后接管任意账号含管理员",
+   "published": "2026-12-04T17:19:29.580",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-p26w-9mq2-6cf7"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/wwbn-avideo-before-29.9.0-unauthenticated-blind-sql-injection-via-video-list-sort"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到 29.9.0 及以上版本",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问公开视频列表接口,向ORDER BY排序参数注入盲注payload",
+   "impact_scope": "视频站点Web前台,暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145040",
+   "description": "WWBN AVideo before 29.9.0 contains a blind sql injection vulnerability that allows unauthenticated attackers to infer database contents by supplying unsafe sort keys to the public video listing ORDER BY clause. Attackers can extract users.recoverPass password reset tokens to take over any account with a publicly listed video, including administrators."
+  },
+  {
+   "id": "CVE-2026-145055",
+   "tier": "critical",
+   "title": "未授权 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:35.507",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-9426-q567-pc36"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/praisonai-before-1.8.0-multiple-vulnerabilities-via-insecure-default-server-configuration"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145055",
+   "description": "Remote attackers can invoke agent tools on exposed servers, access files outside the working folder, or fetch internal addresses, and malicious project config files can start MCP servers or load tool code."
+  },
+  {
+   "id": "CVE-2026-145025",
+   "tier": "critical",
+   "title": "未授权 CWE-436",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:26.177",
+   "cvss": 9.6,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-436"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/getgrav/grav/security/advisories/GHSA-fqv4-9pm4-v2q2"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/grav-api-plugin-before-1.1.21-password-reset-poisoning-via-admin-base-url"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145025",
+   "description": "An unauthenticated attacker who knows a user's email address can request a reset via /api/v1/auth/forgot-password, and when the victim clicks the genuine emailed link the reset token is sent to the attacker, enabling account takeover including super-admins."
+  },
+  {
+   "id": "CVE-2026-129109",
+   "tier": "critical",
+   "title": "Pod Security Standards 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:05.470",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取",
+    "大小写处理不一致"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/projectcalico/calico/pull/14506"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/projectcalico/calico/pull/14507"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/projectcalico/calico/pull/14508"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129109",
+   "description": "A user who can create pods in a namespace that does not enforce the Pod Security Standards restricted profile could therefore set a pod UID containing path traversal sequences and cause the driver to bind-mount a host directory of their choice, including the node's root filesystem, read-write into their pod. This allows escape from the container to root on the node."
+  },
+  {
+   "id": "CVE-2026-64883",
+   "tier": "critical",
+   "title": "WebDAV 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:42.147",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-78"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64883",
+   "description": "Path traversal in the WebDAV interface (DotWebdavHelper and the WebDAV temporary-file COPY and MOVE handling) in dotCMS versions before 26.10.19-01 (25.07.10 LTS before v21) allows any authenticated user, including a front-end-only account, to read and write files outside the WebDAV temporary directory with the privileges of the dotCMS service account."
+  },
+  {
+   "id": "CVE-2026-77432",
+   "tier": "critical",
+   "title": "Ruby 未授权 SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:59.060",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/simukappu/activity_notification/commit/ec3b658d1f0b968589148d5db994201546dc0869"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/simukappu/activity_notification/releases/tag/v2.7.0"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/simukappu/activity_notification/security/advisories/GHSA-h5xx-m7vj-5vg2"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77432",
+   "description": "activity_notification provides integrated user activity notifications for Ruby on Rails. An unauthenticated attacker can inject arbitrary SQL conditions, enabling mass data modification, mass data deletion, and information disclosure via boolean-based exfiltration."
+  },
+  {
+   "id": "CVE-2026-68548",
+   "tier": "critical",
+   "title": "github.com/xyproto/algernon 大小写处理不一致",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:14:58Z",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": null,
+   "epss": 0.00754,
+   "epss_percentile": 0.56456,
+   "cwe_labels": [
+    "大小写处理不一致",
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": "go:github.com/xyproto/algernon < 1.17.10(修复: 1.17.10)",
+   "ghsa_url": "https://github.com/advisories/GHSA-vm84-8c4p-64hx",
+   "refs": [],
+   "poc": [],
+   "nuclei": false,
+   "patched": true,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-68548",
+   "description": "The result is an **unauthenticated bypass** of the `/admin`, `/repo`, and `/data` authorization boundary, enabling read (and, for Lua files, execution) of protected content. ## Impact Unauthenticated bypass of the `/admin`, `/repo`, `/data` authorization boundary on Windows and macOS deployments: - Protected Lua under a protected prefix can be executed by requesting a case-variant path."
+  },
+  {
+   "id": "CVE-2026-115523",
+   "tier": "critical",
+   "title": "LTS 授权错误",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:11.803",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-82"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115523",
+   "description": "Improper authorization in the legacy push-publishing endpoint and environment management actions, combined with missing file name validation in the push-publish bundle receiver, in dotCMS versions from at least 4.1.0 up to 26.10.13-01 (25.07.10 LTS before v22) allows an authenticated back-end user with only publishing-queue or maintenance tool access, without administrator rights, to register a push-publishing endpoint with an authentication key of their choosing and use it to write files outsid…"
+  },
+  {
+   "id": "CVE-2026-118323",
+   "tier": "critical",
+   "title": "BioTime Pro语言管理命令注入",
+   "title_zh": "BioTime Pro语言管理命令注入",
+   "summary_zh": "未认证远程攻击者可通过语言管理端点注入系统命令并执行任意代码。",
+   "published": "2026-12-04T23:16:49.740",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0053.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://zktecolatinoamerica.com/software/biotime-pro-2/"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级BioTime Pro至2.0.2及以上，或临时限制端点",
+   "repro_worthy": "一般",
+   "repro_note": "向语言管理端点提交构造参数，验证OS命令执行",
+   "impact_scope": "考勤/安防管理平台，可能内网暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118323",
+   "description": "Improper neutralization of special elements used in an OS command in language-management endpoint in ZKTeco BioTime Pro versions before 2.0.2 allows remote unauthenticated attackers to execute arbitrary code via OS command injection"
+  },
+  {
+   "id": "CVE-2026-47677",
+   "tier": "critical",
+   "title": "FacturaScripts 未授权 认证绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:57.910",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/releases/tag/v2026.3"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-c67f-gmxw-mj93"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-47677",
+   "description": "FacturaScripts is an open source accounting and invoicing software. Prior to version 2026.3, there is an authentication bypass in FacturaScripts. /login?action=two-factor-validation accepts brute-forceable TOTP without password or CSRF protection. This issue has been patched in version 2026.3."
+  },
+  {
+   "id": "CVE-2026-126106",
+   "tier": "critical",
+   "title": "LoginFactory.passwordMatch 未授权 CWE-836",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:48.013",
+   "cvss": 9.2,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-836"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-166"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126106",
+   "description": "An authentication bypass in the native password check (LoginFactory.passwordMatch) in dotCMS versions before 26.11.09-01 allowed a login to succeed when the supplied password equalled the account's stored password value, for any account whose stored value was not in the current secure hash format."
+  },
+  {
+   "id": "CVE-2026-126111",
+   "tier": "critical",
+   "title": "Missing 代码注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:48.510",
+   "cvss": 9.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "中(远程·利用条件苛刻·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-171"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126111",
+   "description": "Missing secure processing in the XSLT transformer of the Velocity $xslttool view tool in dotCMS allows a back-end user who can author Velocity code that is allowed to call the tool (the Scripting Developer role, with scripting enabled through ENABLE_SCRIPTING) to call Java methods from an XSLT stylesheet and so execute arbitrary code on the server as the dotCMS service user."
+  },
+  {
+   "id": "CVE-2026-137408",
+   "tier": "high",
+   "title": "JSON绑定组件资源耗尽DoS",
+   "title_zh": "JSON绑定组件资源耗尽DoS",
+   "summary_zh": "未认证远程攻击者向JSON绑定接口提交深度嵌套等特制载荷,触发算法复杂度爆炸与CPU耗尽,导致服务拒绝",
+   "published": "2026-12-04T14:18:09.833",
+   "cvss": 8.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "资源耗尽(DoS)",
+    "算法复杂度爆炸(DoS)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://central.sonatype.com/artifact/org.eclipse.yasson/yasson/1.0.12"
+    },
+    {
+     "label": "参考",
+     "url": "https://central.sonatype.com/artifact/org.eclipse.yasson/yasson/2.0.5"
+    },
+    {
+     "label": "参考",
+     "url": "https://central.sonatype.com/artifact/org.eclipse.yasson/yasson/3.0.7"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "限制请求JSON嵌套深度与体积,并升级至官方修复版本",
+   "repro_worthy": "一般",
+   "repro_note": "向未授权JSON绑定接口提交深度嵌套或超大结构载荷,需目标绑定特定类型",
+   "impact_scope": "后端JSON接口,常暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137408",
+   "description": "A remote, unauthenticated attacker who can send JSON to an application that binds it to one of these types without prior validation can cause denial of service through CPU exhaustion."
+  },
+  {
+   "id": "CVE-2026-132098",
+   "tier": "high",
+   "title": "dotCMS XStream反序列化RCE",
+   "title_zh": "dotCMS XStream反序列化RCE",
+   "summary_zh": "具备发布队列权限的后台用户或持有推送端点凭据者上传恶意bundle,经XStream重建任意Java类型执行代码",
+   "published": "2026-12-04T21:17:51.800",
+   "cvss": 8.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-182"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到 26.11.06-03 及以上版本",
+   "repro_worthy": "一般",
+   "repro_note": "需后台发布队列权限,上传含XStream gadget的恶意bundle触发",
+   "impact_scope": "内网CMS,后台上传入口",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132098",
+   "description": "Deserialization of untrusted data in the XStream reader used for push publishing bundles (XStreamHandler) in dotCMS versions before 26.11.06-03 allows a back-end user who can upload bundles (Publishing Queue access), or a sender holding a push publishing endpoint credential, to have the server rebuild arbitrary Java types from a crafted bundle."
+  },
+  {
+   "id": "CVE-2026-90625",
+   "tier": "critical",
+   "title": "OpenOffice HSQLDB任意写入",
+   "title_zh": "OpenOffice HSQLDB任意写入",
+   "summary_zh": "用户打开特制数据库文件后,HSQLDB模块缺乏设置管控,可在任意路径写入任意内容文件",
+   "published": "2026-11-30T08:18:01.080",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00329,
+   "epss_percentile": 0.28019,
+   "cwe_labels": [
+    "CWE-73"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/99kjogblwjjfxns6vnzrnkrgx2lokjoj"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/29/3"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到 Apache OpenOffice 4.1.17",
+   "repro_worthy": "一般",
+   "repro_note": "构造恶意HSQLDB数据库文件诱导用户打开,触发程序设置失控",
+   "impact_scope": "终端办公套件,需用户打开文件",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90625",
+   "description": "A missing control over program settings in the HSQLDB module of Apache OpenOffice versions through 4.1.16 allows a crafted database file to create arbitrary files with arbitrary contents. Users are recommended to upgrade to version 4.1.17, which fixes this issue."
+  },
+  {
+   "id": "CVE-2026-133642",
+   "tier": "critical",
+   "title": "Apache Struts路径解析冲突绕过",
+   "title_zh": "Apache Struts路径解析冲突绕过",
+   "summary_zh": "攻击者构造路径歧义请求,在前置容器或代理按A路径放行后由Struts解析为另一action,实现未授权访问",
+   "published": "2026-11-30T12:18:02.617",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.00383,
+   "epss_percentile": 0.34454,
+   "cwe_labels": [
+    "CWE-436"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://cwiki.apache.org/confluence/display/WW/S2-086"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2026/11/30/11"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到官方修复版本,统一代理与Struts路径规范化",
+   "repro_worthy": "一般",
+   "repro_note": "构造分号、编码斜杠等规范化差异路径,绕过前置按路径鉴权",
+   "impact_scope": "Java Web应用框架,内网普遍部署",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133642",
+   "description": "Interpretation conflict vulnerability in Apache Struts. The two can differ, so a request can be authorized by the container, by a filter or by a reverse proxy under one path and executed by Struts as a different action."
+  },
+  {
+   "id": "CVE-2026-80334",
+   "tier": "critical",
+   "title": "OpenMeetings私聊历史越权",
+   "title_zh": "OpenMeetings私聊历史越权",
+   "summary_zh": "任意已认证用户可导出并删除其他用户全部私聊记录,造成隐私泄露与数据破坏",
+   "published": "2026-11-30T08:18:00.067",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.00298,
+   "epss_percentile": 0.24115,
+   "cwe_labels": [
+    "CWE-791"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread.html/8omfy23cbc36d41bvlzz6nz33vocg3k4"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级到 Apache OpenMeetings 9.2.0",
+   "repro_worthy": "一般",
+   "repro_note": "需已认证账号,调用私聊历史导出/删除接口并替换目标用户标识",
+   "impact_scope": "内网会议协作系统,含敏感聊天",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80334",
+   "description": "Incomplete filtering of special elements vulnerability in Apache OpenMeetings. This issue affects Apache OpenMeetings: from 4.0.0 before 9.2.0. Apache OpenMeetings Docker: from 5.1.0 before 9.2.0. Any authenticated user can export and delete any other user's entire private-chat history Users are recommended to upgrade to version 9.2.0, which fixes the issue."
+  },
+  {
+   "id": "CVE-2026-129978",
+   "tier": "critical",
+   "title": "Perl公共后缀库大小写绕过",
+   "title_zh": "Perl公共后缀库大小写绕过",
+   "summary_zh": "攻击者以含大写字母的域名(如CO.UK)作为cookie域,绕过公共后缀校验并扩大cookie作用域",
+   "published": "2026-12-01T00:17:13.663",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": 0.0028,
+   "epss_percentile": 0.21978,
+   "cwe_labels": [
+    "大小写处理不一致"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/briandfoy/net-publicsuffixlist/commit/b64b0034ce1459aae743a15d4edffe5eefd29cd8.patch"
+    },
+    {
+     "label": "参考",
+     "url": "https://metacpan.org/release/BRIANDFOY/Net-PublicSuffixList-1.001/changes"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级 Net::PublicSuffixList 到 0.99_01 及以上",
+   "repro_worthy": "一般",
+   "repro_note": "使用大写形式公共后缀(如CO.UK)设置cookie域,观察校验结果",
+   "impact_scope": "Perl依赖库,影响会话Cookie安全",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129978",
+   "description": "Net::PublicSuffixList versions before 0.99_01 for Perl miss public suffixes in hosts that contain uppercase letters. An attacker who controls the case of a host name, such as a cookie domain, can have a public suffix like \"CO.UK\" pass a check that rejects \"co.uk\"."
+  },
+  {
+   "id": "CVE-2026-144962",
+   "tier": "high",
+   "title": "Nginx UI配置指令黑名单绕过",
+   "title_zh": "Nginx UI配置指令黑名单绕过",
+   "summary_zh": "具有配置写权限的已认证用户可借#;构造绕过指令黑名单，注入受禁Nginx指令。",
+   "published": "2026-12-04T15:17:35.737",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-436"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/0xJacky/nginx-ui/blob/v2.9.1/internal/config/validation.go#L383-L394"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/0xJacky/nginx-ui/blob/v2.9.1/internal/config/validation.go#L447-L453"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/0xJacky/nginx-ui/commit/d1359aa73a560153d9e022136d66f557bed1d1e6"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": "nginx",
+   "urgency": "P2 保持关注",
+   "action_zh": "升级Nginx UI至2.9.2及以上",
+   "repro_worthy": "一般",
+   "repro_note": "以配置写权限提交#;后接禁用指令，检查是否写入配置",
+   "impact_scope": "Nginx管理面板，配置写权限可被滥用",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144962",
+   "description": "Nginx UI from 2.4.1 before 2.9.2 contains a directive denylist bypass in internal/config/validation.go that allows authenticated users with configuration write access to smuggle blocked directives by placing them after a token containing '#;'. Attackers can submit crafted content through the config API, site and stream saves, or MCP tools to load njs or perl modules and gain code execution in the nginx worker."
+  },
+  {
+   "id": "CVE-2026-45262",
+   "tier": "critical",
+   "title": "ORM Where构建器SQL注入",
+   "title_zh": "ORM Where构建器SQL注入",
+   "summary_zh": "控制查询键名的攻击者可借括号分支原样拼接,构成UNION注入读取数据库任意数据",
+   "published": "2026-12-04T17:19:57.307",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入",
+    "SSRF"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/releases/tag/v2026.2"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-5qmh-x653-g8qj"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级修复版本,禁止用户输入拼接为字段/键名",
+   "repro_worthy": "一般",
+   "repro_note": "向接受字段/排序键的接口注入 (0)UNION SELECT... 型payload",
+   "impact_scope": "业务后端ORM层,数据面入口",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-45262",
+   "description": "When the model's all() reaches Where::multiSqlLegacy -> Where::sql() -> Where::sqlColumn($key), the parenthesis branch returns the attacker-controlled string unmodified. The string is concatenated into WHERE <attacker> = '<value>', which an attacker can pivot to WHERE (0)UNION SELECT ..."
+  },
+  {
+   "id": "CVE-2026-77526",
+   "tier": "critical",
+   "title": "FacturaScripts任意写文件RCE",
+   "title_zh": "FacturaScripts任意写文件RCE",
+   "summary_zh": "攻击者借路径遍历写入文件,因.htaccess未在黑名单而落盘可执行脚本,最终实现远程代码执行",
+   "published": "2026-12-04T18:17:39.027",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取",
+    "任意文件上传"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/releases/tag/v2026.3"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-hgjx-r89m-m7v4"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级修复版本,将.htaccess等加入黑名单并限制写入目录",
+   "repro_worthy": "一般",
+   "repro_note": "经文件写入/上传接口路径遍历落盘.htaccess与WebShell,依赖Apache",
+   "impact_scope": "财务系统Web站点,常暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77526",
+   "description": "FacturaScripts is an open source accounting and invoicing software. Combined with .htaccess not being in BLOCKED_EXTENSIONS, the primitive escalates from arbitrary file write to remote code execution."
+  },
+  {
+   "id": "CVE-2026-135458",
+   "tier": "high",
+   "title": "GitHub Enterprise Server SSRF",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:06.050",
+   "cvss": 8.5,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SSRF"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://docs.github.com/en/enterprise-server@3.19/admin/release-notes#3.19.18"
+    },
+    {
+     "label": "参考",
+     "url": "https://docs.github.com/en/enterprise-server@3.20/admin/release-notes#3.20.14"
+    },
+    {
+     "label": "参考",
+     "url": "https://docs.github.com/en/enterprise-server@3.21/admin/release-notes#3.21.12"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135458",
+   "description": "A path traversal vulnerability was identified in GitHub Enterprise Server that allowed a normal authenticated user to cause Git LFS object verification to retrieve attacker-controlled link metadata and send internally authenticated requests to attacker-selected services, potentially leading to root code execution on the GitHub Enterprise Server appliance through a downstream service."
+  },
+  {
+   "id": "CVE-2026-118326",
+   "tier": "high",
+   "title": "ZKTeco BioTime Pro 未授权 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T23:16:50.127",
+   "cvss": 8.3,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0056.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://zktecolatinoamerica.com/software/biotime-pro-2/"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118326",
+   "description": "Improper limitation of a pathname to a restricted directory in attendance photo upload workflow in ZKTeco BioTime Pro versions before 2.0.2 allows remote attackers to execute arbitrary code as NT AUTHORITY\\SYSTEM via path traversal to overwrite arbitrary executables or configuration files"
+  },
+  {
+   "id": "CVE-2026-145083",
+   "tier": "high",
+   "title": "MONAI 未授权 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:41.433",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-x4pc-gj5h-3pq7"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-through-1.5.2-path-traversal-via-download-large-files"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145083",
+   "description": "MONAI through 1.5.2 contains a path traversal vulnerability in download_large_files that allows attackers to write files outside the bundle directory via unvalidated large_files paths. Attackers can distribute a malicious bundle whose large_files.yml uses absolute or ../ paths with attacker-controlled hashes to overwrite files like SSH authorized_keys or cron entries."
+  },
+  {
+   "id": "CVE-2026-145153",
+   "tier": "high",
+   "title": "LangChain4j 未授权 SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:46.360",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入",
+    "CWE-943"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/langchain4j/langchain4j/commit/055468af94754c981958bbadad45eb282d86efce"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/langchain4j/langchain4j/commit/8f6e2210f1a9f8ad92a53e6211861d2b0fbd2802"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/langchain4j/langchain4j/security/advisories/GHSA-6wgf-c23j-fj2v"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145153",
+   "description": "LangChain4j before 1.5.4-beta11, 1.11.12-beta19, 1.19.4-beta29, and 1.23.0-beta33 contains an injection vulnerability in embedding store metadata filters that writes non-String values into queries via toString() without escaping."
+  },
+  {
+   "id": "CVE-2026-116973",
+   "tier": "high",
+   "title": "POST 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:14.333",
+   "cvss": 8.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-104"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-116973",
+   "description": "Improper authorization in the push-publishing bundle upload endpoints (POST /api/bundle, POST /api/bundle/sync and the legacy Publishing Queue upload) and in the receiver's plugin deployment handler in dotCMS before 26.10.23-01 (25.07.10 LTS before v23) allows any authenticated backend user, including one with no portlets and no content permissions, to upload a bundle that installs and starts an OSGi plugin on the server."
+  },
+  {
+   "id": "CVE-2026-120104",
+   "tier": "high",
+   "title": "REST 未授权 授权错误",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:16.823",
+   "cvss": 8.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-122"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120104",
+   "description": "Improper authorization in the deprecated content relationships REST endpoint (/api/v1/contentrelationships) in dotCMS through 26.10.28-02 allows any caller who can read a contentlet to retrieve the full field values of every contentlet related to it, including related content the caller has no READ permission on and draft or never-published versions."
+  },
+  {
+   "id": "CVE-2026-120105",
+   "tier": "high",
+   "title": "ESContentletAPIImpl 未授权 授权错误",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:16.953",
+   "cvss": 8.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-123"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120105",
+   "description": "Improper neutralization of special characters in the content search query builder (ESContentletAPIImpl permission filtering) in dotCMS through 26.10.29-01 allows a caller to craft a Lucene query that turns the permission clause dotCMS appends to every non-administrator search into an optional clause. The content search APIs accept anonymous callers under the default CONTENT_APIS_ALLOW_ANONYMOUS=READ setting, and non-administrator back-end users are affected the same way."
+  },
+  {
+   "id": "CVE-2026-120093",
+   "tier": "high",
+   "title": "Velocity 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:15.487",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-111"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120093",
+   "description": "Improper privilege management in the Velocity viewtools $cmsuser, $contents, $categories and $config in dotCMS before 26.10.28-02 allows a backend user with the Scripting Developer role (for example through /api/vtl/dynamic), or any user allowed to author Velocity code that the server renders, to load any user account, including administrators, and pass it to the raw content API as the authorizing user."
+  },
+  {
+   "id": "CVE-2026-132115",
+   "tier": "high",
+   "title": "Missing 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:53.370",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-198"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132115",
+   "description": "Missing authorization in legacy DWR role management methods (RoleAjax: addNewRole, updateRole, deleteRole, lockRole, unlockRole and addNewLayout) in dotCMS versions before 26.11.17-01 allows any authenticated back-end user with access to the Users portlet, without being an administrator, to create, modify, move, lock, unlock and delete roles."
+  },
+  {
+   "id": "CVE-2026-77456",
+   "tier": "high",
+   "title": "SD-JWT 未授权 认证绕过(中间人)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:59.253",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过(中间人)",
+    "CWE-303"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/openeudi/openid4vp/commit/305e975cccbe1c2ebc2b2af6f0f854930c73b68f"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/openeudi/openid4vp/releases/tag/v0.9.0"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/openeudi/openid4vp/security/advisories/GHSA-h548-cr7v-4v97"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-77456",
+   "description": "Because the issuer-signed material in a presentation (the SD-JWT issuer JWT + disclosures, or the mDOC issuerSigned structure) is disclosed to every verifier and is not secret, an attacker who observes one presentation — e.g. a malicious or compromised relying party, a logged VP token, or an intercepted response — can replay it to any other verifier using this library and be accepted as the legitimate holder, without ever possessing the holder's private key and without satisfying a fresh nonce."
+  },
+  {
+   "id": "CVE-2026-145359",
+   "tier": "high",
+   "title": "MCPJungle 未授权 缺失认证",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T22:18:17.097",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Teycir/mcpjungle-init-rce"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/mcpjungle/MCPJungle"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/mcpjungle/MCPJungle/blob/0.4.7/internal/api/server.go#L196"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145359",
+   "description": "MCPJungle 0.1.11 through 0.4.7 contains a missing authentication vulnerability in the POST /init endpoint that allows unauthenticated attackers to initialize uninitialized enterprise-mode servers. Attackers can obtain the admin access token or switch to development mode to disable authentication, then register STDIO MCP servers for remote code execution."
   },
   {
    "id": "CVE-2026-144884",
@@ -225,127 +2324,1617 @@
    "impact_scope": null,
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144884",
    "description": "A vulnerability was determined in D-Link DIR-505 1.10B02. The affected element is the function get_input_entries of the file webfile_cgi.cgi of the component Web UI. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized."
+  },
+  {
+   "id": "CVE-2026-64884",
+   "tier": "critical",
+   "title": "Velocity CWE-693",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:42.260",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-693"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-79"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64884",
+   "description": "An incomplete restricted-class check in the Velocity template sandbox (SecureIntrospectorImpl) in dotCMS versions before 26.09.23-01 (25.07.10 LTS before v21) allows an authenticated back-end user who can run Velocity scripts, without administrator rights, to call methods on file-system, I/O stream and network-resource objects."
+  },
+  {
+   "id": "CVE-2026-126099",
+   "tier": "critical",
+   "title": "SecureIntrospectorImpl CWE-1336",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:47.130",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-1336"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-159"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126099",
+   "description": "The Velocity template sandbox (SecureIntrospectorImpl) in dotCMS through 26.11.03-01, and in the 25.07 LTS line, did not stop templates from reaching servlet container internals through the request and session objects. A back-end user who can edit templates, containers or widgets, without the CMS Administrator or Scripting Developer role, could use a container object to create an embedded script interpreter and run arbitrary Java code and operating system commands on the server."
+  },
+  {
+   "id": "CVE-2026-144776",
+   "tier": "high",
+   "title": "compat/string模板代码注入",
+   "title_zh": "compat/string模板代码注入",
+   "summary_zh": "能控制传入template函数内容者,可借未过滤的模板输入实现代码注入并执行任意代码",
+   "published": "2026-12-04T17:19:22.457",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/toss/es-toolkit/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/toss/es-toolkit/releases/tag/v1.53.1"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/toss/es-toolkit/security/advisories/GHSA-mc5p-3gj7-h877"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "升级至修复版本,禁止将不可信输入传入template函数",
+   "repro_worthy": "一般",
+   "repro_note": "调用template函数并传入含注入片段的不可信输入",
+   "impact_scope": "开发库依赖,影响上游应用",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144776",
+   "description": "A security flaw has been discovered in toss es-toolkit up to 1.53.0. Affected by this vulnerability is the function template of the file src/compat/string/template.ts. Performing a manipulation results in code injection. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks. Upgrading to version 1.53.1 addresses this issue. It is advisable to upgrade the affected component."
+  },
+  {
+   "id": "CVE-2026-144337",
+   "tier": "critical",
+   "title": "JavaScript 未授权 XSS",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T18:17:29.057",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "XSS"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/osTicket/osTicket"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/osTicket/osTicket/commit/7750b2a014d787d203df30bfbb9a3fccf3fe35d1"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/osTicket/osTicket/releases/tag/v1.17.9"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144337",
+   "description": "osTicket before 1.17.9 and 1.18.0 before 1.18.5 contains an unauthenticated stored cross-site scripting vulnerability in email-derived collaborator display names. Attackers can send a crafted inbound email to execute arbitrary JavaScript in an administrator's session when the administrator previews the ticket, allowing them to read the CSRF token and create a persistent, attacker-controlled administrator account."
+  },
+  {
+   "id": "CVE-2026-115977",
+   "tier": "critical",
+   "title": "SAML 未授权 签名校验错误",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:12.673",
+   "cvss": 9.2,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "签名校验错误"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-88"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115977",
+   "description": "Improper verification of SAML responses in the bundled dotSAML plugin in dotCMS versions prior to 26.10.22-01, and 25.07.10 LTS prior to v24, allows an unauthenticated remote attacker to sign in as any user, including an administrator, on sites where SAML authentication is configured."
+  },
+  {
+   "id": "CVE-2026-115991",
+   "tier": "critical",
+   "title": "未授权 信息泄露",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:13.980",
+   "cvss": 9.2,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "信息泄露"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-100"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115991",
+   "description": "When a privileged user such as an administrator has publicly readable content locked, an unauthenticated attacker can take over that account."
+  },
+  {
+   "id": "CVE-2026-115524",
+   "tier": "high",
+   "title": "BundlePublisherResource 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:11.927",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-83"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115524",
+   "description": "Path traversal in the push-publish bundle receiver (BundlePublisherResource, /api/bundlePublisher/publish) in dotCMS versions from at least 4.1.0 up to 26.10.13-01 (25.07.10 LTS before v22) allows a sender holding valid push-publishing credentials to write files outside the bundle directory on the receiving server, leading to remote code execution as the dotCMS service account."
+  },
+  {
+   "id": "CVE-2026-135761",
+   "tier": "high",
+   "title": "Revenera FlexNet Publisher 路径遍历",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T23:16:50.600",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://community.revenera.com/s/article/FlexNet-Publisher-lmadmin-Security-Vulnerabilities"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135761",
+   "description": "A relative path traversal vulnerability in Revenera FlexNet Publisher lmadmin versions 11.19.10 and prior allows a remote authenticated administrator to start arbitrary processes as the lmadmin service account. This vulnerability can be chained with CVE-2026-19572."
+  },
+  {
+   "id": "CVE-2026-132116",
+   "tier": "high",
+   "title": "Integrity Checker SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:53.493",
+   "cvss": 8.5,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-199"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132116",
+   "description": "SQL injection in the Integrity Checker conflict-fix logic (POST /api/integrity/_fixconflictsfromremote and the role, content type, folder and site integrity checkers) in dotCMS Enterprise versions before 26.11.17-01 allows a caller holding either an administrator API token or a configured push publishing endpoint secret to read and modify the dotCMS database."
+  },
+  {
+   "id": "CVE-2026-45693",
+   "tier": "high",
+   "title": "未授权 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:57.703",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/releases/tag/v2026.2"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/NeoRazorX/facturascripts/security/advisories/GHSA-cv65-7cg8-r623"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-45693",
+   "description": "A request that starts with an allow-listed folder name but contains a ../ segment in the middle ends up serving a file from a different directory than the one the URL pretended to point at. This makes any file inside the FacturaScripts installation readable without authentication as long as the file's extension is on the controllers' allow-list (pdf, xlsx, docx, csv, sql, zip, xml, json, xsig, etc.)."
+  },
+  {
+   "id": "CVE-2026-144885",
+   "tier": "high",
+   "title": "SourceCodester Secured E-Voting System 未授权 访问控制缺失",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:56.430",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "访问控制缺失",
+    "任意文件上传"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwer1230011107/vuldb-reports/blob/main/e-voting/01-%E4%BB%BB%E6%84%8F%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0RCE-%E6%9C%AA%E8%AE%A4%E8%AF%81.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144885"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1092053"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144885",
+   "description": "A vulnerability was identified in SourceCodester Secured E-Voting System 1.0. The impacted element is an unknown function of the file voter_signup.php of the component Voter Registration. The manipulation of the argument user_image leads to unrestricted upload. The attack is possible to be carried out remotely. The exploit is publicly available and might be used."
+  },
+  {
+   "id": "CVE-2026-144886",
+   "tier": "high",
+   "title": "Username 未授权 注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:56.707",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Kinkando/Dormitory-Management-System/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Kinkando/Dormitory-Management-System/issues/1"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144886"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144886",
+   "description": "The manipulation of the argument Username results in sql injection. The exploit has been released to the public and may be used for attacks."
+  },
+  {
+   "id": "CVE-2026-144971",
+   "tier": "high",
+   "title": "未授权 文件链接绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T15:17:37.697",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "文件链接绕过"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/node-modules/compressing/blob/v2.1.3/lib/utils.js#L258-L277"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/node-modules/compressing/commit/0495f378bdd17744712e25be48377ead6dd46d73"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/node-modules/compressing/releases/tag/v2.1.4"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144971",
+   "description": "compressing before 2.1.4 contains a symlink containment bypass in makeUncompressFn in lib/utils.js that lets attackers plant symlinks pointing outside the extraction root. Attackers can supply a crafted tar, tgz or zip archive with a directory symlink to .. and chained entry paths, enabling arbitrary file read or overwrite when applications follow the link."
+  },
+  {
+   "id": "CVE-2026-115527",
+   "tier": "high",
+   "title": "Accessibility Checker SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:12.277",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-86"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115527",
+   "description": "Improper neutralization of SQL input in the Accessibility Checker (the POST /api/v1/achecker/_validate REST endpoint and the legacy ACheckerDWR.validate DWR method behind the content editor's accessibility check) in dotCMS versions prior to 26.10.21-01, and 25.07.10 LTS prior to v23, allows any authenticated back-end user, with no portlet permission required, to inject SQL into the queries that read the embedded H2 database holding the accessibility rules."
+  },
+  {
+   "id": "CVE-2026-115976",
+   "tier": "high",
+   "title": "Sort SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:12.553",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-87"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115976",
+   "description": "Improper neutralization of SQL in the container \"Sort contentlets by\" setting in dotCMS versions prior to 26.10.22-01, and 25.07.10 LTS prior to v23, allows an authenticated back-end user who can edit a container, without administrator rights, to store a value that dotCMS later inserts unvalidated into the ORDER BY clause of a database query."
+  },
+  {
+   "id": "CVE-2026-108367",
+   "tier": "high",
+   "title": "Potential CWE-250",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T23:16:47.583",
+   "cvss": 8.5,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-250"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://support.hp.com/us-en/document/ish_16114945-16114976-16/hpsbhf04174"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108367",
+   "description": "Potential local privilege escalation vulnerabilities have been identified in the Fortemedia APO Control Service included in Realtek Audio Driver packages for some HP PC products."
+  },
+  {
+   "id": "CVE-2026-145173",
+   "tier": "high",
+   "title": "URIs 命令注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:50.303",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/radareorg/radare2/blob/6.2.6/libr/core/p/newprj/maps.inc.c#L406-L434"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/radareorg/radare2/commit/e7cd9b81761576e359f9528e1797b7c9f716b19e"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/radareorg/radare2/issues/27494"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145173",
+   "description": "radare2 6.1.6 through 6.2.6 contains an OS command injection vulnerability that allows attackers to execute commands by supplying crafted r2pipe:// map URIs in RPRJ project files. The rprj_maps_restore() function passes these URIs to r_io_open_nomap() unrestricted, so opening a malicious RPRJ file runs commands with the user's privileges."
+  },
+  {
+   "id": "CVE-2026-120765",
+   "tier": "high",
+   "title": "Deserialization 反序列化(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:43.833",
+   "cvss": 7.7,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "中(需相邻网络·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-134"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120765",
+   "description": "Deserialization of untrusted data in the Redis cache and pub/sub codecs in dotCMS versions before 26.11.02-01 allows an attacker who can reach and write to the Redis server used by dotCMS to have arbitrary Java objects deserialized by the dotCMS nodes, which can lead to remote code execution in the dotCMS JVM."
+  },
+  {
+   "id": "CVE-2026-145028",
+   "tier": "high",
+   "title": "WWBN AVideo 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:26.833",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-wvrp-vfvf-xc2c"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/wwbn-avideo-before-29.9.0-password-protection-bypass-via-roku-feed"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145028",
+   "description": "WWBN AVideo before 29.9.0 contains a missing authorization vulnerability in the public Roku feed (feed/index.php?roku=1) that allows unauthenticated attackers to bypass video password protection. Attackers can read the feed, where rowToRoku() emits direct source URLs for password-protected videos, and fetch the media file to watch it in full."
+  },
+  {
+   "id": "CVE-2026-145191",
+   "tier": "high",
+   "title": "ChronoFrame 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:55.020",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/HoshinoSuzumi/chronoframe/blob/v1.1.2/apps/self-hosted/server/api/system/settings/%5Bnamespace%5D/%5Bkey%5D.ts#L20-L37"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/HoshinoSuzumi/chronoframe/commit/6e1dcd2c28b548badcc80d007837588ee0f57ea4"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/HoshinoSuzumi/chronoframe/releases/tag/v1.2.0"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145191",
+   "description": "ChronoFrame before 1.2.0 contains a missing authorization vulnerability in the single-setting settings API route that allows unauthenticated attackers to read secret settings because GET requests lack session or admin checks. Attackers can request the auth.github.clientSecret setting, which is flagged secret but not hidden, to obtain the stored GitHub OAuth client secret."
+  },
+  {
+   "id": "CVE-2026-120107",
+   "tier": "high",
+   "title": "Deserialization 反序列化(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:42.977",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(远程·利用条件苛刻·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-125"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120107",
+   "description": "Deserialization of untrusted data in the Apps secrets import (POST /api/v1/apps/import, and the dotAuth import that shares the same code) in dotCMS through 26.10.28-02 allows a CMS Administrator, or an administrator who is persuaded to import a crafted Apps export file together with its passphrase, to make the server load and instantiate arbitrary classes named in the file. With a suitable gadget chain on the classpath this could lead to code execution with the privileges of the dotCMS process."
+  },
+  {
+   "id": "CVE-2026-145240",
+   "tier": "high",
+   "title": "istio.io/istio 未授权 认证绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:57.930",
+   "cvss": 7.4,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "认证欺骗"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": "go:istio.io/istio >= 0.0.0-20260112152740-3af7534ca9a9, < 0.0.0-20261107053927-dd6f272a9f0d(修复: 0.0.0-20261107053927-dd6f272a9f0d)",
+   "ghsa_url": "https://github.com/advisories/GHSA-cxwg-46mx-q8hf",
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/istio/istio/commit/2c421b93f73e4c4dad2257ef012b0eb8096ec3cd"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/istio/istio/commit/84087332129a734b612f6ef5ec916eeeb02c6715"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/istio/istio/commit/dd6f272a9f0d5cbfe6edd36365def9d0f2bba5ed"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": true,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145240",
+   "description": "Istio is an open platform to connect, manage, and secure microservices. From 1.30.0 until 1.30.8 and 1.31.4, sidecar TPROXY mode placed the RELATED,ESTABLISHED conntrack fast path in ISTIO_INBOUND before redirection to Envoy port 15006."
+  },
+  {
+   "id": "CVE-2026-145360",
+   "tier": "high",
+   "title": "Pinix 未授权 缺失认证",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T22:18:17.273",
+   "cvss": 7.4,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Teycir/bb-browser-hub-rce-cve-ready"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/epiral/bb-browser"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/epiral/bb-browser/blob/7975dc74b3f637d54906228e52f2ba9454874105/packages/daemon/src/hub-bridge.ts#L640-L767"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145360",
+   "description": "bb-browser 0.12.0 through 0.14.2 contains a missing authentication vulnerability that allows remote attackers to invoke browser commands by reaching the Pinix hub when Hub mode registers the 'browser' clip with tokenProtected false. Attackers can invoke eval, cookies, stream.start, or open with file:// URLs to run JavaScript in logged-in tabs, steal HttpOnly session cookies, and read local files such as SSH keys."
+  },
+  {
+   "id": "CVE-2026-120100",
+   "tier": "high",
+   "title": "Site Search AJAX 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:16.310",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-118"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120100",
+   "description": "Improper authorization in the Site Search AJAX action in dotCMS versions before 26.10.29-01 allows an authenticated backend user who has access only to the Site Search tool, and not to the Maintenance tool, to run content index management commands, including creating, deleting, clearing, closing and deactivating content indexes, which can take content search and delivery offline. Fixed in 26.10.29-01 and later."
+  },
+  {
+   "id": "CVE-2026-126113",
+   "tier": "high",
+   "title": "Job Scheduler 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:48.640",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-173"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126113",
+   "description": "Improper privilege management in the Job Scheduler in dotCMS allows a back-end user who can save scheduled jobs to schedule the built-in content import job, which then imported the user's CSV file as the system user. The user can create and publish content in content types and sites they have no permission to write, and the job also creates a directory and writes an import report on the server."
+  },
+  {
+   "id": "CVE-2026-76768",
+   "tier": "high",
+   "title": "Script 命令注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:58.593",
+   "cvss": 7.0,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·利用条件苛刻·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.dell.com/support/kbdoc/en-us/000503426/dsa-2026-382-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76768",
+   "description": "Dell SCG 5.0 Appliance versions prior to 5.36.00.16 and Dell SCG 5.0 Application versions prior to 5.36.00.00, contain(s) an Improper Neutralization of Special Elements used in a Command ('Command Injection') vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Script injection."
+  },
+  {
+   "id": "CVE-2026-145039",
+   "tier": "critical",
+   "title": "Node APIs XSS",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:29.193",
+   "cvss": 9.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "XSS"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "中(远程·需低权限·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-vjx3-h5hv-9fm4"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/siyuan-before-3.8.11-stored-xss-via-asset-picker-filename"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145039",
+   "description": "SiYuan before 3.8.11 contains a stored cross-site scripting vulnerability in the protyle asset picker's renderAssetList, which inserts unescaped asset filenames via innerHTML. Attackers can supply a .sy.zip import with a malicious filename that runs script when the victim opens the asset picker, reaching Node APIs for code execution."
+  },
+  {
+   "id": "CVE-2026-119101",
+   "tier": "high",
+   "title": "Red Hat 文件链接绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T12:18:30.927",
+   "cvss": 7.9,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "文件链接绕过"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限·需用户交互)",
+   "products": [],
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-115520"
+    },
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-119101"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/opencontainers/runc/security/advisories"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119101",
+   "description": "This vulnerability allows an attacker to break container isolation by supplying a malicious container image. By placing specific delimiter characters within a symbolic link inside the container filesystem, an attacker can manipulate mount definitions and force runc to mount arbitrary host directories into the restored container with read-write access."
+  },
+  {
+   "id": "CVE-2026-145026",
+   "tier": "high",
+   "title": "Wasmtime 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:26.397",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "高(远程·利用条件苛刻·需低权限·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f2pq-268w-886c"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/wasmtime-before-36.0.22-wasi-filesystem-sandbox-escape-on-windows-via-drive-prefixed-path"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145026",
+   "description": "The wasmtime-wasi crate in Wasmtime before 36.0.22, 37.x through 48.x before 48.0.10, 49.x before 49.0.7, and 50.x before 50.0.3 on Windows mis-resolves drive-prefixed path components such as ./C:foo as drive-relative host paths, escaping the WASI filesystem sandbox. A guest with any preopened directory can use path-taking WASI functions or symlink targets to read, or with write access modify or delete, any file the host process can access."
+  },
+  {
+   "id": "CVE-2026-145355",
+   "tier": "high",
+   "title": "Turso AgentFS 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T22:18:16.297",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Teycir/agentfs-cve"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/tursodatabase/agentfs"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/tursodatabase/agentfs/blob/v0.6.4/cli/src/nfsserve/nfs_handlers.rs#L256-L300"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145355",
+   "description": "Turso AgentFS 0.4.0 through 0.6.4 contains a path traversal vulnerability that allows NFS clients to escape the overlay base directory by supplying absolute or '../' filenames in LOOKUP requests. Attackers reaching the unauthenticated NFS listener can read and enumerate host files, including the AgentFS SQLite database, or exhaust memory and disk via large file copies."
+  },
+  {
+   "id": "CVE-2026-135759",
+   "tier": "high",
+   "title": "Revenera FlexNet Publisher 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T22:18:12.323",
+   "cvss": 7.0,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://community.revenera.com/s/article/FlexNet-Publisher-lmadmin-Security-Vulnerabilities"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135759",
+   "description": "A directory traversal vulnerability in the importLicense function of Revenera FlexNet Publisher lmadmin versions 11.19.10 and prior allows a remote authenticated administrator to write arbitrary files outside the intended directory through a crafted VENDOR line in an imported license file. This vulnerability can be chained with CVE-2026-19572."
+  },
+  {
+   "id": "CVE-2026-115520",
+   "tier": "high",
+   "title": "Red Hat CWE-140",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:11.413",
+   "cvss": 7.9,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-140"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限·需用户交互)",
+   "products": [],
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-115520"
+    },
+    {
+     "label": "参考",
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2559208"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/checkpoint-restore/criu/security/advisories/GHSA-7ww7-53q2-wrwx"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-115520",
+   "description": "This vulnerability allows an attacker to achieve privilege escalation by supplying a malicious container image. By placing specific delimiter characters within a symbolic link inside the container filesystem, an attacker can manipulate mount definitions and force crun to mount arbitrary host directories into the restored container with read-write access."
+  },
+  {
+   "id": "CVE-2026-64885",
+   "tier": "high",
+   "title": "Log 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T20:19:42.377",
+   "cvss": 7.6,
+   "severity": "HIGH",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "中(远程·利用条件苛刻·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-80"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64885",
+   "description": "Missing authorization in the log tail REST endpoint (TailLogResource, GET /api/v1/logs/{fileName}/_tail) in dotCMS versions before 26.10.20-01 (25.07.10 LTS before v21) allows any authenticated back-end user, without the CMS Administrator role or access to the Maintenance tool, to stream server log files such as dotcms.log. Log files can contain sensitive information, so this can lead to information disclosure and, in some configurations, privilege escalation."
+  },
+  {
+   "id": "CVE-2026-144463",
+   "tier": "high",
+   "title": "Graylog 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:14.430",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Graylog2/graylog2-server"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Graylog2/graylog2-server/commit/12bbfc0d12e99a1baab1af4b635f095967c781cf"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Graylog2/graylog2-server/commit/95c359a0ff152c7e5b012f22721fe14efab57967"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144463",
+   "description": "Graylog before 7.0.13 and 7.1.x before 7.1.9 contains an improper privilege management vulnerability in UsersResource (graylog2-server/src/main/java/org/graylog2/rest/resources/users/UsersResource.java), which does not verify that a user managing other accounts holds the permissions being granted."
+  },
+  {
+   "id": "CVE-2026-145033",
+   "tier": "high",
+   "title": "Grav 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T17:19:27.863",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/getgrav/grav/security/advisories/GHSA-qgmc-p8w7-7x5p"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/grav-1.7.0-before-1.7.53.11-privilege-escalation-via-flex-objects-account-save"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145033",
+   "description": "Grav from 1.7.0 before 1.7.53.11 contains a privilege escalation vulnerability that allows non-super-admin user managers with admin.users permission to take over super-admin accounts because Flex user saves skip target authorization checks. Attackers can submit a new password or injected hashed_password via task=save on the Accounts page, read leaked hashes and reset tokens, or delete accounts to gain full site control."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "sqlite/sqlite",
-   "sha": "0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
-   "url": "https://github.com/sqlite/sqlite/commit/0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
-   "title": "Fix a UAF in the zipfile extension triggered by renaming an entry to overwrite an adjacent entry. [bugs:4fd61bc29f|Bug r",
-   "date": "2026-12-04T20:54:38",
+   "repo": "rust-lang/rust",
+   "sha": "3fd70585537e27974d5d4709691a237ede6bfb0e",
+   "url": "https://github.com/rust-lang/rust/commit/3fd70585537e27974d5d4709691a237ede6bfb0e",
+   "title": "Rollup merge of #166970 - miguelcsx:task/offload-zst-ignored-args, r=ZuseZ4",
+   "date": "2026-12-04T21:40:07",
    "score": 2,
    "matched": [
-    "UAF"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "wireshark/wireshark",
-   "sha": "93e3a01d402c8903c921246f2a9f405722d1d150",
-   "url": "https://github.com/wireshark/wireshark/commit/93e3a01d402c8903c921246f2a9f405722d1d150",
-   "title": "X509AF: Stop exporting the public key through actx->private_data",
-   "date": "2026-12-04T20:50:56",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "269fe65fd366cb7813f09c777f355f0ea5e24f0a",
-   "url": "https://github.com/sqlite/sqlite/commit/269fe65fd366cb7813f09c777f355f0ea5e24f0a",
-   "title": "Fix a buffer overread in vec1 that could occur during OPQ training when the vector length is not an integer multiple of ",
-   "date": "2026-12-04T20:34:33",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "08755a8479285cf545e7282139e8a33545345387",
-   "url": "https://github.com/sqlite/sqlite/commit/08755a8479285cf545e7282139e8a33545345387",
-   "title": "Fix a UAF in the amatch extension, as reported by [bugs:cb5f66a2aa|bug report 2026-12-04T18:59:28Z], and identical bugs ",
-   "date": "2026-12-04T20:29:32",
-   "score": 2,
-   "matched": [
-    "UAF"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "16030c67e5b8e2ab18037ce1b9635fb48fb5df0f",
-   "url": "https://github.com/sqlite/sqlite/commit/16030c67e5b8e2ab18037ce1b9635fb48fb5df0f",
-   "title": "Fix a heap overread in the amatch extension triggered by malformed vtable args. [bugs:6ab7b58bba|Bug report 2026-12-04T1",
-   "date": "2026-12-04T20:06:09",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "43891bcf8ceb73854d3b52d4a642496017137fa8",
-   "url": "https://github.com/sqlite/sqlite/commit/43891bcf8ceb73854d3b52d4a642496017137fa8",
-   "title": "Fix a UAF in the spellfix extension which could be triggered by a maliciously-crafted schema. [bugs:0d9b77726f|Bug repor",
-   "date": "2026-12-04T19:54:55",
-   "score": 2,
-   "matched": [
-    "UAF"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "openbsd/src",
-   "sha": "30b71f4dee9c257aed2facb01b8cd957ab0d4941",
-   "url": "https://github.com/openbsd/src/commit/30b71f4dee9c257aed2facb01b8cd957ab0d4941",
-   "title": "libcrypto: avoid buffer overwrite due to truncating long to int",
-   "date": "2026-12-04T19:44:49",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "python/cpython",
-   "sha": "58e7eca17a58596559ba3bfc8468c664e51b0c8e",
-   "url": "https://github.com/python/cpython/commit/58e7eca17a58596559ba3bfc8468c664e51b0c8e",
-   "title": "gh-159237: Fix buffer type confusion in `_winapi.CreateProcess` audit event (#159238)",
-   "date": "2026-12-04T18:31:47",
-   "score": 2,
-   "matched": [
-    "类型混淆/double free"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "54728c38c5948cef9ea07b43be9f7cd32c6856bb",
-   "url": "https://github.com/sqlite/sqlite/commit/54728c38c5948cef9ea07b43be9f7cd32c6856bb",
-   "title": "Limit REGEXP recursion depth to avoid CPU stack overflows.",
-   "date": "2026-12-04T16:42:38",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "7bc8f5b4229500618e568e3e1f83b4c9ef9113ab",
-   "url": "https://github.com/sqlite/sqlite/commit/7bc8f5b4229500618e568e3e1f83b4c9ef9113ab",
-   "title": "Detect a corrupt data structure earlier in some cases to avoid a stack overflow in the rtree module. Report [bugs:/info/",
-   "date": "2026-12-04T16:21:49",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
+    "越界读写"
    ],
    "cve": null
   }

@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-12-04T23:58:50+00:00",
- "count": 249,
+ "updated_at": "2026-12-05T04:42:53+00:00",
+ "count": 250,
  "count_recommended": 53,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -5501,6 +5501,46 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-145040",
+   "title": "AVideo未授权排序参数SQL注入",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-04",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问公开视频列表接口,向ORDER BY排序参数注入盲注payload",
+   "impact_scope": "视频站点Web前台,暴露公网",
+   "action_zh": "升级到 29.9.0 及以上版本",
+   "summary_zh": "未认证攻击者向公开视频列表排序参数注入,盲注窃取密码重置令牌后接管任意账号含管理员",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-p26w-9mq2-6cf7"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/wwbn-avideo-before-29.9.0-unauthenticated-blind-sql-injection-via-video-list-sort"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145040",
    "change_note": null
   },
   {

@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-04 23:58 UTC · 共 **249** 条(强烈推荐 53 / 值得 196)
+**更新**: 2026-12-05 04:42 UTC · 共 **250** 条(强烈推荐 53 / 值得 197)
 
 ---
 
@@ -1051,6 +1051,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### AVideo未授权排序参数SQL注入
+[CVE-2026-145040](https://nvd.nist.gov/vuln/detail/CVE-2026-145040) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-04 | 入库 2026-12-05
+未认证攻击者向公开视频列表排序参数注入,盲注窃取密码重置令牌后接管任意账号含管理员
+复现: 值得 — 未授权访问公开视频列表接口,向ORDER BY排序参数注入盲注payload · 影响面: 视频站点Web前台,暴露公网
+处置: 升级到 29.9.0 及以上版本
+参考: [参考](https://github.com/WWBN/AVideo/security/advisories/GHSA-p26w-9mq2-6cf7) · [参考](https://www.vulncheck.com/advisories/wwbn-avideo-before-29.9.0-unauthenticated-blind-sql-injection-via-video-list-sort)
 
 ### Zimbra OnlyOffice令牌越权
 [CVE-2026-93646](https://nvd.nist.gov/vuln/detail/CVE-2026-93646) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-12-03 | 入库 2026-12-03
