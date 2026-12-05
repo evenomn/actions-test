@@ -1,20 +1,22 @@
 {
  "version": 3,
- "generated_at": "2026-12-04T14:01:55+00:00",
+ "generated_at": "2026-12-04T23:58:50+00:00",
  "lookback_hours": 5,
- "count": 2,
+ "count": 4,
  "stats": {
-  "total": 2,
+  "total": 4,
   "by_tier": {
-   "critical": 2
+   "critical": 4
   },
   "by_urgency": {
-   "P1 重点关注": 2
+   "P0 立即处置": 3,
+   "P1 重点关注": 1
   },
   "by_category": {
-   "未知": 2
+   "未知": 3,
+   "网络设备": 1
   },
-  "kev": 0,
+  "kev": 3,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
@@ -22,21 +24,174 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-130609",
+   "id": "CVE-2026-80325",
    "tier": "critical",
-   "title": "DİA ERP反序列化漏洞可致RCE",
-   "title_zh": "DİA ERP反序列化漏洞可致RCE",
-   "summary_zh": "远程攻击者可向ERP接口提交恶意序列化数据，触发反序列化，可能导致任意代码执行",
-   "published": "2026-12-04T12:18:32.770",
+   "title": "PingIDM权限错误致任意脚本执行",
+   "title_zh": "PingIDM权限错误致任意脚本执行",
+   "summary_zh": "已认证用户借策略对象校验执行任意脚本，夺取IDM控制权",
+   "published": "2026-12-02T21:18:17.430",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": 0.00697,
+   "epss_percentile": 0.54434,
+   "cwe_labels": [
+    "权限错误"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [
+    "pingidentity pingidm"
+   ],
+   "affected": "pingidentity pingidm >=7.3.0 <=7.3.3; pingidentity pingidm >=7.4.0 <=7.4.3",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://product-downloads.pingidentity.com/browse/idm/featured"
+    },
+    {
+     "label": "参考",
+     "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-07",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": "升级至7.3.4/7.4.4以上，收紧策略管理权限",
+   "repro_worthy": "一般",
+   "repro_note": "认证后经策略对象校验入口提交脚本，需策略管理权限",
+   "impact_scope": "身份管理服务器，常为内网核心",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+   "description": "Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update."
+  },
+  {
+   "id": "CVE-2026-139934",
+   "tier": "critical",
+   "title": "Azure API管理授权错误提权",
+   "title_zh": "Azure API管理授权错误提权",
+   "summary_zh": "未授权攻击者可经网络利用授权缺陷提升权限，控制API管理资源",
+   "published": "2026-12-04T00:19:11.340",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.01499,
+   "epss_percentile": 0.75151,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [
+    "microsoft azure_api_management"
+   ],
+   "affected": "microsoft azure_api_management",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-07",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": "按微软公告修复并审计API管理权限",
+   "repro_worthy": "一般",
+   "repro_note": "未授权经网络调用API管理接口，触发授权校验缺陷",
+   "impact_scope": "云上API网关，暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+   "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network."
+  },
+  {
+   "id": "CVE-2026-80326",
+   "tier": "critical",
+   "title": "PingIDM权限保留缺陷致提权",
+   "title_zh": "PingIDM权限保留缺陷致提权",
+   "summary_zh": "低权限用户通过复制托管对象绕过字段级访问控制，获取更高权限",
+   "published": "2026-12-02T21:18:17.590",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00605,
+   "epss_percentile": 0.5041,
+   "cwe_labels": [
+    "CWE-281"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [
+    "pingidentity pingidm"
+   ],
+   "affected": "pingidentity pingidm >=7.0.0 <=7.0.4; pingidentity pingidm >=7.1.0 <=7.1.6",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://product-downloads.pingidentity.com/browse/idm/featured"
+    },
+    {
+     "label": "参考",
+     "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80326"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-07",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": "升级修复版本，限制托管对象复制与字段权限",
+   "repro_worthy": "一般",
+   "repro_note": "低权限账户复制托管对象，绕过字段级权限校验",
+   "impact_scope": "身份管理平台，内网核心",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326",
+   "description": "Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application."
+  },
+  {
+   "id": "CVE-2026-144884",
+   "tier": "critical",
+   "title": "D-Link DIR-505 未授权 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-04T21:17:56.150",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "反序列化(RCE)"
+    "内存破坏",
+    "栈溢出"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": null,
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -45,49 +200,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1695"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至e300928f495b之后版本；限制ERP接口对外暴露",
-   "repro_worthy": "一般",
-   "repro_note": "入口为ERP接收序列化数据的接口，需构造恶意负载；暂无",
-   "impact_scope": "企业ERP系统，多部署于内网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130609",
-   "description": "Deserialization of untrusted data vulnerability in DİA Yazılım Sanayi ve Ticaret A.Ş. DİA ERP allows Cross Frame Scripting (XFS). This issue affects DİA ERP: before e300928f495bdcd09298d641f008d713584a024a."
-  },
-  {
-   "id": "CVE-2026-121827",
-   "tier": "critical",
-   "title": "ManageEngine管理端口未授权RCE",
-   "title_zh": "ManageEngine管理端口未授权RCE",
-   "summary_zh": "远程攻击者连接管理套接字即可未授权执行命令，182800及以下版本受影响",
-   "published": "2026-12-04T12:18:32.290",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "ManageEngine(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
+     "url": "https://github.com/Walnut1337/DIR-505_shareport_webfile_rce/tree/main/poc"
+    },
     {
      "label": "参考",
-     "url": "https://www.manageengine.com/products/applications_manager/security-updates/security-updates-cve-2026-121827.html"
+     "url": "https://vuldb.com/cve/CVE-2026-144884"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1091721"
     }
    ],
    "poc": [],
@@ -98,22 +219,130 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至182800以上修复版本；临时限制管理套接字访问",
-   "repro_worthy": "一般",
-   "repro_note": "需网络可达管理套接字，发送构造请求触发命令执行；暂无",
-   "impact_scope": "IT运维监控平台，内网核心资产",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121827",
-   "description": "ZohoCorp ManageEngine Applications Manager versions 182800 and below were affected by an remote command execution vulnerability in the management socket."
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144884",
+   "description": "A vulnerability was determined in D-Link DIR-505 1.10B02. The affected element is the function get_input_entries of the file webfile_cgi.cgi of the component Web UI. Executing a manipulation can lead to stack-based buffer overflow. The attack can be executed remotely. The exploit has been publicly disclosed and may be utilized."
   }
  ],
  "media": [],
  "commits": [
   {
    "repo": "sqlite/sqlite",
-   "sha": "2cb96ee326e91210ae54108e62f682e43deaec76",
-   "url": "https://github.com/sqlite/sqlite/commit/2cb96ee326e91210ae54108e62f682e43deaec76",
-   "title": "Limit the nesting depth of the tryeval() test function to 10, to prevent",
-   "date": "2026-12-04T12:23:51",
+   "sha": "0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
+   "url": "https://github.com/sqlite/sqlite/commit/0efadf7bafc7f485ac97e7768e26116d0ac8b72d",
+   "title": "Fix a UAF in the zipfile extension triggered by renaming an entry to overwrite an adjacent entry. [bugs:4fd61bc29f|Bug r",
+   "date": "2026-12-04T20:54:38",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "wireshark/wireshark",
+   "sha": "93e3a01d402c8903c921246f2a9f405722d1d150",
+   "url": "https://github.com/wireshark/wireshark/commit/93e3a01d402c8903c921246f2a9f405722d1d150",
+   "title": "X509AF: Stop exporting the public key through actx->private_data",
+   "date": "2026-12-04T20:50:56",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "269fe65fd366cb7813f09c777f355f0ea5e24f0a",
+   "url": "https://github.com/sqlite/sqlite/commit/269fe65fd366cb7813f09c777f355f0ea5e24f0a",
+   "title": "Fix a buffer overread in vec1 that could occur during OPQ training when the vector length is not an integer multiple of ",
+   "date": "2026-12-04T20:34:33",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "08755a8479285cf545e7282139e8a33545345387",
+   "url": "https://github.com/sqlite/sqlite/commit/08755a8479285cf545e7282139e8a33545345387",
+   "title": "Fix a UAF in the amatch extension, as reported by [bugs:cb5f66a2aa|bug report 2026-12-04T18:59:28Z], and identical bugs ",
+   "date": "2026-12-04T20:29:32",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "16030c67e5b8e2ab18037ce1b9635fb48fb5df0f",
+   "url": "https://github.com/sqlite/sqlite/commit/16030c67e5b8e2ab18037ce1b9635fb48fb5df0f",
+   "title": "Fix a heap overread in the amatch extension triggered by malformed vtable args. [bugs:6ab7b58bba|Bug report 2026-12-04T1",
+   "date": "2026-12-04T20:06:09",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "43891bcf8ceb73854d3b52d4a642496017137fa8",
+   "url": "https://github.com/sqlite/sqlite/commit/43891bcf8ceb73854d3b52d4a642496017137fa8",
+   "title": "Fix a UAF in the spellfix extension which could be triggered by a maliciously-crafted schema. [bugs:0d9b77726f|Bug repor",
+   "date": "2026-12-04T19:54:55",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "openbsd/src",
+   "sha": "30b71f4dee9c257aed2facb01b8cd957ab0d4941",
+   "url": "https://github.com/openbsd/src/commit/30b71f4dee9c257aed2facb01b8cd957ab0d4941",
+   "title": "libcrypto: avoid buffer overwrite due to truncating long to int",
+   "date": "2026-12-04T19:44:49",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "python/cpython",
+   "sha": "58e7eca17a58596559ba3bfc8468c664e51b0c8e",
+   "url": "https://github.com/python/cpython/commit/58e7eca17a58596559ba3bfc8468c664e51b0c8e",
+   "title": "gh-159237: Fix buffer type confusion in `_winapi.CreateProcess` audit event (#159238)",
+   "date": "2026-12-04T18:31:47",
+   "score": 2,
+   "matched": [
+    "类型混淆/double free"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "54728c38c5948cef9ea07b43be9f7cd32c6856bb",
+   "url": "https://github.com/sqlite/sqlite/commit/54728c38c5948cef9ea07b43be9f7cd32c6856bb",
+   "title": "Limit REGEXP recursion depth to avoid CPU stack overflows.",
+   "date": "2026-12-04T16:42:38",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "sqlite/sqlite",
+   "sha": "7bc8f5b4229500618e568e3e1f83b4c9ef9113ab",
+   "url": "https://github.com/sqlite/sqlite/commit/7bc8f5b4229500618e568e3e1f83b4c9ef9113ab",
+   "title": "Detect a corrupt data structure earlier in some cases to avoid a stack overflow in the rtree module. Report [bugs:/info/",
+   "date": "2026-12-04T16:21:49",
    "score": 2,
    "matched": [
     "缓冲区溢出"
