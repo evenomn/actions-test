@@ -1,19 +1,19 @@
 {
  "version": 3,
- "generated_at": "2026-12-05T18:14:46+00:00",
+ "generated_at": "2026-12-06T02:28:43+00:00",
  "lookback_hours": 5,
- "count": 12,
+ "count": 3,
  "stats": {
-  "total": 12,
+  "total": 3,
   "by_tier": {
-   "critical": 12
+   "critical": 3
   },
   "by_urgency": {
-   "P1 重点关注": 12
+   "P1 重点关注": 3
   },
   "by_category": {
-   "未知": 11,
-   "Web中间件": 1
+   "开发库/依赖": 2,
+   "未知": 1
   },
   "kev": 0,
   "with_poc": 0,
@@ -23,21 +23,21 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-144988",
+   "id": "CVE-2026-145650",
    "tier": "critical",
-   "title": "TOTOLINK CA1200登录认证绕过",
-   "title_zh": "TOTOLINK CA1200登录认证绕过",
-   "summary_zh": "远程攻击者可构造 authCode 绕过登录认证，控制设备管理面",
-   "published": "2026-12-05T16:18:27.787",
+   "title": "pnpm依赖版本路径遍历致RCE",
+   "title_zh": "pnpm依赖版本路径遍历致RCE",
+   "summary_zh": "恶意依赖作者利用未校验manifest version穿越存储路径，覆盖git钩子等文件并执行代码。",
+   "published": "2026-12-06T01:18:27.100",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "认证绕过"
+    "路径遍历/任意文件读取"
    ],
-   "vuln_class": "未授权访问",
+   "vuln_class": "任意文件读写",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -46,15 +46,11 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-144988"
+     "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1097351"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/449766"
+     "url": "https://www.vulncheck.com/advisories/pnpm-from-12.0.0-before-12.10.0-path-traversal-via-global-virtual-store-version"
     }
    ],
    "poc": [],
@@ -65,390 +61,27 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复固件；临时限制Web管理接口访问",
-   "repro_worthy": "值得",
-   "repro_note": "入口Form_Login的authCode参数，构造值绕过认证",
-   "impact_scope": "PoE无线AP/路由器，管理面暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144988",
-   "description": "A vulnerability has been found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This affects the function Form_Login of the file /bin/lighttpd. The manipulation of the argument authCode leads to improper authentication. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used."
+   "action_zh": "升级至pnpm 12.10.0，审查依赖并关闭全局虚拟存储",
+   "repro_worthy": "一般",
+   "repro_note": "需启用全局虚拟存储并安装恶意依赖，构造version",
+   "impact_scope": "Node供应链，开发机与CI",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
+   "description": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution."
   },
   {
-   "id": "CVE-2026-144990",
+   "id": "CVE-2026-145672",
    "tier": "critical",
-   "title": "TOTOLINK CA1200 NTP注入",
-   "title_zh": "TOTOLINK CA1200 NTP注入",
-   "summary_zh": "可访问管理接口者向 hostTime 参数注入系统命令，可能远程执行任意命令",
-   "published": "2026-12-05T16:18:28.053",
+   "title": "LiteLLM企业代理未授权文件读取",
+   "title_zh": "LiteLLM企业代理未授权文件读取",
+   "summary_zh": "未认证者向LLM路由传gcs_path_service_account等参数，令企业代理读取本地文件并外发。",
+   "published": "2026-12-06T01:18:30.943",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-144990"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097352"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/449767"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复固件；临时限制Web管理接口访问",
-   "repro_worthy": "一般",
-   "repro_note": "可访问Web管理接口后，向hostTime参数注入命令",
-   "impact_scope": "TOTOLINK无线AP，管理接口暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144990",
-   "description": "A vulnerability was found in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. This impacts the function NTPSyncWithHost in the library lib/cste_modules/system.so. The manipulation of the argument hostTime results in os command injection. The attack can be executed remotely. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-144991",
-   "tier": "critical",
-   "title": "TOTOLINK CA1200 固件升级注入",
-   "title_zh": "TOTOLINK CA1200 固件升级注入",
-   "summary_zh": "可访问升级接口者向 fwUrl/magicid 参数注入命令，可能远程执行任意命令",
-   "published": "2026-12-05T17:17:25.487",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-144991"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097361"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097364"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复固件；临时限制Web管理接口访问",
-   "repro_worthy": "一般",
-   "repro_note": "可访问升级接口后，向fwUrl/magicid参数注入命令",
-   "impact_scope": "TOTOLINK无线AP，管理接口暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144991",
-   "description": "A vulnerability was determined in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected is the function recvUpgradeNewFw in the library lib/cste_modules/ap.so. This manipulation of the argument fwUrl/magicid causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized."
-  },
-  {
-   "id": "CVE-2026-144993",
-   "tier": "critical",
-   "title": "TOTOLINK CA1200 升级命令注入",
-   "title_zh": "TOTOLINK CA1200 升级命令注入",
-   "summary_zh": "可访问管理升级功能者向 FileName 参数注入命令，可能远程执行任意命令",
-   "published": "2026-12-05T17:17:25.827",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-144993"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097365"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/449769"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复固件；临时限制Web管理接口访问",
-   "repro_worthy": "一般",
-   "repro_note": "可访问Web升级功能后，向FileName参数注入命令",
-   "impact_scope": "TOTOLINK无线AP，管理接口暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144993",
-   "description": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used."
-  },
-  {
-   "id": "CVE-2026-138540",
-   "tier": "critical",
-   "title": "GP Populate反序列化注入",
-   "title_zh": "GP Populate反序列化注入",
-   "summary_zh": "能提交可控数据的攻击者可触发反序列化对象注入，可能导致代码执行",
-   "published": "2026-12-05T13:18:16.767",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/gp-populate-anything/vulnerability/wordpress-gp-populate-anything-plugin-2-1-40-2-1-83-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复版本；无法升级则停用插件",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress插件，站点可被利用",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138540",
-   "description": "Deserialization of Untrusted Data vulnerability in Gravity Wiz GP Populate Anything gp-populate-anything allows Object Injection.This issue affects GP Populate Anything: from 2.1.40 through 2.1.83."
-  },
-  {
-   "id": "CVE-2026-140992",
-   "tier": "critical",
-   "title": "Flexify主题反序列化注入",
-   "title_zh": "Flexify主题反序列化注入",
-   "summary_zh": "能提交可控数据的攻击者可触发反序列化对象注入，可能导致代码执行",
-   "published": "2026-12-05T13:18:17.807",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/theme/flexify/vulnerability/wordpress-flexify-theme-1-0-8-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级到 1.0.8；无法升级则停用 Flexify",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress主题，站点模板风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140992",
-   "description": "Deserialization of Untrusted Data vulnerability in ThemeREX Flexify flexify allows Object Injection.This issue affects Flexify: from n/a before 1.0.8."
-  },
-  {
-   "id": "CVE-2026-141047",
-   "tier": "critical",
-   "title": "Newsletters反序列化注入",
-   "title_zh": "Newsletters反序列化注入",
-   "summary_zh": "能提交可控数据的攻击者可触发反序列化对象注入，可能导致代码执行",
-   "published": "2026-12-05T13:18:20.303",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/newsletters-lite/vulnerability/wordpress-newsletters-plugin-4-18-3-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级到 4.18.3；无法升级则停用该插件",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress插件，站点可被利用",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141047",
-   "description": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters-lite allows Object Injection.This issue affects Newsletters: from n/a before 4.18.3."
-  },
-  {
-   "id": "CVE-2026-141056",
-   "tier": "critical",
-   "title": "Quiz Master反序列化注入",
-   "title_zh": "Quiz Master反序列化注入",
-   "summary_zh": "能提交可控数据的攻击者可触发反序列化对象注入，可能导致代码执行",
-   "published": "2026-12-05T16:18:24.240",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/quiz-master-next/vulnerability/wordpress-quiz-and-survey-master-plugin-11-3-3-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级到 11.3.3；无法升级则停用该插件",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress插件，站点可被利用",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141056",
-   "description": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master-next allows Object Injection.This issue affects Quiz And Survey Master: from n/a before 11.3.3."
-  },
-  {
-   "id": "CVE-2026-136071",
-   "tier": "critical",
-   "title": "Nextcloud SSO 插件错误授权提权",
-   "title_zh": "Nextcloud SSO 插件错误授权提权",
-   "summary_zh": "远程攻击者可利用错误权限分配提升为高权限账户",
-   "published": "2026-12-05T14:17:13.117",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-266"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/tims-nextcloud-sso-oauth2/vulnerability/wordpress-tim-s-nextcloud-sso-oauth2-plugin-2-1-0-privilege-escalation-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级到 2.1.0 或更高版本",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "Nextcloud 第三方 SSO 应用",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136071",
-   "description": "Incorrect Privilege Assignment vulnerability in Tim's Solutions Tim’s Nextcloud SSO OAuth2 tims-nextcloud-sso-oauth2 allows Privilege Escalation.This issue affects Tim’s Nextcloud SSO OAuth2: from n/a before 2.1.0."
-  },
-  {
-   "id": "CVE-2026-138520",
-   "tier": "critical",
-   "title": "Filename 未授权 SSRF(文件包含)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-05T13:18:16.047",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SSRF(文件包含)"
+    "CWE-73"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -459,7 +92,11 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-23-local-file-inclusion-vulnerability?_s_id=cve"
+     "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy"
     }
    ],
    "poc": [],
@@ -470,27 +107,27 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138520",
-   "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows PHP Local File Inclusion.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.23."
+   "action_zh": "升级至1.103.10/1.104.8/1.105.6/1.106.5",
+   "repro_worthy": "一般",
+   "repro_note": "未认证向LLM路由传gcs_path_service_account参数",
+   "impact_scope": "AI网关/企业代理，敏感文件外泄",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
+   "description": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL."
   },
   {
-   "id": "CVE-2026-141050",
+   "id": "CVE-2026-145659",
    "tier": "critical",
-   "title": "Filename 未授权 SSRF(文件包含)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-05T13:18:20.490",
+   "title": "ARTEX代理路由绕过IP固定校验",
+   "title_zh": "ARTEX代理路由绕过IP固定校验",
+   "summary_zh": "经录制或按工具代理的请求可绕过PinnedDialer审批地址检查，借DNS重绑定访问未批准地址。",
+   "published": "2026-12-06T01:18:28.877",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "SSRF(文件包含)"
+    "SSRF"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -501,7 +138,11 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/tangible-loops-and-logic/vulnerability/wordpress-loops-logic-plugin-4-3-4-local-file-inclusion-vulnerability?_s_id=cve"
+     "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9v26-q86m-gcj3"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/artex-from-0.6.0-before-0.7.0-target-gate-ip-pinning-bypass-via-proxies"
     }
    ],
    "poc": [],
@@ -512,112 +153,37 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141050",
-   "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Tangible Inc. Loops & Logic tangible-loops-and-logic allows PHP Local File Inclusion.This issue affects Loops & Logic: from n/a before 4.3.4."
-  },
-  {
-   "id": "CVE-2026-144937",
-   "tier": "critical",
-   "title": "Tenda AC5 ucloud 栈溢出",
-   "title_zh": "Tenda AC5 ucloud 栈溢出",
-   "summary_zh": "远程攻击者可构造恶意请求触发栈溢出，可能导致代码执行",
-   "published": "2026-12-05T15:17:33.103",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-144937"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1093671"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/449757"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "联系厂商升级固件，限制管理接口访问",
+   "action_zh": "升级至ARTEX 0.7.0，强制代理请求经过PinnedDialer",
    "repro_worthy": "一般",
-   "repro_note": "ucloud 接口超长参数触发栈溢出",
-   "impact_scope": "SOHO 路由器，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144937",
-   "description": "A vulnerability has been found in Tenda AC5 03.03.14.11. Affected is the function app_set_ucloud_info_manage_en of the component ucloud. Such manipulation leads to stack-based buffer overflow. The attack can be executed remotely."
+   "repro_note": "经录制/按工具代理请求，借DNS重绑定绕过地址审批",
+   "impact_scope": "代理测试平台，内网SSRF边界",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
+   "description": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "sqlite/sqlite",
-   "sha": "5e030c441d3597354f053180532a46970a401b77",
-   "url": "https://github.com/sqlite/sqlite/commit/5e030c441d3597354f053180532a46970a401b77",
-   "title": "Fix a buffer overread that could follow an OOM in the session module. Report [bugs:/info/2026-12-05T12:54:05Z | 2026-12-",
-   "date": "2026-12-05T18:05:24",
-   "score": 2,
+   "repo": "openbsd/src",
+   "sha": "c1985405a5a491d9087ff2d1f20873a65972d050",
+   "url": "https://github.com/openbsd/src/commit/c1985405a5a491d9087ff2d1f20873a65972d050",
+   "title": "Net::FTP connects to the server from the PASV reply",
+   "date": "2026-12-05T19:14:43",
+   "score": 3,
    "matched": [
-    "缓冲区溢出"
+    "CVE"
    ],
-   "cve": null
+   "cve": "CVE-2026-40558"
   },
   {
-   "repo": "apache/struts",
-   "sha": "0c8094df666601d3237b5b85b6ecf8bfe1efaeea",
-   "url": "https://github.com/apache/struts/commit/0c8094df666601d3237b5b85b6ecf8bfe1efaeea",
-   "title": "docs(skills): owe a NOT-VULNERABILITY notice only for a public vulnerability claim (#2201)",
-   "date": "2026-12-05T17:18:36",
-   "score": 2,
-   "matched": [
-    "漏洞相关"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "e6b89af0524cd2a4d7a86215ef05e6d7b201cdea",
-   "url": "https://github.com/sqlite/sqlite/commit/e6b89af0524cd2a4d7a86215ef05e6d7b201cdea",
-   "title": "Fix a use-after-free in vec1 that could occur if an error occurred within the second or subsequent xFilter() calls on a ",
-   "date": "2026-12-05T15:46:57",
+   "repo": "php/php-src",
+   "sha": "6adafff3bb342654cd72adfd1f786233f7a3761c",
+   "url": "https://github.com/php/php-src/commit/6adafff3bb342654cd72adfd1f786233f7a3761c",
+   "title": "Fix GH-24729: UAF in ReflectionClass::setStaticPropertyValue() (#24732)",
+   "date": "2026-12-05T21:04:17",
    "score": 2,
    "matched": [
     "UAF"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "jenkinsci/jenkins",
-   "sha": "93c51b00fe2ede06c27fa49d212857c047ed6712",
-   "url": "https://github.com/jenkinsci/jenkins/commit/93c51b00fe2ede06c27fa49d212857c047ed6712",
-   "title": "`AgentToControllerCallable` (#27430)",
-   "date": "2026-12-05T15:45:14",
-   "score": 2,
-   "matched": [
-    "反序列化"
    ],
    "cve": null
   }
