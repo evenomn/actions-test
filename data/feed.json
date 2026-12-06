@@ -1,37 +1,928 @@
 {
  "version": 3,
- "generated_at": "2026-12-06T02:28:43+00:00",
- "lookback_hours": 5,
- "count": 3,
+ "generated_at": "2026-12-06T04:16:42+00:00",
+ "lookback_hours": 24,
+ "count": 46,
  "stats": {
-  "total": 3,
+  "total": 46,
   "by_tier": {
-   "critical": 3
+   "high": 29,
+   "critical": 17
   },
   "by_urgency": {
-   "P1 重点关注": 3
+   "P1 重点关注": 29,
+   "P2 保持关注": 17
   },
   "by_category": {
-   "开发库/依赖": 2,
-   "未知": 1
+   "未知": 44,
+   "Web中间件": 1,
+   "容器/虚拟化": 1
   },
   "kev": 0,
-  "with_poc": 0,
-  "with_poc_source": 0,
+  "with_poc": 1,
+  "with_poc_source": 1,
   "repro_recommended": 0
  },
- "briefing": [],
+ "briefing": [
+  "- 全清单未标KEV/勒索软件，暂无在野利用公开确证，仍需核查厂商通告",
+  "- 15项中10项为反序列化RCE，高危RCE集中批量披露",
+  "- 优先修复CVSS10命令注入CVE-2026-144994及9.9同型漏洞",
+  "- 9.8反序列化RCE已有1个PoC，优先排查受影响组件"
+ ],
  "items": [
   {
-   "id": "CVE-2026-145650",
+   "id": "CVE-2026-145558",
+   "tier": "high",
+   "title": "WuKongIM默认JWT密钥致认证绕过",
+   "title_zh": "WuKongIM默认JWT密钥致认证绕过",
+   "summary_zh": "未认证攻击者可用硬编码默认JWT密钥伪造HS256令牌，访问管理API读消息并踢连接。",
+   "published": "2026-12-05T14:17:18.987",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-1394"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/WuKongIM/WuKongIM/blob/v2.2.5-20260422/internal/api/server_manager.go#L157-L189"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/WuKongIM/WuKongIM/blob/v2.2.5-20260422/internal/options/options.go#L705-L714"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/WuKongIM/WuKongIM/issues/1051"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至修复版本；更换默认JWT密钥并限制manager API访问",
+   "repro_worthy": "值得",
+   "repro_note": "用secret_wukongim伪造HS256令牌访问manager API",
+   "impact_scope": "即时通讯服务，可读历史消息并踢连接",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145558",
+   "description": "WuKongIM 2.0.8-20241129 through 2.2.5-20260422 contains an authentication bypass vulnerability that allows unauthenticated attackers to access manager APIs using a hardcoded default JWT secret. Attackers can forge HS256 tokens signed with secret_wukongim to read message history, enumerate users and connections, and kick connections or migrate slots and channels."
+  },
+  {
+   "id": "CVE-2026-48963",
    "tier": "critical",
-   "title": "pnpm依赖版本路径遍历致RCE",
-   "title_zh": "pnpm依赖版本路径遍历致RCE",
-   "summary_zh": "恶意依赖作者利用未校验manifest version穿越存储路径，覆盖git钩子等文件并执行代码。",
-   "published": "2026-12-06T01:18:27.100",
+   "title": "Apache Solr权限映射错误致越权",
+   "title_zh": "Apache Solr权限映射错误致越权",
+   "summary_zh": "Solr启用RuleBasedAuthorizationPlugin时，端点权限关联错误可致低权限用户越权。",
+   "published": "2026-12-05T10:17:36.307",
+   "cvss": null,
+   "severity": null,
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限错误"
+   ],
+   "vuln_class": "提权",
+   "fame_term": "apache",
+   "difficulty": null,
+   "products": [],
+   "affected": "Apache(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.apache.org/thread/q899sfm3ox0komg8ksjzz71r6f8dmc49"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2026/12/04/12"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级官方修复版；限制RuleBasedAuthorizationPlugin权限",
+   "repro_worthy": "一般",
+   "repro_note": "需启用RuleBasedAuth插件，低权限账号访问受保护端点",
+   "impact_scope": "内网搜索服务，权限边界易被绕过",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-48963",
+   "description": "Solr's RuleBasedAuthorizationPlugin associates the wrong permission with several endpoints in versions 6.0.0 through 9.10.1 (as well as 10.0.0). Deployments may be impacted by this vulnerability if and only if: * They use Solr's RuleBasedAuthorizationPlugin."
+  },
+  {
+   "id": "CVE-2026-144994",
+   "tier": "critical",
+   "title": "TOTOLINK下载CGI命令注入",
+   "title_zh": "TOTOLINK下载CGI命令注入",
+   "summary_zh": "远程攻击者可经downloadFlile.cgi的QUERY_STRING注入系统命令，执行任意代码。",
+   "published": "2026-12-05T18:17:13.453",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144994"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1097371"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/vuln/449770"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至厂商修复版本；临时限制web_cste CGI访问",
+   "repro_worthy": "一般",
+   "repro_note": "请求downloadFlile.cgi，构造QUERY_STRING命令注入参数",
+   "impact_scope": "PoE路由器Web管理面，可远程RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144994",
+   "description": "A security flaw has been discovered in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this issue is some unknown functionality of the file web_cste/cgi-bin/downloadFlile.cgi. Performing a manipulation of the argument QUERY_STRING results in os command injection. It is possible to initiate the attack remotely. The exploit has been released to the public and may be used for attacks."
+  },
+  {
+   "id": "CVE-2026-144993",
+   "tier": "critical",
+   "title": "TOTOLINK固件升级命令注入",
+   "title_zh": "TOTOLINK固件升级命令注入",
+   "summary_zh": "远程攻击者可操纵setUpgradeFW的FileName参数注入系统命令，导致任意代码执行。",
+   "published": "2026-12-05T17:17:25.827",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144993"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1097365"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/vuln/449769"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至厂商修复版本；禁用未使用Web升级接口",
+   "repro_worthy": "一般",
+   "repro_note": "调用setUpgradeFW，向FileName传入命令拼接载荷",
+   "impact_scope": "PoE路由器Web管理面，可远程RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144993",
+   "description": "A vulnerability was identified in TOTOLINK CA1200-PoE 5.9c.3994_B20190326. Affected by this vulnerability is the function setUpgradeFW in the library lib/cste_modules/upgrade.so of the component Web Management Interface. Such manipulation of the argument FileName leads to os command injection. The attack may be performed from remote. The exploit is publicly available and might be used."
+  },
+  {
+   "id": "CVE-2026-138540",
+   "tier": "critical",
+   "title": "GP Populate Anything注入",
+   "title_zh": "GP Populate Anything注入",
+   "summary_zh": "能向插件提交数据的攻击者可触发不可信数据反序列化，导致PHP对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:16.767",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/gp-populate-anything/vulnerability/wordpress-gp-populate-anything-plugin-2-1-40-2-1-83-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级GP Populate Anything至2.1.84或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress站点插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138540",
+   "description": "Deserialization of Untrusted Data vulnerability in Gravity Wiz GP Populate Anything gp-populate-anything allows Object Injection.This issue affects GP Populate Anything: from 2.1.40 through 2.1.83."
+  },
+  {
+   "id": "CVE-2026-140992",
+   "tier": "critical",
+   "title": "Flexify反序列化RCE",
+   "title_zh": "Flexify反序列化RCE",
+   "summary_zh": "攻击者可向Flexify插件传入恶意序列化数据，触发PHP对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:17.807",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/theme/flexify/vulnerability/wordpress-flexify-theme-1-0-8-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Flexify至1.0.8或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress主题，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140992",
+   "description": "Deserialization of Untrusted Data vulnerability in ThemeREX Flexify flexify allows Object Injection.This issue affects Flexify: from n/a before 1.0.8."
+  },
+  {
+   "id": "CVE-2026-141047",
+   "tier": "critical",
+   "title": "Newsletters反序列化RCE",
+   "title_zh": "Newsletters反序列化RCE",
+   "summary_zh": "攻击者可向Newsletters插件提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:20.303",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/newsletters-lite/vulnerability/wordpress-newsletters-plugin-4-18-3-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [
+    {
+     "url": "https://github.com/rxsklife/CVE-2026-141047",
+     "label": "rxsklife/CVE-2026-141047 0★(有源码)"
+    }
+   ],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Newsletters至4.18.3或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress邮件插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141047",
+   "description": "Deserialization of Untrusted Data vulnerability in Tribulant Software Newsletters newsletters-lite allows Object Injection.This issue affects Newsletters: from n/a before 4.18.3."
+  },
+  {
+   "id": "CVE-2026-141056",
+   "tier": "critical",
+   "title": "QSM插件反序列化RCE",
+   "title_zh": "QSM插件反序列化RCE",
+   "summary_zh": "攻击者可向Quiz And Survey Master提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T16:18:24.240",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/quiz-master-next/vulnerability/wordpress-quiz-and-survey-master-plugin-11-3-3-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Quiz And Survey Master至11.3.3或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress问卷插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141056",
+   "description": "Deserialization of Untrusted Data vulnerability in ExpressTech Quiz And Survey Master quiz-master-next allows Object Injection.This issue affects Quiz And Survey Master: from n/a before 11.3.3."
+  },
+  {
+   "id": "CVE-2026-141060",
+   "tier": "critical",
+   "title": "WooCommerce多语言插件代码注入",
+   "title_zh": "WooCommerce多语言插件代码注入",
+   "summary_zh": "攻击者可利用WooCommerce多语言插件的代码生成缺陷注入代码，可能导致RCE。",
+   "published": "2026-12-05T13:18:21.190",
+   "cvss": 9.4,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-multilingual/vulnerability/wordpress-woocommerce-multilingual-multicurrency-plugin-5-9-2-arbitrary-code-execution-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级WooCommerce Multilingual至5.9.2或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WooCommerce插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141060",
+   "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in OnTheGoSystems WooCommerce Multilingual & Multicurrency woocommerce-multilingual allows Code Injection.This issue affects WooCommerce Multilingual & Multicurrency: from n/a before 5.9.2."
+  },
+  {
+   "id": "CVE-2026-130620",
+   "tier": "high",
+   "title": "Zephyr项目管理反序列化",
+   "title_zh": "Zephyr项目管理反序列化",
+   "summary_zh": "攻击者可向Zephyr Project Manager提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:03.773",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/zephyr-project-manager/vulnerability/wordpress-zephyr-project-manager-plugin-3-3-300-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Zephyr Project Manager至3.3.300或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress项目插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130620",
+   "description": "Deserialization of Untrusted Data vulnerability in Zephyr Project Manager Zephyr Project Manager zephyr-project-manager allows Object Injection.This issue affects Zephyr Project Manager: from n/a before 3.3.300."
+  },
+  {
+   "id": "CVE-2026-136014",
+   "tier": "high",
+   "title": "Booking Activities对象注入",
+   "title_zh": "Booking Activities对象注入",
+   "summary_zh": "攻击者可向Booking Activities提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:06.783",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/booking-activities/vulnerability/wordpress-booking-activities-plugin-1-19-7-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Booking Activities至1.19.7或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress预订插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136014",
+   "description": "Deserialization of Untrusted Data vulnerability in Booking Activities Team Booking Activities booking-activities allows Object Injection.This issue affects Booking Activities: from n/a before 1.19.7."
+  },
+  {
+   "id": "CVE-2026-138129",
+   "tier": "high",
+   "title": "Creator LMS反序列化RCE",
+   "title_zh": "Creator LMS反序列化RCE",
+   "summary_zh": "攻击者可向Creator LMS提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T13:18:12.823",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/creatorlms/vulnerability/wordpress-creator-lms-plugin-1-2-26-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Creator LMS至1.2.26或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress课程插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138129",
+   "description": "Deserialization of Untrusted Data vulnerability in Creator LMS Creator LMS creatorlms allows Object Injection.This issue affects Creator LMS: from n/a before 1.2.26."
+  },
+  {
+   "id": "CVE-2026-135956",
+   "tier": "high",
+   "title": "LearnPress反序列化RCE",
+   "title_zh": "LearnPress反序列化RCE",
+   "summary_zh": "攻击者可向LearnPress提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T14:17:10.833",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/learnpress/vulnerability/wordpress-learnpress-plugin-4-5-1-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级LearnPress至4.5.1或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress课程插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135956",
+   "description": "Deserialization of Untrusted Data vulnerability in ThimPress LearnPress learnpress allows Object Injection.This issue affects LearnPress: from n/a before 4.5.1."
+  },
+  {
+   "id": "CVE-2026-135997",
+   "tier": "high",
+   "title": "Enable Media Replace注入",
+   "title_zh": "Enable Media Replace注入",
+   "summary_zh": "攻击者可向Enable Media Replace提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T14:17:11.367",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/enable-media-replace/vulnerability/wordpress-enable-media-replace-plugin-5-0-0-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Enable Media Replace至5.0.0或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress媒体插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135997",
+   "description": "Deserialization of Untrusted Data vulnerability in ShortPixel Enable Media Replace enable-media-replace allows Object Injection.This issue affects Enable Media Replace: from n/a before 5.0.0."
+  },
+  {
+   "id": "CVE-2026-144181",
+   "tier": "high",
+   "title": "VibeBP反序列化RCE",
+   "title_zh": "VibeBP反序列化RCE",
+   "summary_zh": "攻击者可向VibeBP提交恶意序列化数据，触发对象注入并可能执行代码。",
+   "published": "2026-12-05T14:17:16.447",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "反序列化(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/vibebp/vulnerability/wordpress-vibebp-plugin-1-9-9-7-8-php-object-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级VibeBP至1.9.9.7.8之后版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress社区插件，可能致RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144181",
+   "description": "Deserialization of Untrusted Data vulnerability in VibeThemes Inc. VibeBP vibebp allows Object Injection.This issue affects VibeBP: from n/a through 1.9.9.7.8."
+  },
+  {
+   "id": "CVE-2026-145614",
+   "tier": "high",
+   "title": "MONAI模型加载代码执行",
+   "title_zh": "MONAI模型加载代码执行",
+   "summary_zh": "攻击者可构造恶意MMAR检查点，诱使受害者加载后执行任意代码。",
+   "published": "2026-12-06T01:18:16.593",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-4724-w94g-2rfp"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-before-1.6.2-code-execution-via-load-from-mmar-checkpoint-config"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级MONAI至1.6.2或更高版本",
+   "repro_worthy": "一般",
+   "repro_note": "加载恶意MMAR检查点，控制train_conf路径与args",
+   "impact_scope": "AI训练/推理环境，加载恶意模型可RCE",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145614",
+   "description": "MONAI before 1.6.2 contains an arbitrary code execution vulnerability in monai.apps.mmars.load_from_mmar(), which imports and instantiates any callable named by the path and args fields of an untrusted checkpoint's train_conf data without restriction. Attackers can supply a malicious MMAR checkpoint specifying subprocess.Popen with arbitrary arguments, executing commands when it is loaded despite torch.load weights_only=True."
+  },
+  {
+   "id": "CVE-2026-136037",
+   "tier": "critical",
+   "title": "EvoLve主题SQL注入",
+   "title_zh": "EvoLve主题SQL注入",
+   "summary_zh": "攻击者可向EvoLve主题传入恶意SQL参数，执行盲注并读取或篡改数据库。",
+   "published": "2026-12-05T13:18:08.040",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/theme/evolve/vulnerability/wordpress-evolve-theme-4-3-8-sql-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级EvoLve至4.3.8之后版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress主题，数据库可被读取",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136037",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Evgeny Viner EvoLve evolve allows Blind SQL Injection.This issue affects EvoLve: from n/a through 4.3.8."
+  },
+  {
+   "id": "CVE-2026-138480",
+   "tier": "critical",
+   "title": "Booknetic插件SQL注入",
+   "title_zh": "Booknetic插件SQL注入",
+   "summary_zh": "攻击者可向Booknetic插件传入恶意SQL参数，执行注入并读取或篡改数据库。",
+   "published": "2026-12-05T13:18:14.463",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/booknetic/vulnerability/wordpress-booknetic-plugin-6-2-0-sql-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Booknetic至6.2.0或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress预约插件，数据库暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138480",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Booknetic Booknetic booknetic allows SQL Injection.This issue affects Booknetic: from n/a before 6.2.0."
+  },
+  {
+   "id": "CVE-2026-138545",
+   "tier": "critical",
+   "title": "CFE插件盲SQL注入",
+   "title_zh": "CFE插件盲SQL注入",
+   "summary_zh": "攻击者可向Contact Form Entries传入恶意SQL参数，执行盲注并读取数据库。",
+   "published": "2026-12-05T13:18:17.293",
+   "cvss": 9.3,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/contact-form-entries/vulnerability/wordpress-contact-form-entries-plugin-1-5-7-sql-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级Contact Form Entries至1.5.8或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress表单插件，数据库暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138545",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Blind SQL Injection.This issue affects Contact Form Entries: from n/a through 1.5.7."
+  },
+  {
+   "id": "CVE-2026-145661",
+   "tier": "high",
+   "title": "ARTEX工作区接口泄露CA私钥",
+   "title_zh": "ARTEX工作区接口泄露CA私钥",
+   "summary_zh": "已认证用户可经/api/workspace读取或覆盖MITM CA私钥，解密HTTPS流量并冒充被拦截主机。",
+   "published": "2026-12-06T01:18:29.230",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-m4h4-qcv8-x4c8"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/artex-before-0.7.0-mitm-ca-private-key-exposure-via-workspace-file-api"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级ARTEX至0.7.0或更高版本",
+   "repro_worthy": "一般",
+   "repro_note": "已认证后访问/api/workspace，遍历traffic/_ca下载CA私钥",
+   "impact_scope": "流量分析平台，HTTPS流量可解密",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145661",
+   "description": "ARTEX before 0.7.0 exposes the capture-proxy MITM CA private key because the workspace file API resolves paths under the data directory without excluding platform-internal subtrees such as traffic/_ca. Authenticated users can list, download, overwrite, or delete the CA files via /api/workspace endpoints, enabling decryption of captured HTTPS traffic and impersonation of intercepted hosts."
+  },
+  {
+   "id": "CVE-2026-145611",
+   "tier": "high",
+   "title": "MONAI 路径遍历 任意目录删除",
+   "title_zh": "MONAI 路径遍历 任意目录删除",
+   "summary_zh": "可控制algo_name的调用者可通过../或绝对路径删除目录并将模板文件复制到输出目录外。",
+   "published": "2026-12-06T01:18:16.000",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -46,11 +937,11 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph"
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-jx6w-46x8-v3r5"
     },
     {
      "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/pnpm-from-12.0.0-before-12.10.0-path-traversal-via-global-virtual-store-version"
+     "url": "https://www.vulncheck.com/advisories/monai-before-1.6.2-path-traversal-via-bundlealgo-export-to-disk-algo-name"
     }
    ],
    "poc": [],
@@ -61,75 +952,29 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至pnpm 12.10.0，审查依赖并关闭全局虚拟存储",
+   "action_zh": "升级至1.6.2；校验algo_name限制在output_path内",
    "repro_worthy": "一般",
-   "repro_note": "需启用全局虚拟存储并安装恶意依赖，构造version",
-   "impact_scope": "Node供应链，开发机与CI",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145650",
-   "description": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the unvalidated version, letting attackers overwrite files such as git hooks for code execution."
+   "repro_note": "调用BundleAlgo.export_to_disk，控制algo_name传入../或绝对路径",
+   "impact_scope": "AI训练框架，内网开发环境",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145611",
+   "description": "MONAI before 1.6.2 contains a path traversal vulnerability in BundleAlgo.export_to_disk() that fails to verify that a caller-supplied algo_name stays under output_path. Attackers who control algo_name, or an algos mapping key passed to BundleGen, can supply '../' sequences or absolute paths to recursively delete directories and copy template files outside the output directory."
   },
   {
-   "id": "CVE-2026-145672",
+   "id": "CVE-2026-136071",
    "tier": "critical",
-   "title": "LiteLLM企业代理未授权文件读取",
-   "title_zh": "LiteLLM企业代理未授权文件读取",
-   "summary_zh": "未认证者向LLM路由传gcs_path_service_account等参数，令企业代理读取本地文件并外发。",
-   "published": "2026-12-06T01:18:30.943",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-73"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w4c7-34wj-hqm8"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/berriai-litellm-before-1.103.10-unauthenticated-file-read-on-enterprise-proxy"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至1.103.10/1.104.8/1.105.6/1.106.5",
-   "repro_worthy": "一般",
-   "repro_note": "未认证向LLM路由传gcs_path_service_account参数",
-   "impact_scope": "AI网关/企业代理，敏感文件外泄",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145672",
-   "description": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes control a local file path that the proxy reads and sends to an attacker-chosen URL."
-  },
-  {
-   "id": "CVE-2026-145659",
-   "tier": "critical",
-   "title": "ARTEX代理路由绕过IP固定校验",
-   "title_zh": "ARTEX代理路由绕过IP固定校验",
-   "summary_zh": "经录制或按工具代理的请求可绕过PinnedDialer审批地址检查，借DNS重绑定访问未批准地址。",
-   "published": "2026-12-06T01:18:28.877",
+   "title": "Nextcloud SSO插件权限提升",
+   "title_zh": "Nextcloud SSO插件权限提升",
+   "summary_zh": "已认证用户可利用错误权限分配提升权限，可能接管Nextcloud账户或管理功能。",
+   "published": "2026-12-05T14:17:13.117",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "SSRF"
+    "CWE-266"
    ],
-   "vuln_class": null,
+   "vuln_class": "提权",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -138,11 +983,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-9v26-q86m-gcj3"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/artex-from-0.6.0-before-0.7.0-target-gate-ip-pinning-bypass-via-proxies"
+     "url": "https://patchstack.com/database/wordpress/plugin/tims-nextcloud-sso-oauth2/vulnerability/wordpress-tim-s-nextcloud-sso-oauth2-plugin-2-1-0-privilege-escalation-vulnerability?_s_id=cve"
     }
    ],
    "poc": [],
@@ -153,39 +994,1091 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至ARTEX 0.7.0，强制代理请求经过PinnedDialer",
-   "repro_worthy": "一般",
-   "repro_note": "经录制/按工具代理请求，借DNS重绑定绕过地址审批",
-   "impact_scope": "代理测试平台，内网SSRF边界",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145659",
-   "description": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecting proxy can reach unapproved addresses."
-  }
- ],
- "media": [],
- "commits": [
-  {
-   "repo": "openbsd/src",
-   "sha": "c1985405a5a491d9087ff2d1f20873a65972d050",
-   "url": "https://github.com/openbsd/src/commit/c1985405a5a491d9087ff2d1f20873a65972d050",
-   "title": "Net::FTP connects to the server from the PASV reply",
-   "date": "2026-12-05T19:14:43",
-   "score": 3,
-   "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-40558"
+   "action_zh": "升级至2.1.0；限制不可信用户注册与SSO映射",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Nextcloud协作平台插件，内网部署",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136071",
+   "description": "Incorrect Privilege Assignment vulnerability in Tim's Solutions Tim’s Nextcloud SSO OAuth2 tims-nextcloud-sso-oauth2 allows Privilege Escalation.This issue affects Tim’s Nextcloud SSO OAuth2: from n/a before 2.1.0."
   },
   {
-   "repo": "php/php-src",
-   "sha": "6adafff3bb342654cd72adfd1f786233f7a3761c",
-   "url": "https://github.com/php/php-src/commit/6adafff3bb342654cd72adfd1f786233f7a3761c",
-   "title": "Fix GH-24729: UAF in ReflectionClass::setStaticPropertyValue() (#24732)",
-   "date": "2026-12-05T21:04:17",
-   "score": 2,
-   "matched": [
-    "UAF"
+   "id": "CVE-2026-145654",
+   "tier": "critical",
+   "title": "Obot 授权绕过 匿名访问MCP",
+   "title_zh": "Obot 授权绕过 匿名访问MCP",
+   "summary_zh": "已认证用户将自身改名为anonymous并知晓MCP服务器ID，可绕过访问控制调用工具。",
+   "published": "2026-12-06T01:18:27.903",
+   "cvss": 9.6,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
    ],
-   "cve": null
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/obot-platform/obot/security/advisories/GHSA-cp2w-pc8v-r54p"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/obot-0.21.1-before-0.28.2-authorization-bypass-via-anonymous-username-rename"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至0.28.2；临时禁止用户名改为anonymous",
+   "repro_worthy": "一般",
+   "repro_note": "认证后将用户名改为anonymous，连接目标MCP服务器ID调用工具",
+   "impact_scope": "AI/MCP管理平台，内网服务",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145654",
+   "description": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes."
+  },
+  {
+   "id": "CVE-2026-136028",
+   "tier": "high",
+   "title": "GiveWP 权限提升 错误权限分配",
+   "title_zh": "GiveWP 权限提升 错误权限分配",
+   "summary_zh": "攻击者可能利用错误权限分配提升权限，接管WordPress站点或执行管理员操作。",
+   "published": "2026-12-05T14:17:12.250",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-266"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/give/vulnerability/wordpress-givewp-plugin-4-20-0-privilege-escalation-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至4.20.0；审计用户角色与权限分配",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress捐赠插件，站点可能公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136028",
+   "description": "Incorrect Privilege Assignment vulnerability in Liquid Web / StellarWP GiveWP give allows Privilege Escalation.This issue affects GiveWP: from n/a before 4.20.0."
+  },
+  {
+   "id": "CVE-2026-145578",
+   "tier": "high",
+   "title": "Dockhand 命令注入 非管理员RCE",
+   "title_zh": "Dockhand 命令注入 非管理员RCE",
+   "summary_zh": "已认证非管理员可构造恶意Docker网络名，经自更新helper注入命令并在宿主执行。",
+   "published": "2026-12-06T01:18:09.620",
+   "cvss": 8.0,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(远程·利用条件苛刻·需低权限·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Finsys/dockhand/security/advisories/GHSA-vqp3-34mh-9g7p"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/dockhand-1.0.18-before-1.0.50-command-injection-via-network-name-in-self-update"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至1.0.50；限制非管理员创建Docker网络",
+   "repro_worthy": "一般",
+   "repro_note": "非管理员创建含命令的Docker网络名，触发自更新helper执行",
+   "impact_scope": "容器管理平台，可控制宿主",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145578",
+   "description": "Dockhand from 1.0.18 before 1.0.50 contains a command injection vulnerability that allows non-administrator users to execute shell commands by crafting Docker network names evaluated by the self-update helper. In the Enterprise edition, users granted networks:create and networks:connect can attach a malicious network to the Dockhand container, executing commands with Docker socket access when an administrator runs self-update."
+  },
+  {
+   "id": "CVE-2026-144937",
+   "tier": "critical",
+   "title": "Tenda AC5 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T15:17:33.103",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "内存破坏",
+    "栈溢出"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144937"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1093671"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/vuln/449757"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144937",
+   "description": "A vulnerability has been found in Tenda AC5 03.03.14.11. Affected is the function app_set_ucloud_info_manage_en of the component ucloud. Such manipulation leads to stack-based buffer overflow. The attack can be executed remotely."
+  },
+  {
+   "id": "CVE-2026-138520",
+   "tier": "critical",
+   "title": "Filename 未授权 SSRF(文件包含)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T13:18:16.047",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SSRF(文件包含)"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-23-local-file-inclusion-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138520",
+   "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in e4jvikwp VikBooking Hotel Booking Engine & PMS vikbooking allows PHP Local File Inclusion.This issue affects VikBooking Hotel Booking Engine & PMS: from n/a before 1.8.23."
+  },
+  {
+   "id": "CVE-2026-141050",
+   "tier": "critical",
+   "title": "Filename 未授权 SSRF(文件包含)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T13:18:20.490",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SSRF(文件包含)"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/tangible-loops-and-logic/vulnerability/wordpress-loops-logic-plugin-4-3-4-local-file-inclusion-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141050",
+   "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Tangible Inc. Loops & Logic tangible-loops-and-logic allows PHP Local File Inclusion.This issue affects Loops & Logic: from n/a before 4.3.4."
+  },
+  {
+   "id": "CVE-2026-136049",
+   "tier": "critical",
+   "title": "ShopApper Mobile App 未授权 凭据保护不足",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T14:17:12.770",
+   "cvss": 9.1,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "凭据保护不足"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/mobile-app-for-woocommerce/vulnerability/wordpress-mobile-app-for-woocommerce-plugin-0-5-2-broken-authentication-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136049",
+   "description": "Weak Authentication vulnerability in ShopApper Mobile App for WooCommerce mobile-app-for-woocommerce allows Authentication Abuse.This issue affects Mobile App for WooCommerce: from n/a before 0.5.2."
+  },
+  {
+   "id": "CVE-2026-138459",
+   "tier": "high",
+   "title": "Everest Forms 路径遍历读取文件",
+   "title_zh": "Everest Forms 路径遍历读取文件",
+   "summary_zh": "能访问受影响插件功能的攻击者可构造路径参数读取服务器任意文件，泄露敏感配置。",
+   "published": "2026-12-05T14:17:14.507",
+   "cvss": 8.6,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/everest-forms/vulnerability/wordpress-everest-forms-plugin-3-6-6-arbitrary-file-deletion-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "升级至3.6.6；限制插件文件读取接口访问",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress站点插件，可能公网暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138459",
+   "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Everest Forms Everest Forms everest-forms allows Path Traversal.This issue affects Everest Forms: from n/a before 3.6.6."
+  },
+  {
+   "id": "CVE-2026-138535",
+   "tier": "high",
+   "title": "Video Share VOD 路径遍历读取",
+   "title_zh": "Video Share VOD 路径遍历读取",
+   "summary_zh": "攻击者可借受影响插件的路径参数读取服务器任意文件，可能导致敏感信息泄露。",
+   "published": "2026-12-05T13:18:16.573",
+   "cvss": 7.7,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/video-share-vod/vulnerability/wordpress-video-share-vod-plugin-3-15-8-arbitrary-file-deletion-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "升级至3.15.8；限制插件文件读取功能访问",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress视频插件，站点可能公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138535",
+   "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in VideoWhisper.com Video Share VOD video-share-vod allows Path Traversal.This issue affects Video Share VOD: from n/a before 3.15.8."
+  },
+  {
+   "id": "CVE-2026-136031",
+   "tier": "high",
+   "title": "theMarketer 路径遍历读取文件",
+   "title_zh": "theMarketer 路径遍历读取文件",
+   "summary_zh": "能访问受影响插件功能的攻击者可构造路径参数读取服务器任意文件，泄露敏感信息。",
+   "published": "2026-12-05T13:18:07.683",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/themarketer/vulnerability/wordpress-themarketer-plugin-1-6-0-arbitrary-file-download-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "升级至1.6.0；限制插件文件读取接口访问",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress营销插件，站点可能公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136031",
+   "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in theMarketer theMarketer themarketer allows Path Traversal.This issue affects theMarketer: from n/a before 1.6.0."
+  },
+  {
+   "id": "CVE-2026-144912",
+   "tier": "high",
+   "title": "服装商城SQL注入 参数hello",
+   "title_zh": "服装商城SQL注入 参数hello",
+   "summary_zh": "远程攻击者可向check.php的hello参数注入SQL，读取或篡改数据库数据。",
+   "published": "2026-12-05T07:17:32.340",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://gist.github.com/LMortalv/340864a55e2605ae0a32f59cc8a7592e"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144912"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1092329"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "对hello参数使用参数化查询；暂无官方修复信息",
+   "repro_worthy": "一般",
+   "repro_note": "远程访问check.php，向hello参数注入SQL语句",
+   "impact_scope": "小型电商应用，可能公网暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144912",
+   "description": "A vulnerability was detected in SourceCodester Online Clothing Store 1.0. This vulnerability affects unknown code of the file check.php. Performing a manipulation of the argument hello results in sql injection. The attack is possible to be carried out remotely. The exploit is now public and may be used."
+  },
+  {
+   "id": "CVE-2026-144914",
+   "tier": "high",
+   "title": "未明确组件 路径遍历 参数ID",
+   "title_zh": "未明确组件 路径遍历 参数ID",
+   "summary_zh": "远程攻击者可通过ID参数构造路径序列，访问受限目录外文件，信息不足。",
+   "published": "2026-12-05T09:17:47.180",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/youzan/zan-proxy/issues/155"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144914"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1092331"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": "确认受影响产品并升级；暂无官方修复信息",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "未知组件，暴露面不明",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144914",
+   "description": "A vulnerability has been found in Youzan ZanProxy 5.0.0/5.1.0. Impacted is the function getDataFilePath of the file src/core/services/mock.ts of the component Mock Data Service. The manipulation of the argument ID leads to path traversal. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The project was informed of the problem early through an issue report but has not responded yet."
+  },
+  {
+   "id": "CVE-2026-145607",
+   "tier": "high",
+   "title": "MONAI 代码注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-06T01:18:15.203",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-f45g-w7qf-g6cv"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-before-1.6.2-code-execution-via-auto3dseg-ckpt-path-evaluation"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145607",
+   "description": "MONAI before 1.6.2 contains a code injection vulnerability in Auto3DSeg BundleAlgo.get_score() that evaluates the ckpt_path value from configs/hyper_parameters.yaml with Python eval(). Attackers can supply a crafted work directory whose ckpt_path begins with '$', executing Python code when import_bundle_algo_history() or AutoRunner reads its score."
+  },
+  {
+   "id": "CVE-2026-145608",
+   "tier": "high",
+   "title": "MONAI 代码注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-06T01:18:15.397",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-987m-fcvp-pfxm"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-1.0.0-before-1.6.2-code-injection-via-auto3dseg-bundlegen-algos"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145608",
+   "description": "MONAI from 1.0.0 before 1.6.2 contains a code injection vulnerability in Auto3DSeg BundleGen that allows attackers to execute arbitrary Python code by supplying a crafted algos dict parsed through ConfigParser. Attackers can place $-prefixed expressions or malicious _target_ directives in an input.yaml consumed by AutoRunner, or pass them to the BundleGen API or CLI, to run code via eval() or pydoc.locate() in the MONAI process."
+  },
+  {
+   "id": "CVE-2026-145610",
+   "tier": "high",
+   "title": "BundleAlgo 代码注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-06T01:18:15.793",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "代码注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-8wp8-g6wq-2m6r"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-before-1.6.2-code-execution-via-algo-from-json-state-expressions"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145610",
+   "description": "MONAI before 1.6.2 contains a code injection vulnerability in monai.auto3dseg.utils.algo_from_json(), which copies _state_.template_path from an algo JSON file into a ConfigParser that evaluates '$' expressions with eval(). Attackers can supply a crafted algo_object.json with a legitimate BundleAlgo _target_ to bypass the Algo subclass check and execute arbitrary Python code when it is loaded."
+  },
+  {
+   "id": "CVE-2026-138496",
+   "tier": "high",
+   "title": "PluginUs.Net MDTF 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T13:18:14.813",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/wp-meta-data-filter-and-taxonomy-filter/vulnerability/wordpress-mdtf-plugin-1-4-3-broken-access-control-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138496",
+   "description": "Missing Authorization vulnerability in PluginUs.Net MDTF wp-meta-data-filter-and-taxonomy-filter allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects MDTF: from n/a before 1.4.3."
+  },
+  {
+   "id": "CVE-2026-141062",
+   "tier": "high",
+   "title": "WPFunnels Team WPFunnels 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T13:18:21.370",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/wpfunnels/vulnerability/wordpress-wpfunnels-plugin-3-13-10-broken-access-control-vulnerability-5?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141062",
+   "description": "Missing Authorization vulnerability in WPFunnels Team WPFunnels wpfunnels allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPFunnels: from n/a before 3.13.10."
+  },
+  {
+   "id": "CVE-2026-138127",
+   "tier": "high",
+   "title": "Softaculous FormLayer 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T14:17:13.987",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/formlayer/vulnerability/wordpress-formlayer-plugin-1-1-4-broken-access-control-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138127",
+   "description": "Missing Authorization vulnerability in Softaculous FormLayer formlayer allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FormLayer: from n/a before 1.1.4."
+  },
+  {
+   "id": "CVE-2026-141061",
+   "tier": "high",
+   "title": "WPFunnels Team WPFunnels 未授权 缺失授权(越权)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T16:18:25.003",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失授权(越权)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/plugin/wpfunnels/vulnerability/wordpress-wpfunnels-plugin-3-13-10-broken-access-control-vulnerability-6?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141061",
+   "description": "Missing Authorization vulnerability in WPFunnels Team WPFunnels wpfunnels allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WPFunnels: from n/a before 3.13.10."
+  },
+  {
+   "id": "CVE-2026-144916",
+   "tier": "high",
+   "title": "DB-GPT 未授权 认证绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T10:17:35.517",
+   "cvss": 7.3,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/eosphoros-ai/DB-GPT/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/eosphoros-ai/DB-GPT/issues/3383"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-144916"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144916",
+   "description": "A vulnerability was determined in eosphoros-ai DB-GPT up to 0.8.3. The impacted element is an unknown function of the file packages/dbgpt-serve/src/dbgpt_serve/connector/api/endpoints.py of the component Connector Serve API. This manipulation causes missing authentication. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized."
+  },
+  {
+   "id": "CVE-2026-145613",
+   "tier": "high",
+   "title": "MONAI 命令注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-06T01:18:16.400",
+   "cvss": 7.0,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·利用条件苛刻·免认证·需用户交互)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Project-MONAI/MONAI/security/advisories/GHSA-vq3w-pqfr-2w2r"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/monai-1.0.0-before-1.6.2-os-command-injection-via-auto3dseg-autorunner-work-dir"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145613",
+   "description": "MONAI from 1.0.0 before 1.6.2 contains an OS command injection vulnerability in Auto3DSeg AutoRunner that allows attackers to execute commands via the work_dir field. Attackers can supply a YAML configuration with shell metacharacters in work_dir, which NNI runs through a shell-interpreted trialCommand, executing commands as the pipeline user."
+  },
+  {
+   "id": "CVE-2026-141017",
+   "tier": "high",
+   "title": "Special Elements SQL注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T09:17:41.653",
+   "cvss": 7.6,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:N/A:L",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://patchstack.com/database/wordpress/theme/woodmart/vulnerability/wordpress-woodmart-theme-8-6-8-sql-injection-vulnerability?_s_id=cve"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141017",
+   "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Xtemos WoodMart woodmart allows Blind SQL Injection.This issue affects WoodMart: from n/a before 8.6.8."
+  },
+  {
+   "id": "CVE-2026-81147",
+   "tier": "high",
+   "title": "Dell Secure Connect Gateway 参数拼接注入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-05T13:18:22.027",
+   "cvss": 7.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "参数拼接注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.dell.com/support/kbdoc/en-us/000534756/dsa-2026-507-security-update-for-dell-secure-connect-gateway-virtual-edition-multiple-vulnerabilities-version-2"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81147",
+   "description": "Dell Secure Connect Gateway - Virtual Edition, versions prior to 5.36.00.16, contains an Improper Neutralization of Argument Delimiters in a Command ('Argument Injection') vulnerability. A low privileged local attacker could potentially exploit this vulnerability, leading to Remote execution."
+  },
+  {
+   "id": "CVE-2026-145667",
+   "tier": "high",
+   "title": "ExtractArchive CWE-276",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-06T01:18:30.360",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-276"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "中(远程·利用条件苛刻·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/pyload/pyload/security/advisories/GHSA-5jwq-cx34-fx6v"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/pyload-before-0.5-0b3-dev102-privilege-escalation-via-tar-setuid-bit-preservation"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P2 保持关注",
+   "action_zh": null,
+   "repro_worthy": "一般",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145667",
+   "description": "pyLoad (pyload-ng) before 0.5.0b3.dev102 preserves setuid/setgid mode bits on extracted regular files because UnTar._safe_extractall calls tarfile.extractall without a filter argument, which defaults to fully_trusted on Python 3.9-3.13. Attackers can deliver a crafted tar download that ExtractArchive extracts with setuid intact, leaving a setuid-root binary on root-run instances that enables local privilege escalation."
   }
- ]
+ ],
+ "media": [
+  {
+   "title": "Acquia Cloud Platform and Code Studio Breach Forces Customer-Wide Secret Revocation and Pipeline Recovery",
+   "link": "https://sh3llc0d3.com/blog/acquia-cloud-platform-and-code-studio-breach-forces-customer-wide-secret-revocation-and-pipeline-recovery/",
+   "cves": []
+  }
+ ],
+ "commits": []
 }
