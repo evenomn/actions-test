@@ -1,28 +1,147 @@
 {
  "version": 3,
- "generated_at": "2026-12-06T14:33:57+00:00",
+ "generated_at": "2026-12-06T23:28:41+00:00",
  "lookback_hours": 5,
- "count": 0,
+ "count": 2,
  "stats": {
-  "total": 0,
-  "by_tier": {},
-  "by_urgency": {},
-  "by_category": {},
+  "total": 2,
+  "by_tier": {
+   "critical": 2
+  },
+  "by_urgency": {
+   "P1 重点关注": 2
+  },
+  "by_category": {
+   "未知": 2
+  },
   "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
  "briefing": [],
- "items": [],
+ "items": [
+  {
+   "id": "CVE-2026-145810",
+   "tier": "critical",
+   "title": "NebulaGraph 认证缺失致完全接管",
+   "title_zh": "NebulaGraph 认证缺失致完全接管",
+   "summary_zh": "能访问 metad 端口的攻击者无需认证调用用户/角色 RPC，读取口令哈希、授予 GOD 角色并完全接管。",
+   "published": "2026-12-06T19:16:56.987",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L130-L160"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L15-L44"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/vesoft-inc/nebula/blob/v3.8.0/src/meta/processors/user/AuthenticationProcessor.cpp#L262-L287"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至 3.8.0 之后版本；未修复前将 metad 端口限制在内网",
+   "repro_worthy": "一般",
+   "repro_note": "未授权连接 metad Thrift 端口，直接调用用户与角色管理 RPC",
+   "impact_scope": "内部图数据库元数据服务，内网横向跳板",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145810",
+   "description": "NebulaGraph through 3.8.0 contains a missing authentication vulnerability in the metad Thrift MetaService that allows unauthenticated attackers to invoke user and role management RPCs. Attackers with network access to the metad port can list unsalted MD5 password hashes, create accounts, grant GOD roles, and reset passwords to take full control of all graph spaces."
+  },
+  {
+   "id": "CVE-2026-145825",
+   "tier": "critical",
+   "title": "Memphis 硬编码默认口令可接管",
+   "title_zh": "Memphis 硬编码默认口令可接管",
+   "summary_zh": "ROOT_PASSWORD 未设置时，攻击者用已知默认口令登录管理 API，取得 root 权限控制用户、租户与数据。",
+   "published": "2026-12-06T19:16:59.817",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "默认凭据"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/memphisdev/memphis-docker"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/superstreamlabs/memphis/blob/v1.4.4/conf/config.go#L81-L83"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/superstreamlabs/memphis/blob/v1.4.4/server/memphis_cloud.go#L160-L168"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "设置强 ROOT_PASSWORD；限制管理 API 暴露面并排查异常登录",
+   "repro_worthy": "一般",
+   "repro_note": "POST /api/usermgmt/login，使用硬编码默认 root 口令",
+   "impact_scope": "消息中间件管理台，暴露公网即失守",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145825",
+   "description": "Memphis through 1.4.4 contains a hardcoded default root password vulnerability that allows unauthenticated attackers to gain administrative access when ROOT_PASSWORD is unset. Attackers can log in as root via POST /api/usermgmt/login on the management API using the known password to control users, tenants, stations, and broker data."
+  }
+ ],
  "media": [],
  "commits": [
   {
    "repo": "php/php-src",
-   "sha": "6c6cfb6f1384aa872ce56244f485de6c6d0fbe74",
-   "url": "https://github.com/php/php-src/commit/6c6cfb6f1384aa872ce56244f485de6c6d0fbe74",
-   "title": "ext/pcre: preg_match() use-after-free of the subpatterns table across requests.",
-   "date": "2026-12-06T12:32:07",
+   "sha": "49a85e3343969b682de98c7bdf5355a3c6194953",
+   "url": "https://github.com/php/php-src/commit/49a85e3343969b682de98c7bdf5355a3c6194953",
+   "title": "Fix GH-26084: OOB read in sqlite3 authorizer for short ATTACH names (#26088)",
+   "date": "2026-12-06T17:29:35",
+   "score": 2,
+   "matched": [
+    "越界读写"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "php/php-src",
+   "sha": "6f6dabb0f98a9a828cb228c8d410a21a7031c897",
+   "url": "https://github.com/php/php-src/commit/6f6dabb0f98a9a828cb228c8d410a21a7031c897",
+   "title": "ext/dom: UAF after adopting a DocumentFragment into another document",
+   "date": "2026-12-06T16:11:54",
    "score": 2,
    "matched": [
     "UAF"
