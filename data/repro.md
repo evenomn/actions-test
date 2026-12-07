@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-07 04:35 UTC · 共 **252** 条(强烈推荐 54 / 值得 198)
+**更新**: 2026-12-07 09:59 UTC · 共 **253** 条(强烈推荐 55 / 值得 198)
 
 ---
 
@@ -250,6 +250,13 @@ PoC: [Saboor-Hakimi/CVE-2023-22894 13★(有源码)](https://github.com/Saboor-H
 处置: 升级至18.11.13/19.3.6/19.4.3/19.5.1等修复版
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
+
+### ONLYOFFICE默认密钥伪造令牌
+[CVE-2026-142118](https://nvd.nist.gov/vuln/detail/CVE-2026-142118) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-12-07 | 入库 2026-12-07
+未认证攻击者利用共享默认密钥伪造管理员令牌，获取门户管理员权限。
+复现: 强烈推荐 — 利用默认共享密钥签发管理员令牌，访问门户认证接口 · 影响面: OA门户，公网/内网均可能暴露
+处置: 升级修复版本并更换令牌签名密钥
+参考: [参考](https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9)
 
 ### 泛微E-cology未授权文件上传致RCE
 [CVE-2021-48023](https://nvd.nist.gov/vuln/detail/CVE-2021-48023) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-11-18 | 入库 2026-11-18

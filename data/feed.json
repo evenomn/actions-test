@@ -1,64 +1,53 @@
 {
  "version": 3,
- "generated_at": "2026-12-07T04:35:38+00:00",
- "lookback_hours": 24,
- "count": 19,
+ "generated_at": "2026-12-07T09:59:59+00:00",
+ "lookback_hours": 5,
+ "count": 5,
  "stats": {
-  "total": 19,
+  "total": 5,
   "by_tier": {
-   "critical": 10,
-   "high": 9
+   "critical": 5
   },
   "by_urgency": {
-   "P1 重点关注": 12,
-   "P2 保持关注": 7
+   "P1 重点关注": 5
   },
   "by_category": {
-   "未知": 18,
-   "操作系统": 1
+   "未知": 3,
+   "OA/协同办公": 2
   },
   "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 1
  },
- "briefing": [
-  "- 本批15个漏洞中6个CVSS 10.0，均为命令注入/RCE，应优先处置。",
-  "- 暂未见KEV、勒索软件关联或公开PoC，不能据此排除后续在野利用。",
-  "- 批量公告呈高危集中趋势：满分RCE叠加缺失认证、输入校验缺陷。",
-  "- 立即修复CVSS 10.0命令注入面，限制暴露接口并排查异常命令执行。",
-  "- 对9.4缺失认证和9.3输入校验缺失同步加固，防止批量利用。"
- ],
+ "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-145755",
+   "id": "CVE-2026-142118",
    "tier": "critical",
-   "title": "Shibboleth SAML签名绕过",
-   "title_zh": "Shibboleth SAML签名绕过",
-   "summary_zh": "未授权远程攻击者向默认启用的SAML 2 ECP端点提交伪造断言，绕过签名校验冒充用户。",
-   "published": "2026-12-06T09:18:37.660",
-   "cvss": 9.1,
+   "title": "ONLYOFFICE默认密钥伪造令牌",
+   "title_zh": "ONLYOFFICE默认密钥伪造令牌",
+   "summary_zh": "未认证攻击者利用共享默认密钥伪造管理员令牌，获取门户管理员权限。",
+   "published": "2026-12-07T09:18:44.847",
+   "cvss": 9.8,
    "severity": "CRITICAL",
-   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:H/VA:N/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:Red",
-   "epss": 0.00429,
-   "epss_percentile": 0.39017,
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
    "cwe_labels": [
-    "签名校验错误"
+    "CWE-321",
+    "CWE-1287"
    ],
    "vuln_class": null,
    "fame_term": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "difficulty": "低(远程·免认证)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://codeberg.org/Shibboleth/cpp-opensaml/commit/ba8fb40945176567b50a01c77787f432ddb662cf"
-    },
-    {
-     "label": "参考",
-     "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt"
+     "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
     }
    ],
    "poc": [],
@@ -69,28 +58,28 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级OpenSAML 3.3.2及SP 3.6.1；临时禁用ECP。",
+   "action_zh": "升级修复版本并更换令牌签名密钥",
    "repro_worthy": "强烈推荐",
-   "repro_note": "向默认启用的SAML 2 ECP端点提交伪造断言，利用签名校验缺陷。",
-   "impact_scope": "SAML单点登录组件，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145755",
-   "description": "The OpenSAML C++ library before 3.3.2, as used by the Shibboleth Service Provider (e.g., before 3.6.1 on Windows), combines message processing and security features in a way that lets an unauthenticated remote attacker submit forged SAML assertions to the SAML 2 Enhanced Client/Proxy (ECP) endpoint, which is enabled by default."
+   "repro_note": "利用默认共享密钥签发管理员令牌，访问门户认证接口",
+   "impact_scope": "OA门户，公网/内网均可能暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142118",
+   "description": "ONLYOFFICE Workspace versions 12.8.0 and earlier use a shared default key to sign authentication tokens. An unauthenticated remote attacker who knows this key can forge authentication tokens and obtain administrator-level access to the Workspace portal."
   },
   {
-   "id": "CVE-2026-145767",
+   "id": "CVE-2026-142119",
    "tier": "critical",
-   "title": "Edimax路由formAccept命令注入",
-   "title_zh": "Edimax路由formAccept命令注入",
-   "summary_zh": "远程攻击者可通过formAccept的submit-url参数注入命令，执行任意系统命令。",
-   "published": "2026-12-07T00:18:34.550",
-   "cvss": 10.0,
+   "title": "ONLYOFFICE反序列化RCE",
+   "title_zh": "ONLYOFFICE反序列化RCE",
+   "summary_zh": "未认证攻击者可篡改ViewState触发反序列化，以服务账号执行任意命令。",
+   "published": "2026-12-07T09:18:45.063",
+   "cvss": 9.8,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "注入",
-    "命令注入"
+    "数据真实性验证缺失",
+    "反序列化(RCE)"
    ],
    "vuln_class": "RCE",
    "fame_term": null,
@@ -101,15 +90,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_formAccept"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145767"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090060"
+     "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
     }
    ],
    "poc": [],
@@ -120,23 +101,23 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
+   "action_zh": "升级至官方修复版本，临时限制认证页面访问",
    "repro_worthy": "一般",
-   "repro_note": "访问formAccept，构造submit-url参数含命令分隔符。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145767",
-   "description": "A vulnerability has been found in Edimax BR-6288ACL 1.12. Impacted is the function formAccept of the file /goform/formAccept. Such manipulation of the argument submit-url leads to command injection. The attack may be performed from remote. The exploit has been disclosed to the public and may be used."
+   "repro_note": "未授权访问认证页，构造恶意ViewState触发反序列化",
+   "impact_scope": "OA协作平台，常暴露内网/公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
+   "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account."
   },
   {
-   "id": "CVE-2026-145768",
+   "id": "CVE-2026-145875",
    "tier": "critical",
-   "title": "Edimax路由tftpsIP命令注入",
-   "title_zh": "Edimax路由tftpsIP命令注入",
-   "summary_zh": "远程攻击者通过formAutoFWupgrade的tftpsIP参数注入系统命令，可控制设备。",
-   "published": "2026-12-07T00:18:34.837",
-   "cvss": 10.0,
+   "title": "TOTOLINK LR350命令注入RCE",
+   "title_zh": "TOTOLINK LR350命令注入RCE",
+   "summary_zh": "远程攻击者可经cstecgi.cgi的imei参数注入系统命令，执行任意代码。",
+   "published": "2026-12-07T09:18:51.420",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -144,510 +125,6 @@
     "命令注入(RCE)"
    ],
    "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_formAutoFWupgrade"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145768"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090061"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
-   "repro_worthy": "一般",
-   "repro_note": "访问formAutoFWupgrade，构造tftpsIP参数注入命令。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145768",
-   "description": "A vulnerability was found in Edimax BR-6288ACL 1.12. The affected element is an unknown function of the file /goform/formAutoFWupgrade. Performing a manipulation of the argument tftpsIP results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used."
-  },
-  {
-   "id": "CVE-2026-145769",
-   "tier": "critical",
-   "title": "Edimax路由formWlanMP命令注入",
-   "title_zh": "Edimax路由formWlanMP命令注入",
-   "summary_zh": "远程攻击者通过formWlanMP的e2pTxFreqOffset参数注入命令，执行系统命令。",
-   "published": "2026-12-07T01:17:31.363",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_formWlanMP"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145769"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090062"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
-   "repro_worthy": "一般",
-   "repro_note": "访问formWlanMP，注入e2pTxFreqOffset参数。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145769",
-   "description": "A vulnerability was determined in Edimax BR-6288ACL up to 1.12. The impacted element is an unknown function of the file /goform/formWlanMP. Executing a manipulation of the argument e2pTxFreqOffset can lead to os command injection. It is possible to launch the attack remotely. The exploit has been publicly disclosed and may be utilized."
-  },
-  {
-   "id": "CVE-2026-145770",
-   "tier": "critical",
-   "title": "Edimax路由无线配置命令注入",
-   "title_zh": "Edimax路由无线配置命令注入",
-   "summary_zh": "远程攻击者通过formWlbasic的repeaterSSID参数注入命令，可执行系统命令。",
-   "published": "2026-12-07T01:17:31.663",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "注入",
-    "命令注入"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_formWlbasic"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145770"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090063"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
-   "repro_worthy": "一般",
-   "repro_note": "访问formWlbasic，构造repeaterSSID参数注入命令。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145770",
-   "description": "A vulnerability was identified in Edimax BR-6288ACL 1.12. This affects the function formWlbasic of the file /goform/formWlbasic of the component POST Request Handler. The manipulation of the argument repeaterSSID leads to command injection. The attack can be initiated remotely. The exploit is publicly available and might be used."
-  },
-  {
-   "id": "CVE-2026-145771",
-   "tier": "critical",
-   "title": "Edimax路由5G无线配置命令注入",
-   "title_zh": "Edimax路由5G无线配置命令注入",
-   "summary_zh": "远程攻击者通过formWlbasic5G的repeaterSSID参数注入系统命令，完全控制设备。",
-   "published": "2026-12-07T01:17:31.980",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_formWlbasic5G"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145771"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090064"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
-   "repro_worthy": "一般",
-   "repro_note": "访问formWlbasic5G，构造repeaterSSID参数注入命令。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145771",
-   "description": "A security flaw has been discovered in Edimax BR-6288ACL up to 1.12. This impacts the function wlgetHiddenSSIDinfo5g of the file /goform/formWlbasic5G. The manipulation of the argument repeaterSSID results in os command injection. The attack can be launched remotely. The exploit has been released to the public and may be used for attacks."
-  },
-  {
-   "id": "CVE-2026-145858",
-   "tier": "critical",
-   "title": "Edimax路由mp接口命令注入",
-   "title_zh": "Edimax路由mp接口命令注入",
-   "summary_zh": "远程攻击者通过/goform/mp的command参数注入系统命令，执行任意命令。",
-   "published": "2026-12-07T04:17:15.530",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/RCE_mp"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145858"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1090065"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新固件；临时限制管理界面仅内网访问。",
-   "repro_worthy": "一般",
-   "repro_note": "访问/goform/mp，构造command参数注入命令。",
-   "impact_scope": "特定型号路由器，管理面可能暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145858",
-   "description": "A flaw has been found in Edimax BR-6288ACL 1.12. Affected by this issue is the function mp of the file /goform/mp. Executing a manipulation of the argument command can lead to os command injection. It is possible to launch the attack remotely. The exploit has been published and may be used."
-  },
-  {
-   "id": "CVE-2026-145831",
-   "tier": "critical",
-   "title": "Tbed文件上传路径遍历",
-   "title_zh": "Tbed文件上传路径遍历",
-   "summary_zh": "未授权攻击者向/upload提交含../的文件名和usersOrigin头，可覆盖或删除应用可写文件。",
-   "published": "2026-12-06T19:17:01.013",
-   "cvss": 9.1,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "路径遍历/任意文件读取"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/Hello-hao/Tbed/blob/f157a90a74fde483d59f7eb2654bb48e79ff5eda/src/main/java/cn/hellohao/utils/SetFiles.java#L54-L67"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/carfeii/oss/blob/main/Tbed.md"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/tbed-through-20240319-path-traversal-file-deletion-via-upload-filename"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至最新版本；临时限制/upload访问并收紧写权限。",
-   "repro_worthy": "一般",
-   "repro_note": "POST /upload，文件名含../并匹配usersOrigin头即可。",
-   "impact_scope": "Web文件上传服务，可破坏应用文件",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145831",
-   "description": "Tbed through 20240319 contains a path traversal vulnerability in SetFiles.changeFile_new that allows unauthenticated attackers to overwrite and delete files by supplying crafted multipart filenames. Attackers can send a POST /upload request with ../ sequences in the filename and a matching usersOrigin header to delete any file writable by the application."
-  },
-  {
-   "id": "CVE-2026-146396",
-   "tier": "high",
-   "title": "Chaterm SFTP下载路径遍历",
-   "title_zh": "Chaterm SFTP下载路径遍历",
-   "summary_zh": "恶意SFTP服务器返回含../或反斜杠的目录名，诱导客户端在下载目录外覆盖文件。",
-   "published": "2026-12-07T02:18:57.990",
-   "cvss": 8.1,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "路径遍历/任意文件读取"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/chaterm/Chaterm"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/chaterm/Chaterm/blob/v0.12.3/src/main/ssh/sftpTransfer.ts#L2031"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/chaterm/Chaterm/commit/2d5d594aaa4b7d131cbad7a2c561449ade526afd"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至0.12.5；避免连接不可信SFTP服务器。",
-   "repro_worthy": "一般",
-   "repro_note": "恶意SFTP返回含../的目录名，触发下载路径拼接。",
-   "impact_scope": "SFTP客户端，需连接恶意服务端",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146396",
-   "description": "Chaterm 0.9.0 before 0.12.5 contains a path traversal vulnerability in handleDirectoryDownload that allows malicious SFTP servers to write files outside the selected download folder. Attackers controlling an SFTP server can return directory or entry names containing parent-directory sequences or backslashes to create or overwrite files writable by the user."
-  },
-  {
-   "id": "CVE-2026-145811",
-   "tier": "critical",
-   "title": "Mycodo Pyro5 RPC缺失认证",
-   "title_zh": "Mycodo Pyro5 RPC缺失认证",
-   "summary_zh": "未授权远程攻击者可连接9080端口Pyro5 RPC，调用方法切换继电器、改控制回路并停守护进程。",
-   "published": "2026-12-06T19:16:57.167",
-   "cvss": 9.4,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/kizniche/Mycodo/blob/v8.17.0/mycodo/mycodo_daemon.py#L1087-L1088"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/kizniche/Mycodo/blob/v8.17.0/mycodo/mycodo_daemon.py#L1300-L1310"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/kizniche/Mycodo/commit/1467e0020417de2b12499cbcf91cd1c9deef4502"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至8.18.0；临时限制9080端口访问并启用认证。",
-   "repro_worthy": "一般",
-   "repro_note": "连接TCP 9080的Pyro5 RPC，调用output_on等方法。",
-   "impact_scope": "暴露的工控/环境控制服务",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145811",
-   "description": "Mycodo before 8.18.0 contains a missing authentication vulnerability in the Pyro5 RPC server of mycodo_daemon.py, which listens on all interfaces on TCP port 9080. Unauthenticated remote attackers can connect with a Pyro5 proxy and call exposed methods like output_on, pid_set, and terminate_daemon to switch physical relays, alter control loops, and stop the root daemon."
-  },
-  {
-   "id": "CVE-2026-103639",
-   "tier": "critical",
-   "title": "Genian ZTNA输入校验认证绕过",
-   "title_zh": "Genian ZTNA输入校验认证绕过",
-   "summary_zh": "远程攻击者利用输入校验缺陷绕过认证并提升权限，可能控制ZTNA管理面。",
-   "published": "2026-12-07T02:18:13.197",
-   "cvss": 9.3,
-   "severity": "CRITICAL",
-   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "输入校验缺失"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://docs.genians.com/nac/6.0/release/ko/advisories/GZ-SA-2026-004.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/genians/security-research/security/advisories/GHSA-28jg-9x3h-w28j"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.cve.org/CVERecord?id=CVE-2026-103639"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至厂商修复版本；临时限制管理面访问并审计认证日志。",
-   "repro_worthy": "一般",
-   "repro_note": "检查V6.0认证接口输入校验，构造畸形参数尝试绕过。",
-   "impact_scope": "企业ZTNA接入网关，边界暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103639",
-   "description": "Improper input validation vulnerability in Genians Genian ZTNA V6.0 allows Authentication Bypass and Privilege Escalation."
-  },
-  {
-   "id": "CVE-2026-145814",
-   "tier": "high",
-   "title": "MeterSphere签名校验认证绕过",
-   "title_zh": "MeterSphere签名校验认证绕过",
-   "summary_zh": "持有有效accessKey的攻击者可构造缺少“|”的签名头绕过校验，获取密钥属主权限。",
-   "published": "2026-12-06T19:16:57.723",
-   "cvss": 8.1,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/metersphere/metersphere/blob/v3.6.10-lts/backend/services/system-setting/src/main/java/io/metersphere/system/security/ApiKeyHandler.java#L47-L56"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/metersphere/metersphere/commit/aa51942bcc47af68d387f83a708c0c505c0bd2d8"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/metersphere-3.6.4-lts-through-3.6.10-lts-authentication-bypass-via-apikeyhandler-getuser"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至3.6.10-lts之后修复版本；轮换泄露的accessKey。",
-   "repro_worthy": "一般",
-   "repro_note": "调用getUser时Signature头缺少“|”，携带有效accessKey。",
-   "impact_scope": "内网测试管理平台，密钥泄露后失陷",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145814",
-   "description": "MeterSphere 3.6.4-lts through 3.6.10-lts contains an authentication bypass vulnerability in ApiKeyHandler.getUser that allows unauthenticated attackers to log in using only a valid accessKey. Attackers can send a signature header lacking the '|' separator to skip secretKey, accessKey match, and timestamp checks, gaining the key owner's privileges, including administrator control."
-  },
-  {
-   "id": "CVE-2026-143993",
-   "tier": "high",
-   "title": "WPFunnels商品Feed路径遍历",
-   "title_zh": "WPFunnels商品Feed路径遍历",
-   "summary_zh": "Product Feed Manager存在路径遍历，攻击者可访问受限目录文件。",
-   "published": "2026-12-06T13:17:15.997",
-   "cvss": 7.7,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "路径遍历/任意文件读取"
-   ],
-   "vuln_class": "任意文件读写",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -656,7 +133,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/best-woocommerce-feed/vulnerability/wordpress-product-feed-manager-plugin-7-16-2-arbitrary-file-deletion-vulnerability?_s_id=cve"
+     "url": "https://github.com/Chauncy-lab/my_cve/blob/main/02_TOTOLINK-LR350_setModemImei-injection.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-145875"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1094227"
     }
    ],
    "poc": [],
@@ -666,172 +151,30 @@
    "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级至7.16.2；临时禁用该插件或限制文件访问。",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress插件，站点后台相关",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143993",
-   "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WPFunnels Team Product Feed Manager best-woocommerce-feed allows Path Traversal.This issue affects Product Feed Manager: from n/a before 7.16.2."
-  },
-  {
-   "id": "CVE-2026-145796",
-   "tier": "high",
-   "title": "Lcapy网表解析代码注入",
-   "title_zh": "Lcapy网表解析代码注入",
-   "summary_zh": "攻击者构造含恶意组件的网表，诱导用户解析后以该用户权限执行Python代码。",
-   "published": "2026-12-06T15:16:44.420",
-   "cvss": 7.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "代码注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·免认证·需用户交互)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/mph-/lcapy/blob/V1.26/lcapy/sym.py"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/mph-/lcapy/commit/5db01dc004b543decad41f553bcaebc1d3b02185"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/mph-/lcapy/issues/175"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级至1.26之后修复版本；禁止解析不可信网表文件。",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级固件；临时限制管理接口并过滤imei参数",
    "repro_worthy": "一般",
-   "repro_note": "构造含sympify载荷的netlist，经lcapy.sym.parse加载。",
-   "impact_scope": "本地网表解析工具，需用户打开",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145796",
-   "description": "Lcapy through 1.26 contains a code injection vulnerability that allows attackers to execute Python code by supplying crafted component values in netlist files parsed by lcapy.sym.parse. Attackers can embed a sympify call with an __import__ payload in a shared netlist to execute code with the loading user's privileges."
+   "repro_note": "请求cstecgi.cgi的setModemImei，向imei注入命令",
+   "impact_scope": "SOHO路由器，管理面暴露风险高",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145875",
+   "description": "A vulnerability was detected in TOTOLINK LR350 9.3.5u. The impacted element is the function setModemImei of the file /www/cgi-bin/cstecgi.cgi. Performing a manipulation of the argument imei results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used."
   },
   {
-   "id": "CVE-2026-145822",
-   "tier": "high",
-   "title": "Red Star OS本地提权命令注入",
-   "title_zh": "Red Star OS本地提权命令注入",
-   "summary_zh": "具免密sudo权限的本地用户向imagemount目录参数注入命令，以root执行。",
-   "published": "2026-12-06T19:16:59.243",
-   "cvss": 7.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "id": "CVE-2026-146463",
+   "tier": "critical",
+   "title": "Excellent公告板任意文件上传RCE",
+   "title_zh": "Excellent公告板任意文件上传RCE",
+   "summary_zh": "未认证远程攻击者可上传WebShell并执行，获取服务器代码执行权限。",
+   "published": "2026-12-07T09:18:53.770",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入(RCE)"
+    "任意文件上传"
    ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://d7e.ad/p/redstar-os.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/red-star-os-3.0-os-command-injection-via-imagemount-privilege-escalation"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级修复版本；移除imagemount的免密sudo授权。",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "本地低权限用户，需sudo配置",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145822",
-   "description": "Red Star OS 3.0 contains an os command injection vulnerability in the imagemount binary that allows local users to escalate to root by passing shell metacharacters in the directory argument. Attackers with passwordless sudo access to imagemount can inject commands via the unsanitized directory field processed by popen() as root to gain full system control."
-  },
-  {
-   "id": "CVE-2026-145823",
-   "tier": "high",
-   "title": "Red Star OS duid本地提权",
-   "title_zh": "Red Star OS duid本地提权",
-   "summary_zh": "本地攻击者向世界可写共享内存写入恶意挂载路径，使duid以root执行命令。",
-   "published": "2026-12-06T19:16:59.420",
-   "cvss": 7.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://d7e.ad/p/redstar-os.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/red-star-os-3.0-os-command-injection-via-duid-shared-memory"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级修复版本；限制共享内存段权限并审计duid。",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "本地低权限用户，世界可写共享内存",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145823",
-   "description": "Red Star OS 3.0 contains an os command injection vulnerability in the duid root daemon via a world-writable System V shared memory segment. Local attackers can write a mount-VDI command with a malicious image path containing quote-breaking command substitution to execute arbitrary commands as root."
-  },
-  {
-   "id": "CVE-2026-145808",
-   "tier": "high",
-   "title": "HF Transformers模型加载越权",
-   "title_zh": "HF Transformers模型加载越权",
-   "summary_zh": "未授权客户端调用/load_model或转写接口加载任意模型，绕过force_model限制。",
-   "published": "2026-12-06T19:16:56.627",
-   "cvss": 7.5,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "授权错误"
-   ],
-   "vuln_class": "未授权访问",
+   "vuln_class": "任意文件读写",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -840,15 +183,11 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/server.py#L126-L137"
+     "url": "https://www.twcert.org.tw/en/cp-139-11516-3856d-2.html"
     },
     {
      "label": "参考",
-     "url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/transcription.py#L113-L115"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/huggingface/transformers/commit/f6b7cbef762d0b5997a2dcab0a6ea33f28f68753"
+     "url": "https://www.twcert.org.tw/tw/cp-132-11515-6de3d-1.html"
     }
    ],
    "poc": [],
@@ -858,47 +197,48 @@
    "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级至5.25.0；临时限制serve接口访问并启用认证。",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级修复版本；临时禁止未授权上传并校验文件类型",
    "repro_worthy": "一般",
-   "repro_note": "向/load_model提交非force_model模型路径即可绕过限制。",
-   "impact_scope": "模型推理服务，暴露后资源滥用",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145808",
-   "description": "Hugging Face Transformers before 5.25.0 fails to enforce the force_model pin in the serve command's /load_model and /v1/audio/transcriptions handlers, allowing unauthenticated clients to load arbitrary models. Attackers can load arbitrary local directories or Hub repositories that are never unloaded, exhausting host or GPU memory and, with trust_remote_code enabled, executing chosen repository code."
+   "repro_note": "未授权访问上传接口，上传WebShell并访问",
+   "impact_scope": "公告板系统，常部署于内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146463",
+   "description": "The Electronic Bulletin Board System developed by Excellent Infotek has an Arbitrary File Upload vulnerability. Unauthenticated remote attackers can upload and execute web shell backdoors, thereby enabling arbitrary code execution on the server."
   },
   {
-   "id": "CVE-2026-145797",
-   "tier": "high",
-   "title": "Pi-hole管理员SQL注入命令执行",
-   "title_zh": "Pi-hole管理员SQL注入命令执行",
-   "summary_zh": "管理员通过PATCH /api/config注入SQL，触发gravity后以pihole用户执行命令。",
-   "published": "2026-12-06T15:16:44.630",
-   "cvss": 7.2,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "id": "CVE-2026-145861",
+   "tier": "critical",
+   "title": "Edimax路由器缓冲区溢出",
+   "title_zh": "Edimax路由器缓冲区溢出",
+   "summary_zh": "远程攻击者可向formWlSiteSurvey5G的ifname提交超长数据，触发缓冲区溢出。",
+   "published": "2026-12-07T05:19:03.430",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "SQL注入"
+    "内存破坏",
+    "缓冲区溢出"
    ],
-   "vuln_class": "SQL注入",
+   "vuln_class": null,
    "fame_term": null,
-   "difficulty": "中(远程·需高权限)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/pi-hole/FTL/blob/v6.8/src/config/validator.c#L319-L347"
+     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/BufferOverflow_formWlSiteSurvey5G"
     },
     {
      "label": "参考",
-     "url": "https://github.com/pi-hole/FTL/commit/8687f0af86e0bc1e0f825a39a929f07a83f8bdac"
+     "url": "https://vuldb.com/cve/CVE-2026-145861"
     },
     {
      "label": "参考",
-     "url": "https://github.com/pi-hole/FTL/releases/tag/v6.9"
+     "url": "https://vuldb.com/submit/1090079"
     }
    ],
    "poc": [],
@@ -908,78 +248,26 @@
    "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级Pi-hole Core至6.6及FTL修复版；限制管理员权限。",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级固件；限制管理接口并过滤ifname参数",
    "repro_worthy": "一般",
-   "repro_note": "管理员改files.gravity配置注入SQL，再触发gravity。",
-   "impact_scope": "内网DNS管理平台，需管理员权限",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145797",
-   "description": "Pi-hole FTL 6.8 with Pi-hole Core before 6.6 contains an SQL injection vulnerability that allows authenticated admins to execute OS commands as the pihole user via the files.gravity setting. Attackers can set a single-quoted payload through PATCH /api/config and trigger gravity, injecting SQL that calls the sqlite3 edit() function to run system commands."
-  },
-  {
-   "id": "CVE-2026-145824",
-   "tier": "high",
-   "title": "Red Star OS安全守护进程提权",
-   "title_zh": "Red Star OS安全守护进程提权",
-   "summary_zh": "本地用户向世界可写Unix套接字发送提权消息，使securityd以root执行脚本。",
-   "published": "2026-12-06T19:16:59.590",
-   "cvss": 7.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "高(需本地访问·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://d7e.ad/p/redstar-os.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/red-star-os-3.0-local-privilege-escalation-via-securityd-socket"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级修复版本；限制securityd套接字权限并校验调用者。",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "本地低权限用户，世界可写套接字",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145824",
-   "description": "Red Star OS 3.0 contains a privilege escalation vulnerability in securityd, which listens on a world-writable Unix socket without checking callers. Local users can send an ExecuteWithPrivileges message naming a controlled script that the daemon executes as root."
+   "repro_note": "访问formWlSiteSurvey5G，ifname传超长数据",
+   "impact_scope": "SOHO路由器，管理面暴露可打",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145861",
+   "description": "A vulnerability was determined in Edimax BR-6288ACL 1.12. This issue affects some unknown processing of the file /goform/formWlSiteSurvey5G. This manipulation of the argument ifname causes buffer overflow. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized."
   }
  ],
- "media": [
-  {
-   "title": "Mixpanel Discloses Open-Source Media Upload Breach, Killing Project API Secrets and Revoking All OAuth Apps",
-   "link": "https://sh3llc0d3.com/blog/mixpanel-discloses-open-source-media-upload-breach-killing-project-api-secrets-and-revoking-all-oauth-apps/",
-   "cves": []
-  }
- ],
+ "media": [],
  "commits": [
   {
-   "repo": "wireshark/wireshark",
-   "sha": "d28004d43b141164bbf11514ea1a03f8d6c51be1",
-   "url": "https://github.com/wireshark/wireshark/commit/d28004d43b141164bbf11514ea1a03f8d6c51be1",
-   "title": "dot11decrypt: Use dot11decrypt_kdf() to derive the TDLS TPK",
-   "date": "2026-12-07T00:58:03",
+   "repo": "openbsd/src",
+   "sha": "9fae0d824b58951860418e0d341f574ebb393df2",
+   "url": "https://github.com/openbsd/src/commit/9fae0d824b58951860418e0d341f574ebb393df2",
+   "title": "virtio: Sanity check used ring descriptor ids",
+   "date": "2026-12-07T06:51:37",
    "score": 2,
    "matched": [
-    "越界读写"
+    "未初始化/内存破坏"
    ],
    "cve": null
   }
