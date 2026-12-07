@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-06 23:28 UTC · 共 **251** 条(强烈推荐 53 / 值得 198)
+**更新**: 2026-12-07 04:35 UTC · 共 **252** 条(强烈推荐 54 / 值得 198)
 
 ---
 
@@ -425,6 +425,13 @@ PoC 源码可用
 处置: 关注PHP-FPM修复版本并升级；临时限制未读请求体的multipart转发
 PoC: [HOSTED-POWER/php_uploadprogress_guard 180★(有源码)](https://github.com/HOSTED-POWER/php_uploadprogress_guard)
 参考: [参考](https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6) · [参考](https://bugzilla.suse.com/show_bug.cgi?id=1290687) · [参考](https://github.com/anonaddy/docker/issues/465)
+
+### Shibboleth SAML签名绕过
+[CVE-2026-145755](https://nvd.nist.gov/vuln/detail/CVE-2026-145755) | P1 重点关注 | 操作系统 | CVSS 9.1 | EPSS 0.4% | 披露 2026-12-06 | 入库 2026-12-07
+未授权远程攻击者向默认启用的SAML 2 ECP端点提交伪造断言，绕过签名校验冒充用户。
+复现: 强烈推荐 — 向默认启用的SAML 2 ECP端点提交伪造断言，利用签名校验缺陷。 · 影响面: SAML单点登录组件，常暴露公网
+处置: 升级OpenSAML 3.3.2及SP 3.6.1；临时禁用ECP。
+参考: [参考](https://codeberg.org/Shibboleth/cpp-opensaml/commit/ba8fb40945176567b50a01c77787f432ddb662cf) · [参考](https://shibboleth.net/community/advisories/secadv_20261130.txt)
 
 ### Oracle Java未认证远程高危
 [CVE-2026-114820](https://nvd.nist.gov/vuln/detail/CVE-2026-114820) | P0 立即处置 | CVSS 9.1 | 披露 2026-10-24 | 入库 2026-10-24

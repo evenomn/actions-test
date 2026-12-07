@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-06T23:28:41+00:00",
- "count": 251,
- "count_recommended": 53,
+ "updated_at": "2026-12-07T04:35:38+00:00",
+ "count": 252,
+ "count_recommended": 54,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -2097,6 +2097,46 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129289",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-145755",
+   "title": "Shibboleth SAML签名绕过",
+   "first_seen": "2026-12-07",
+   "last_seen": "2026-12-07",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-06",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "向默认启用的SAML 2 ECP端点提交伪造断言，利用签名校验缺陷。",
+   "impact_scope": "SAML单点登录组件，常暴露公网",
+   "action_zh": "升级OpenSAML 3.3.2及SP 3.6.1；临时禁用ECP。",
+   "summary_zh": "未授权远程攻击者向默认启用的SAML 2 ECP端点提交伪造断言，绕过签名校验冒充用户。",
+   "category": "操作系统",
+   "cvss": 9.1,
+   "epss": 0.00429,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://codeberg.org/Shibboleth/cpp-opensaml/commit/ba8fb40945176567b50a01c77787f432ddb662cf"
+    },
+    {
+     "label": "参考",
+     "url": "https://shibboleth.net/community/advisories/secadv_20261130.txt"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145755",
    "change_note": null
   },
   {
