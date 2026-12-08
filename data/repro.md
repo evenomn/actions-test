@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-08 08:33 UTC · 共 **258** 条(强烈推荐 56 / 值得 202)
+**更新**: 2026-12-08 16:56 UTC · 共 **260** 条(强烈推荐 58 / 值得 202)
 
 ---
 
@@ -223,6 +223,14 @@ PoC 源码可用
 PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://github.com/CoreUpdate-com/CVE-2026-125690-selfassessment) · [foxcornlab/teamviewer-scanner 0★(有源码)](https://github.com/foxcornlab/teamviewer-scanner)
 参考: [参考](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)
 
+### Ivanti ITSM 反序列化未授权RCE
+[CVE-2026-126124](https://nvd.nist.gov/vuln/detail/CVE-2026-126124) | P1 重点关注 | 边界设备/VPN | CVSS 10.0 | 披露 2026-12-08 | 入库 2026-12-08
+远程未授权攻击者可向ITSM服务提交恶意序列化数据，在服务器端执行任意代码并完全接管系统
+复现: 强烈推荐 — 未授权入口：向ITSM服务提交恶意序列化载荷，无需任何凭据 · 影响面: IT服务管理平台，常暴露于内网或公网
+处置: 升级至 2026.3.1.3 或安装2026年11月安全补丁
+影响: Ivanti(产品与版本待 NVD/厂商补充)
+参考: [参考](https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs)
+
 ### D-Link DIR-600L栈溢出远程利用
 [CVE-2026-133993](https://nvd.nist.gov/vuln/detail/CVE-2026-133993) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-11-21 | 入库 2026-11-21
 远程攻击者可向gena.cgi的service参数传入超长数据，触发栈溢出，可能导致代码执行。
@@ -259,6 +267,14 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 处置: 升级至18.11.13/19.3.6/19.4.3/19.5.1等修复版
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
+
+### Ivanti vTM 缺失认证绕过管理员
+[CVE-2026-141275](https://nvd.nist.gov/vuln/detail/CVE-2026-141275) | P1 重点关注 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-08
+远程未授权攻击者可绕过管理员认证直接登入，获得流量管理设备的完全管理权限
+复现: 强烈推荐 — 未授权访问管理接口，构造请求绕过认证获取管理员会话 · 影响面: 应用交付/负载均衡设备，常暴露公网
+处置: 升级至 22.9R7，无法升级时限制管理面访问
+影响: Ivanti(产品与版本待 NVD/厂商补充)
+参考: [参考](https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393)
 
 ### ONLYOFFICE默认密钥伪造令牌
 [CVE-2026-142118](https://nvd.nist.gov/vuln/detail/CVE-2026-142118) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-12-07 | 入库 2026-12-07
