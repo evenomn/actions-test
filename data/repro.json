@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-12-07T09:59:59+00:00",
- "count": 253,
+ "updated_at": "2026-12-08T03:03:47+00:00",
+ "count": 255,
  "count_recommended": 55,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -3068,6 +3068,55 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-145693",
+   "title": "Exchange 未授权XSS伪造攻击",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-07",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "OWA/ECP未授权页面参数注入脚本，需受害者浏览器触发",
+   "impact_scope": "公网邮件系统，凭据与邮箱数据入口",
+   "action_zh": "尽快安装微软官方补丁，收紧OWA/ECP暴露面并加WAF规则",
+   "summary_zh": "未授权攻击者经网络向Exchange页面注入恶意脚本，可冒充受害者身份执行操作并窃取邮件数据。",
+   "category": "邮件系统",
+   "cvss": 9.3,
+   "epss": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": true,
+   "kev_due": "2026-12-10",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/AmesianX/CVE-2026-145693-poc",
+     "label": "AmesianX/CVE-2026-145693-poc 0★(有源码)"
+    },
+    {
+     "url": "https://github.com/ubitquity/cve-2026-145693-exchange-virtual-patch",
+     "label": "ubitquity/cve-2026-145693-exchange-virtual-patch 0★(仅README)"
+    }
+   ],
+   "affected": "microsoft exchange_server_subscription_edition <=15.02.2562.057",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-111497",
    "title": "Node.js Brotli解码溢出可RCE",
    "first_seen": "2026-10-27",
@@ -5621,6 +5670,37 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-64854",
+   "title": "CVE-2026-64854",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-12-07",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "go:github.com/versity/versitygw < 1.7.0(修复: 1.7.0)",
+   "patched": true,
+   "refs": [],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
    "change_note": null
   },
   {

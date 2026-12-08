@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-07 09:59 UTC · 共 **253** 条(强烈推荐 55 / 值得 198)
+**更新**: 2026-12-08 03:03 UTC · 共 **255** 条(强烈推荐 55 / 值得 200)
 
 ---
 
@@ -620,6 +620,16 @@ PoC: [ShadowForge-Cyber/CVE-2026-104286-POC 0★(仅README)](https://github.com/
 复现: 值得
 影响: zammad zammad >=6.3.0 <6.5.4; zammad zammad >=7.0.0 <=7.1.3
 
+### Exchange 未授权XSS伪造攻击
+[CVE-2026-145693](https://nvd.nist.gov/vuln/detail/CVE-2026-145693) | P0 立即处置 | 邮件系统 | CVSS 9.3 | 披露 2026-12-07 | 入库 2026-12-08
+🔥 KEV 在野利用,限期 2026-12-10 | PoC 源码可用
+未授权攻击者经网络向Exchange页面注入恶意脚本，可冒充受害者身份执行操作并窃取邮件数据。
+复现: 值得 — OWA/ECP未授权页面参数注入脚本，需受害者浏览器触发 · 影响面: 公网邮件系统，凭据与邮箱数据入口
+处置: 尽快安装微软官方补丁，收紧OWA/ECP暴露面并加WAF规则
+影响: microsoft exchange_server_subscription_edition <=15.02.2562.057
+PoC: [AmesianX/CVE-2026-145693-poc 0★(有源码)](https://github.com/AmesianX/CVE-2026-145693-poc) · [ubitquity/cve-2026-145693-exchange-virtual-patch 0★(仅README)](https://github.com/ubitquity/cve-2026-145693-exchange-virtual-patch)
+参考: [厂商通告](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693)
+
 ### Node.js Brotli解码溢出可RCE
 [CVE-2026-111497](https://nvd.nist.gov/vuln/detail/CVE-2026-111497) | P0 立即处置 | CVSS 9.2 | EPSS 55.5% | 披露 2026-10-22 | 入库 2026-10-27
 🔥 KEV 在野利用,限期 2026-11-10 | PoC 源码可用
@@ -1072,6 +1082,12 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-64854
+[CVE-2026-64854](https://nvd.nist.gov/vuln/detail/CVE-2026-64854) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-07 | 入库 2026-12-08
+开源,可源码审计复现
+复现: 值得
+影响: go:github.com/versity/versitygw < 1.7.0(修复: 1.7.0)
 
 ### AVideo未授权排序参数SQL注入
 [CVE-2026-145040](https://nvd.nist.gov/vuln/detail/CVE-2026-145040) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-04 | 入库 2026-12-05

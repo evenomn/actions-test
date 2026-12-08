@@ -1,85 +1,103 @@
 {
  "version": 3,
- "generated_at": "2026-12-07T09:59:59+00:00",
+ "generated_at": "2026-12-08T03:03:47+00:00",
  "lookback_hours": 5,
- "count": 5,
+ "count": 11,
  "stats": {
-  "total": 5,
+  "total": 11,
   "by_tier": {
-   "critical": 5
+   "critical": 11
   },
   "by_urgency": {
-   "P1 重点关注": 5
+   "P1 重点关注": 10,
+   "P0 立即处置": 1
   },
   "by_category": {
-   "未知": 3,
-   "OA/协同办公": 2
+   "视频监控": 5,
+   "未知": 4,
+   "邮件系统": 1,
+   "ERP/业务系统": 1
   },
-  "kev": 0,
-  "with_poc": 0,
-  "with_poc_source": 0,
-  "repro_recommended": 1
+  "kev": 1,
+  "with_poc": 1,
+  "with_poc_source": 1,
+  "repro_recommended": 0
  },
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-142118",
+   "id": "CVE-2026-145693",
    "tier": "critical",
-   "title": "ONLYOFFICE默认密钥伪造令牌",
-   "title_zh": "ONLYOFFICE默认密钥伪造令牌",
-   "summary_zh": "未认证攻击者利用共享默认密钥伪造管理员令牌，获取门户管理员权限。",
-   "published": "2026-12-07T09:18:44.847",
-   "cvss": 9.8,
+   "title": "Exchange 未授权XSS伪造攻击",
+   "title_zh": "Exchange 未授权XSS伪造攻击",
+   "summary_zh": "未授权攻击者经网络向Exchange页面注入恶意脚本，可冒充受害者身份执行操作并窃取邮件数据。",
+   "published": "2026-12-07T19:17:39.013",
+   "cvss": 9.3,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "CWE-321",
-    "CWE-1287"
+    "XSS"
    ],
    "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
+   "fame_term": "microsoft exchange",
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [
+    "microsoft exchange_server",
+    "microsoft exchange_server_subscription_edition"
+   ],
+   "affected": "microsoft exchange_server_subscription_edition <=15.02.2562.057",
    "ghsa_url": null,
    "refs": [
     {
+     "label": "厂商通告",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
+    },
+    {
      "label": "参考",
-     "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145693"
     }
    ],
-   "poc": [],
+   "poc": [
+    {
+     "url": "https://github.com/AmesianX/CVE-2026-145693-poc",
+     "label": "AmesianX/CVE-2026-145693-poc 0★(有源码)"
+    },
+    {
+     "url": "https://github.com/ubitquity/cve-2026-145693-exchange-virtual-patch",
+     "label": "ubitquity/cve-2026-145693-exchange-virtual-patch 0★(仅README)"
+    }
+   ],
    "nuclei": false,
    "patched": null,
-   "kev": false,
-   "kev_due": null,
+   "kev": true,
+   "kev_due": "2026-12-10",
    "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本并更换令牌签名密钥",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "利用默认共享密钥签发管理员令牌，访问门户认证接口",
-   "impact_scope": "OA门户，公网/内网均可能暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142118",
-   "description": "ONLYOFFICE Workspace versions 12.8.0 and earlier use a shared default key to sign authentication tokens. An unauthenticated remote attacker who knows this key can forge authentication tokens and obtain administrator-level access to the Workspace portal."
+   "keyword_hit": "exchange",
+   "urgency": "P0 立即处置",
+   "action_zh": "尽快安装微软官方补丁，收紧OWA/ECP暴露面并加WAF规则",
+   "repro_worthy": "值得",
+   "repro_note": "OWA/ECP未授权页面参数注入脚本，需受害者浏览器触发",
+   "impact_scope": "公网邮件系统，凭据与邮箱数据入口",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
+   "description": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network."
   },
   {
-   "id": "CVE-2026-142119",
+   "id": "CVE-2026-146731",
    "tier": "critical",
-   "title": "ONLYOFFICE反序列化RCE",
-   "title_zh": "ONLYOFFICE反序列化RCE",
-   "summary_zh": "未认证攻击者可篡改ViewState触发反序列化，以服务账号执行任意命令。",
-   "published": "2026-12-07T09:18:45.063",
-   "cvss": 9.8,
+   "title": "D-Link DCS-931L 命令注入RCE",
+   "title_zh": "D-Link DCS-931L 命令注入RCE",
+   "summary_zh": "攻击者经Web管理接口BonjourName参数注入系统命令，可远程执行任意指令完全控制摄像头。",
+   "published": "2026-12-08T02:18:51.130",
+   "cvss": 10.0,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "数据真实性验证缺失",
-    "反序列化(RCE)"
+    "命令注入",
+    "命令注入(RCE)"
    ],
    "vuln_class": "RCE",
    "fame_term": null,
@@ -90,7 +108,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+     "url": "https://github.com/wudipjq/my_vuln/blob/main/D-Link9/vuln_180/180.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-146731"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096653"
     }
    ],
    "poc": [],
@@ -101,20 +127,20 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至官方修复版本，临时限制认证页面访问",
+   "action_zh": "升级厂商修复固件；无法升级则改默认口令并限制管理端口",
    "repro_worthy": "一般",
-   "repro_note": "未授权访问认证页，构造恶意ViewState触发反序列化",
-   "impact_scope": "OA协作平台，常暴露内网/公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
-   "description": "ONLYOFFICE Workspace versions 12.8 and earlier running on Mono do not validate the integrity of ViewState data on the affected authentication page. An unauthenticated remote attacker can exploit this weakness to execute arbitrary commands with the privileges of the ONLYOFFICE service account."
+   "repro_note": "Web配置页BonjourName参数拼接系统命令，需可访问管理面",
+   "impact_scope": "视频监控设备，常暴露内网或公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146731",
+   "description": "A vulnerability was detected in D-Link DCS-931L 1.12.03. Affected by this issue is the function setSystemWizard of the file alphapd of the component Web interface. The manipulation of the argument BonjourName results in os command injection. The attack may be performed from remote. The exploit is now public and may be used. This vulnerability only affects products that are no longer supported by the maintainer."
   },
   {
-   "id": "CVE-2026-145875",
+   "id": "CVE-2026-146728",
    "tier": "critical",
-   "title": "TOTOLINK LR350命令注入RCE",
-   "title_zh": "TOTOLINK LR350命令注入RCE",
-   "summary_zh": "远程攻击者可经cstecgi.cgi的imei参数注入系统命令，执行任意代码。",
-   "published": "2026-12-07T09:18:51.420",
+   "title": "D-Link DCS-931L 参数命令注入",
+   "title_zh": "D-Link DCS-931L 参数命令注入",
+   "summary_zh": "远程攻击者篡改BonjourName参数即可注入系统命令，在设备上执行任意指令并横向渗透。",
+   "published": "2026-12-08T01:17:34.220",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
@@ -133,15 +159,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/Chauncy-lab/my_cve/blob/main/02_TOTOLINK-LR350_setModemImei-injection.md"
+     "url": "https://github.com/wudipjq/my_vuln/blob/main/D-Link9/vuln_176/176.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145875"
+     "url": "https://vuldb.com/cve/CVE-2026-146728"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1094227"
+     "url": "https://vuldb.com/submit/1096649"
     }
    ],
    "poc": [],
@@ -152,42 +178,47 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级固件；临时限制管理接口并过滤imei参数",
+   "action_zh": "升级固件；临时禁用Bonjour相关配置并限制管理面访问",
    "repro_worthy": "一般",
-   "repro_note": "请求cstecgi.cgi的setModemImei，向imei注入命令",
-   "impact_scope": "SOHO路由器，管理面暴露风险高",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145875",
-   "description": "A vulnerability was detected in TOTOLINK LR350 9.3.5u. The impacted element is the function setModemImei of the file /www/cgi-bin/cstecgi.cgi. Performing a manipulation of the argument imei results in os command injection. The attack is possible to be carried out remotely. The exploit is now public and may be used."
+   "repro_note": "管理Web接口BonjourName参数注入，远程可触发",
+   "impact_scope": "网络摄像头，内网横向跳板",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146728",
+   "description": "A security flaw has been discovered in D-Link DCS-931L 1.12.02/1.12.03. This impacts the function setSystemNetwork of the component alphapd. Performing a manipulation of the argument BonjourName results in os command injection. Remote exploitation of the attack is possible. The exploit has been released to the public and may be used for attacks. This vulnerability only affects products that are no longer supported by the maintainer."
   },
   {
-   "id": "CVE-2026-146463",
+   "id": "CVE-2026-146729",
    "tier": "critical",
-   "title": "Excellent公告板任意文件上传RCE",
-   "title_zh": "Excellent公告板任意文件上传RCE",
-   "summary_zh": "未认证远程攻击者可上传WebShell并执行，获取服务器代码执行权限。",
-   "published": "2026-12-07T09:18:53.770",
-   "cvss": 9.8,
+   "title": "D-Link DCS-931L APKey1注入",
+   "title_zh": "D-Link DCS-931L APKey1注入",
+   "summary_zh": "远程攻击者通过APKey1参数注入操作系统命令，可在设备上执行任意指令并持久控制。",
+   "published": "2026-12-08T02:18:42.660",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "任意文件上传"
+    "命令注入",
+    "命令注入(RCE)"
    ],
-   "vuln_class": "任意文件读写",
+   "vuln_class": "RCE",
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.twcert.org.tw/en/cp-139-11516-3856d-2.html"
+     "url": "https://github.com/wudipjq/my_vuln/blob/main/D-Link9/vuln_177/177.md"
     },
     {
      "label": "参考",
-     "url": "https://www.twcert.org.tw/tw/cp-132-11515-6de3d-1.html"
+     "url": "https://vuldb.com/cve/CVE-2026-146729"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096650"
     }
    ],
    "poc": [],
@@ -198,20 +229,71 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本；临时禁止未授权上传并校验文件类型",
+   "action_zh": "升级修复固件；无法升级则关闭外网管理并强口令加固",
    "repro_worthy": "一般",
-   "repro_note": "未授权访问上传接口，上传WebShell并访问",
-   "impact_scope": "公告板系统，常部署于内网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146463",
-   "description": "The Electronic Bulletin Board System developed by Excellent Infotek has an Arbitrary File Upload vulnerability. Unauthenticated remote attackers can upload and execute web shell backdoors, thereby enabling arbitrary code execution on the server."
+   "repro_note": "Web接口APKey1参数拼接系统命令，远程可触发",
+   "impact_scope": "视频监控设备，常暴露于内网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146729",
+   "description": "A weakness has been identified in D-Link DCS931L and DCS932L 1.12.03/1.12.02. Affected is the function setSystemWireless of the component Wireless Configuration. Executing a manipulation of the argument APKey1 can lead to os command injection. The attack can be executed remotely. The exploit has been made available to the public and could be used for attacks. This vulnerability only affects products that are no longer supported by the maintainer."
   },
   {
-   "id": "CVE-2026-145861",
+   "id": "CVE-2026-146732",
    "tier": "critical",
-   "title": "Edimax路由器缓冲区溢出",
-   "title_zh": "Edimax路由器缓冲区溢出",
-   "summary_zh": "远程攻击者可向formWlSiteSurvey5G的ifname提交超长数据，触发缓冲区溢出。",
-   "published": "2026-12-07T05:19:03.430",
+   "title": "D-Link DCS-931L 共享目录命令注入",
+   "title_zh": "D-Link DCS-931L 共享目录命令注入",
+   "summary_zh": "攻击者通过CifsServerFolder参数注入系统命令，可远程执行任意指令控制设备并作跳板。",
+   "published": "2026-12-08T02:18:51.697",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "注入",
+    "命令注入"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/wudipjq/my_vuln/blob/main/D-Link9/vuln_181/181.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-146732"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096654"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级固件；临时关闭CIFS共享配置并限制管理接口访问",
+   "repro_worthy": "一般",
+   "repro_note": "CifsServerFolder参数拼接系统命令，远程可触发",
+   "impact_scope": "视频监控设备，内网常暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146732",
+   "description": "A flaw has been found in D-Link DCS-931L up to 1.13.0. This affects the function setSystemCIFS of the file alphapd of the component CIFS Handler. This manipulation of the argument CifsServerFolder causes command injection. It is possible to initiate the attack remotely. The exploit has been published and may be used. This vulnerability only affects products that are no longer supported by the maintainer."
+  },
+  {
+   "id": "CVE-2026-146730",
+   "tier": "critical",
+   "title": "D-Link DCS-931L 栈溢出崩溃",
+   "title_zh": "D-Link DCS-931L 栈溢出崩溃",
+   "summary_zh": "远程攻击者向设备Web接口提交超长参数触发栈溢出，可致进程崩溃甚至执行任意代码。",
+   "published": "2026-12-08T02:18:43.113",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
@@ -219,7 +301,7 @@
    "epss_percentile": null,
    "cwe_labels": [
     "内存破坏",
-    "缓冲区溢出"
+    "栈溢出"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -230,15 +312,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/fizz-is-on-the-way/IoT_vuls2/tree/master/BR-6288ACL/BufferOverflow_formWlSiteSurvey5G"
+     "url": "https://github.com/wudipjq/my_vuln/blob/main/D-Link9/vuln_179/179.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-145861"
+     "url": "https://vuldb.com/cve/CVE-2026-146730"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1090079"
+     "url": "https://vuldb.com/submit/1096652"
     }
    ],
    "poc": [],
@@ -249,25 +331,314 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级固件；限制管理接口并过滤ifname参数",
+   "action_zh": "升级厂商修复固件；无法升级则隔离设备并限制管理面",
    "repro_worthy": "一般",
-   "repro_note": "访问formWlSiteSurvey5G，ifname传超长数据",
-   "impact_scope": "SOHO路由器，管理面暴露可打",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145861",
-   "description": "A vulnerability was determined in Edimax BR-6288ACL 1.12. This issue affects some unknown processing of the file /goform/formWlSiteSurvey5G. This manipulation of the argument ifname causes buffer overflow. The attack may be initiated remotely. The exploit has been publicly disclosed and may be utilized."
+   "repro_note": "经Web接口提交超长参数触发栈溢出，可致设备异常",
+   "impact_scope": "视频监控设备，内网常暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146730",
+   "description": "A security vulnerability has been detected in D-Link DCS-931L 1.12.03. Affected by this vulnerability is the function WEPKeyLen of the component alphapd. The manipulation of the argument TxKey leads to stack-based buffer overflow. The attack is possible to be carried out remotely. The exploit has been disclosed publicly and may be used. This vulnerability only affects products that are no longer supported by the maintainer."
+  },
+  {
+   "id": "CVE-2026-146462",
+   "tier": "critical",
+   "title": "Excellent公告板 SQL注入",
+   "title_zh": "Excellent公告板 SQL注入",
+   "summary_zh": "未认证远程攻击者向公告板接口注入任意SQL，可读取、篡改、删除数据库内容导致数据泄露。",
+   "published": "2026-12-08T02:18:42.050",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.chtsecurity.com/news/26fb9a03-2aaf-4a20-9312-b0b123c6a4f7"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.chtsecurity.com/news/cb3bbbee-3a6e-41d9-a55a-017d7e5c1d08"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.twcert.org.tw/en/cp-139-11516-3856d-2.html"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "联系厂商升级；临时限制外网访问并加注入过滤规则",
+   "repro_worthy": "一般",
+   "repro_note": "公告板未授权查询参数拼入SQL，需定位注入点",
+   "impact_scope": "对办公告板系统，数据库数据暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146462",
+   "description": "The Electronic Bulletin Board System developed by Excellent Infotek has a SQL Injection vulnerability. Unauthenticated remote attackers can inject arbitrary SQL commands to read, modify, and delete database contents."
+  },
+  {
+   "id": "CVE-2026-96784",
+   "tier": "critical",
+   "title": "身份服务 通行密钥认证绕过",
+   "title_zh": "身份服务 通行密钥认证绕过",
+   "summary_zh": "未认证攻击者只需知道目标用户ID，即可为其账户注册攻击者通行密钥并直接登录接管账户。",
+   "published": "2026-12-07T22:19:05.820",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/dromara/MaxKey/commit/729dc5f5c54a4fc64c12421e96b2735e5d3ad07d"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/dromara/MaxKey/releases/tag/4.2.0"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/dromara/MaxKey/security/advisories/GHSA-q2xr-792r-2r22"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "联系厂商获取补丁；临时关闭自助通行密钥注册并审计绑定",
+   "repro_worthy": "一般",
+   "repro_note": "向通行密钥注册接口提交目标用户ID，无需其凭证",
+   "impact_scope": "统一身份认证，账户接管风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96784",
+   "description": "An unauthenticated attacker who knows a target user ID can register an attacker-controlled passkey to that account and then log in with the passkey as the target user."
+  },
+  {
+   "id": "CVE-2026-64854",
+   "tier": "critical",
+   "title": "github.com/versity/versitygw CWE-90",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-07T22:48:48Z",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": null,
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-90"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": "go:github.com/versity/versitygw < 1.7.0(修复: 1.7.0)",
+   "ghsa_url": "https://github.com/advisories/GHSA-h9jm-vfr6-ppcp",
+   "refs": [],
+   "poc": [],
+   "nuclei": false,
+   "patched": true,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
+   "description": "### Summary A pre-authentication LDAP filter injection in the LDAP IAM backend allows any unauthenticated network attacker to extract the S3 secret key of any LDAP-backed user (including admin-role users) via a blind boolean oracle, and subsequently authenticate to the gateway as that user with full privileges. These two distinct, attacker-observable responses form a textbook blind-injection oracle."
+  },
+  {
+   "id": "CVE-2026-96783",
+   "tier": "critical",
+   "title": "JWT登录接口 硬编码密钥伪造",
+   "title_zh": "JWT登录接口 硬编码密钥伪造",
+   "summary_zh": "攻击者从镜像提取内置私钥后离线伪造任意用户（如admin）的JWT，直接获取会话与权限。",
+   "published": "2026-12-07T22:19:05.657",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-321"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/dromara/MaxKey/commit/92097375a045e24fcb8c78ba517d04a49f781f7a"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/dromara/MaxKey/security/advisories/GHSA-98j5-7h45-7gj9"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "更换内置密钥并升级；校验JWT签名密钥来源与轮换",
+   "repro_worthy": "一般",
+   "repro_note": "从镜像提取内置私钥，离线签发sub=admin的JWT",
+   "impact_scope": "认证网关，管理员会话可被伪造",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-96783",
+   "description": "The /sign/login/jwt endpoint verifies externally supplied JWTs with this built-in key, so an unauthenticated attacker who extracts the private key from the image can sign a JWT offline with the sub claim set to any existing and enabled username, such as admin, and obtain that user's session, ticket, and privileges."
+  },
+  {
+   "id": "CVE-2026-120171",
+   "tier": "critical",
+   "title": "SAP Commerce 未授权组件暴露",
+   "title_zh": "SAP Commerce 未授权组件暴露",
+   "summary_zh": "未认证攻击者经对外暴露的内部组件执行未授权操作，可篡改内容并影响系统三性。",
+   "published": "2026-12-08T02:18:38.223",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-494"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://me.sap.com/notes/3847861"
+    },
+    {
+     "label": "参考",
+     "url": "https://url.sap/sapsecuritypatchday"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "按SAP指引收紧组件外部访问并核查部署配置",
+   "repro_worthy": "一般",
+   "repro_note": "直接访问对外暴露的内部组件端点，无需凭证",
+   "impact_scope": "电商业务系统，内容与数据可被篡改",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171",
+   "description": "A configuration issue in affected SAP Commerce Cloud deployments resulted in unintended external access to a component within the environment. An unauthenticated attacker could use this access to perform unauthorized operations, including modifications to content, potentially resulting in a high impact on the Confidentiality, Integrity, and Availability of the application."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "openbsd/src",
-   "sha": "9fae0d824b58951860418e0d341f574ebb393df2",
-   "url": "https://github.com/openbsd/src/commit/9fae0d824b58951860418e0d341f574ebb393df2",
-   "title": "virtio: Sanity check used ring descriptor ids",
-   "date": "2026-12-07T06:51:37",
+   "repo": "golang/go",
+   "sha": "9013abea94e8f1591415123c1580d87e7568864f",
+   "url": "https://github.com/golang/go/commit/9013abea94e8f1591415123c1580d87e7568864f",
+   "title": "image/jpeg: limit scan count and validate progressive scan progression",
+   "date": "2026-12-07T23:42:01",
+   "score": 3,
+   "matched": [
+    "CVE"
+   ],
+   "cve": "CVE-2026-142766"
+  },
+  {
+   "repo": "django/django",
+   "sha": "88a5954e4f3f97e2c19accc14a58ac1d9b2d9dfa",
+   "url": "https://github.com/django/django/commit/88a5954e4f3f97e2c19accc14a58ac1d9b2d9dfa",
+   "title": "Refs #37372 -- Adjusted bilateral Lookup batch handling test.",
+   "date": "2026-12-07T22:33:13",
+   "score": 3,
+   "matched": [
+    "CVE"
+   ],
+   "cve": "CVE-2026-132092"
+  },
+  {
+   "repo": "elastic/elasticsearch",
+   "sha": "651ee1ae7312dc2c54890b45703e8400e5cd5682",
+   "url": "https://github.com/elastic/elasticsearch/commit/651ee1ae7312dc2c54890b45703e8400e5cd5682",
+   "title": "SQL: Upgrade JLine to 3.30.17 in the CLI (#167318)",
+   "date": "2026-12-07T21:13:11",
+   "score": 3,
+   "matched": [
+    "CVE"
+   ],
+   "cve": "CVE-2026-77420"
+  },
+  {
+   "repo": "envoyproxy/envoy",
+   "sha": "43c4b40219a54533adc16a263f2cc62224460d93",
+   "url": "https://github.com/envoyproxy/envoy/commit/43c4b40219a54533adc16a263f2cc62224460d93",
+   "title": "build: enable stack-clash protection on linux (#49660)",
+   "date": "2026-12-07T23:22:59",
    "score": 2,
    "matched": [
-    "未初始化/内存破坏"
+    "漏洞相关"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "django/django",
+   "sha": "6016ff95f8e67cea25dd3161aeb895bc5eab19d7",
+   "url": "https://github.com/django/django/commit/6016ff95f8e67cea25dd3161aeb895bc5eab19d7",
+   "title": "Fixed #37352 -- Made ServerFormatter.uses_server_time() style-agnostic.",
+   "date": "2026-12-07T19:17:47",
+   "score": 2,
+   "matched": [
+    "格式串"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "php/php-src",
+   "sha": "8e30dbffc16cdd484a5a3b745aedcbc09217d9b6",
+   "url": "https://github.com/php/php-src/commit/8e30dbffc16cdd484a5a3b745aedcbc09217d9b6",
+   "title": "ext/xml: xml_parse_into_struct() out-of-bounds access on unbalanced end tags.",
+   "date": "2026-12-07T18:30:54",
+   "score": 2,
+   "matched": [
+    "越界读写"
    ],
    "cve": null
   }
