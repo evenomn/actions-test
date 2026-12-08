@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-08 03:03 UTC · 共 **255** 条(强烈推荐 55 / 值得 200)
+**更新**: 2026-12-08 08:33 UTC · 共 **258** 条(强烈推荐 56 / 值得 202)
 
 ---
 
@@ -213,6 +213,15 @@ PoC: [HackSpeak/CVE-2026-67279 5★(有源码)](https://github.com/HackSpeak/CVE
 影响: strapi strapi >=3.2.1 <4.8.0
 PoC: [Saboor-Hakimi/CVE-2023-22894 13★(有源码)](https://github.com/Saboor-Hakimi/CVE-2023-22894) · [maxntv/CVE-2023-22894-PoC 0★(有源码)](https://github.com/maxntv/CVE-2023-22894-PoC) · [NVD exploit 引用](https://www.ghostccamm.com/blog/multi_strapi_vulns/)
 参考: [参考](https://github.com/strapi/strapi/releases) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-22894)
+
+### TeamViewer客户端未授权RCE
+[CVE-2026-125690](https://nvd.nist.gov/vuln/detail/CVE-2026-125690) | P0 立即处置 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
+PoC 源码可用
+未授权攻击者可链式利用Remote、Tensor和ONE客户端缺陷，远程执行代码并完全控制主机
+复现: 强烈推荐 — 按厂商公告定位受影响客户端版本与攻击链入口，细节未公开 · 影响面: TeamViewer客户端，广泛部署
+处置: 立即升级至厂商公告修复版本；排查受影响客户端
+PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://github.com/CoreUpdate-com/CVE-2026-125690-selfassessment) · [foxcornlab/teamviewer-scanner 0★(有源码)](https://github.com/foxcornlab/teamviewer-scanner)
+参考: [参考](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/)
 
 ### D-Link DIR-600L栈溢出远程利用
 [CVE-2026-133993](https://nvd.nist.gov/vuln/detail/CVE-2026-133993) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-11-21 | 入库 2026-11-21
@@ -806,6 +815,27 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### D-Link摄像头RTSP认证头栈溢出
+[CVE-2026-145892](https://nvd.nist.gov/vuln/detail/CVE-2026-145892) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
+远程攻击者向RTSP服务提交超长Username，ValidateAuthorizationHeader发生栈溢出，可致崩溃或执行代码
+复现: 值得 — 未授权RTSP请求，Username字段超长触发溢出 · 影响面: 公网暴露的IP摄像头，默认开RTSP
+处置: 关注厂商固件更新，关闭RTSP或将端口限制在内网
+参考: [参考](https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/03-rtsp-digest-username-overflow) · [参考](https://vuldb.com/cve/CVE-2026-145892) · [参考](https://vuldb.com/submit/1096285)
+
+### D-Link StreamProxy栈溢出
+[CVE-2026-145893](https://nvd.nist.gov/vuln/detail/CVE-2026-145893) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
+远程攻击者构造超长Content-Length请求打mydlink StreamProxy的ExecuteOneAccept，造成栈溢出
+复现: 值得 — 向StreamProxy端口发送超长Content-Length请求 · 影响面: 网络摄像头，mydlink代理常暴露
+处置: 关注厂商固件更新，限制StreamProxy端口对外访问
+参考: [参考](https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/04-streamproxy-content-length-body-overflow) · [参考](https://vuldb.com/cve/CVE-2026-145893) · [参考](https://vuldb.com/submit/1096286)
+
+### D-Link StreamProxy解析溢出
+[CVE-2026-145894](https://nvd.nist.gov/vuln/detail/CVE-2026-145894) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
+远程攻击者操纵长度字段使GetContentlen计算溢出，触发栈缓冲区溢出，可致崩溃或代码执行
+复现: 值得 — 构造畸形长度字段请求，经StreamProxy进入GetContentlen · 影响面: 网络摄像头，mydlink代理常暴露
+处置: 关注厂商固件更新，限制StreamProxy端口对外访问
+参考: [参考](https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/05-streamproxy-content-length-header-overflow) · [参考](https://vuldb.com/cve/CVE-2026-145894) · [参考](https://vuldb.com/submit/1096287)
+
 ### TOTOLINK CA1200登录认证绕过
 [CVE-2026-144988](https://nvd.nist.gov/vuln/detail/CVE-2026-144988) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-05 | 入库 2026-12-05
 远程攻击者可构造 authCode 绕过登录认证，控制设备管理面
@@ -1082,12 +1112,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
-
-### CVE-2026-64854
-[CVE-2026-64854](https://nvd.nist.gov/vuln/detail/CVE-2026-64854) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-07 | 入库 2026-12-08
-开源,可源码审计复现
-复现: 值得
-影响: go:github.com/versity/versitygw < 1.7.0(修复: 1.7.0)
 
 ### AVideo未授权排序参数SQL注入
 [CVE-2026-145040](https://nvd.nist.gov/vuln/detail/CVE-2026-145040) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-04 | 入库 2026-12-05

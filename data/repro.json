@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-08T03:03:47+00:00",
- "count": 255,
- "count_recommended": 55,
+ "updated_at": "2026-12-08T08:33:59+00:00",
+ "count": 258,
+ "count_recommended": 56,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -1049,6 +1049,51 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-22894",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-125690",
+   "title": "TeamViewer客户端未授权RCE",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-07",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "按厂商公告定位受影响客户端版本与攻击链入口，细节未公开",
+   "impact_scope": "TeamViewer客户端，广泛部署",
+   "action_zh": "立即升级至厂商公告修复版本；排查受影响客户端",
+   "summary_zh": "未授权攻击者可链式利用Remote、Tensor和ONE客户端缺陷，远程执行代码并完全控制主机",
+   "category": null,
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/CoreUpdate-com/CVE-2026-125690-selfassessment",
+     "label": "CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)"
+    },
+    {
+     "url": "https://github.com/foxcornlab/teamviewer-scanner",
+     "label": "foxcornlab/teamviewer-scanner 0★(有源码)"
+    }
+   ],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690",
    "change_note": null
   },
   {
@@ -4031,6 +4076,138 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-145892",
+   "title": "D-Link摄像头RTSP认证头栈溢出",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-07",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权RTSP请求，Username字段超长触发溢出",
+   "impact_scope": "公网暴露的IP摄像头，默认开RTSP",
+   "action_zh": "关注厂商固件更新，关闭RTSP或将端口限制在内网",
+   "summary_zh": "远程攻击者向RTSP服务提交超长Username，ValidateAuthorizationHeader发生栈溢出，可致崩溃或执行代码",
+   "category": "视频监控",
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/03-rtsp-digest-username-overflow"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-145892"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096285"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145892",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-145893",
+   "title": "D-Link StreamProxy栈溢出",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-07",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "向StreamProxy端口发送超长Content-Length请求",
+   "impact_scope": "网络摄像头，mydlink代理常暴露",
+   "action_zh": "关注厂商固件更新，限制StreamProxy端口对外访问",
+   "summary_zh": "远程攻击者构造超长Content-Length请求打mydlink StreamProxy的ExecuteOneAccept，造成栈溢出",
+   "category": "视频监控",
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/04-streamproxy-content-length-body-overflow"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-145893"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096286"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145893",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-145894",
+   "title": "D-Link StreamProxy解析溢出",
+   "first_seen": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-07",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "构造畸形长度字段请求，经StreamProxy进入GetContentlen",
+   "impact_scope": "网络摄像头，mydlink代理常暴露",
+   "action_zh": "关注厂商固件更新，限制StreamProxy端口对外访问",
+   "summary_zh": "远程攻击者操纵长度字段使GetContentlen计算溢出，触发栈缓冲区溢出，可致崩溃或代码执行",
+   "category": "视频监控",
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Zimo-666/D-Link-DCS-6501LH-cves/tree/main/05-streamproxy-content-length-header-overflow"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-145894"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1096287"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145894",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-144988",
    "title": "TOTOLINK CA1200登录认证绕过",
    "first_seen": "2026-12-05",
@@ -5670,37 +5847,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-64854",
-   "title": "CVE-2026-64854",
-   "first_seen": "2026-12-08",
-   "last_seen": "2026-12-08",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": true,
-   "published": "2026-12-07",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "go:github.com/versity/versitygw < 1.7.0(修复: 1.7.0)",
-   "patched": true,
-   "refs": [],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64854",
    "change_note": null
   },
   {
