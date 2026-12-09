@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-09T02:48:20+00:00",
- "count": 260,
- "count_recommended": 58,
+ "updated_at": "2026-12-09T07:55:18+00:00",
+ "count": 266,
+ "count_recommended": 61,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -1052,6 +1052,42 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-130526",
+   "title": "ColdFusion XXE可致远程代码执行",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口XML解析接口，提交带外部实体的XXE载荷；无需认证。",
+   "impact_scope": "公网Web中间件，易成RCE入口",
+   "action_zh": "升级ColdFusion至厂商修复版本；禁用外部实体解析并限制公网访问。",
+   "summary_zh": "未授权攻击者向ColdFusion XML解析入口提交恶意外部实体，可致任意代码执行。",
+   "category": "Web中间件",
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Adobe(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.adobe.com/trust/security/products/coldfusion/apsb26-192.html"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130526",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-125690",
    "title": "TeamViewer客户端未授权RCE",
    "first_seen": "2026-12-08",
@@ -1334,6 +1370,78 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110264",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-118158",
+   "title": "Exchange未认证UAF可远程执行代码",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权访问Exchange网络服务,构造特制请求触发UAF",
+   "impact_scope": "公网邮件服务器,含域内凭据",
+   "action_zh": "尽快安装微软Exchange最新累积安全更新,排查异常进程",
+   "summary_zh": "未授权攻击者经网络触发释放后重用,可在Exchange服务器上执行任意代码,无需凭据",
+   "category": "邮件系统",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-132575",
+   "title": "Exchange未认证UAF可执行代码",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权访问Exchange网络接口,构造特制请求触发UAF",
+   "impact_scope": "公网邮件服务器,横向渗透跳板",
+   "action_zh": "安装微软Exchange最新累积安全更新,加强邮件网关监测",
+   "summary_zh": "未授权攻击者通过网络请求触发释放后重用,可在Exchange服务器上执行任意代码",
+   "category": "邮件系统",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132575"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132575",
    "change_note": null
   },
   {
@@ -5919,6 +6027,119 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-126260",
+   "title": "Fortinet管理设备OFTP SSRF",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "入口OFTP端口，构造特制OFTP报文触发服务端请求。",
+   "impact_scope": "Fortinet管理设备，内网高价值节点",
+   "action_zh": "升级FortiManager/FortiAnalyzer；限制OFTP端口访问。",
+   "summary_zh": "可触达OFTP端口的攻击者发送特制报文，触发服务端请求伪造，可能横向访问内网。",
+   "category": "边界设备/VPN",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/foxcornlab/fortinet-scanner",
+     "label": "foxcornlab/fortinet-scanner 0★(有源码)"
+    }
+   ],
+   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-274"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-125570",
+   "title": "Windows OpenSSH栈溢出RCE",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "入口SSH服务，发送构造网络包触发栈溢出；需服务可达。",
+   "impact_scope": "Windows SSH服务，暴露主机风险",
+   "action_zh": "升级至微软修复版本；限制SSH服务暴露面并监控异常连接。",
+   "summary_zh": "未授权攻击者经网络向OpenSSH for Windows发送恶意数据，触发栈溢出并执行代码。",
+   "category": "操作系统",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125570",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-142748",
+   "title": ".NET Framework代码注入RCE",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "入口为使用受影响.NET Framework的网络服务，发送恶意请求。",
+   "impact_scope": ".NET应用广泛，内网服务风险",
+   "action_zh": "升级.NET Framework至修复版本；限制受影响服务网络暴露。",
+   "summary_zh": "未授权攻击者经网络利用.NET Framework代码生成缺陷，在目标上下文执行代码。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": true,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
    "change_note": null
   },
   {

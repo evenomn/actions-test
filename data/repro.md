@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-09 02:48 UTC · 共 **260** 条(强烈推荐 58 / 值得 202)
+**更新**: 2026-12-09 07:55 UTC · 共 **266** 条(强烈推荐 61 / 值得 205)
 
 ---
 
@@ -214,6 +214,14 @@ PoC: [HackSpeak/CVE-2026-67279 5★(有源码)](https://github.com/HackSpeak/CVE
 PoC: [Saboor-Hakimi/CVE-2023-22894 13★(有源码)](https://github.com/Saboor-Hakimi/CVE-2023-22894) · [maxntv/CVE-2023-22894-PoC 0★(有源码)](https://github.com/maxntv/CVE-2023-22894-PoC) · [NVD exploit 引用](https://www.ghostccamm.com/blog/multi_strapi_vulns/)
 参考: [参考](https://github.com/strapi/strapi/releases) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-22894)
 
+### ColdFusion XXE可致远程代码执行
+[CVE-2026-130526](https://nvd.nist.gov/vuln/detail/CVE-2026-130526) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-08 | 入库 2026-12-09
+未授权攻击者向ColdFusion XML解析入口提交恶意外部实体，可致任意代码执行。
+复现: 强烈推荐 — 入口XML解析接口，提交带外部实体的XXE载荷；无需认证。 · 影响面: 公网Web中间件，易成RCE入口
+处置: 升级ColdFusion至厂商修复版本；禁用外部实体解析并限制公网访问。
+影响: Adobe(产品与版本待 NVD/厂商补充)
+参考: [参考](https://www.adobe.com/trust/security/products/coldfusion/apsb26-192.html)
+
 ### TeamViewer客户端未授权RCE
 [CVE-2026-125690](https://nvd.nist.gov/vuln/detail/CVE-2026-125690) | P0 立即处置 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
 PoC 源码可用
@@ -267,6 +275,22 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 处置: 升级至18.11.13/19.3.6/19.4.3/19.5.1等修复版
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
+
+### Exchange未认证UAF可远程执行代码
+[CVE-2026-118158](https://nvd.nist.gov/vuln/detail/CVE-2026-118158) | P0 立即处置 | 邮件系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
+未授权攻击者经网络触发释放后重用,可在Exchange服务器上执行任意代码,无需凭据
+复现: 强烈推荐 — 未授权访问Exchange网络服务,构造特制请求触发UAF · 影响面: 公网邮件服务器,含域内凭据
+处置: 尽快安装微软Exchange最新累积安全更新,排查异常进程
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158)
+
+### Exchange未认证UAF可执行代码
+[CVE-2026-132575](https://nvd.nist.gov/vuln/detail/CVE-2026-132575) | P0 立即处置 | 邮件系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
+未授权攻击者通过网络请求触发释放后重用,可在Exchange服务器上执行任意代码
+复现: 强烈推荐 — 未授权访问Exchange网络接口,构造特制请求触发UAF · 影响面: 公网邮件服务器,横向渗透跳板
+处置: 安装微软Exchange最新累积安全更新,加强邮件网关监测
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132575)
 
 ### Ivanti vTM 缺失认证绕过管理员
 [CVE-2026-141275](https://nvd.nist.gov/vuln/detail/CVE-2026-141275) | P1 重点关注 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-08
@@ -1128,6 +1152,33 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### Fortinet管理设备OFTP SSRF
+[CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
+PoC 源码可用
+可触达OFTP端口的攻击者发送特制报文，触发服务端请求伪造，可能横向访问内网。
+复现: 值得 — 入口OFTP端口，构造特制OFTP报文触发服务端请求。 · 影响面: Fortinet管理设备，内网高价值节点
+处置: 升级FortiManager/FortiAnalyzer；限制OFTP端口访问。
+影响: Fortinet(产品与版本待 NVD/厂商补充)
+PoC: [foxcornlab/fortinet-scanner 0★(有源码)](https://github.com/foxcornlab/fortinet-scanner)
+参考: [参考](https://fortiguard.fortinet.com/psirt/FG-IR-26-274)
+
+### Windows OpenSSH栈溢出RCE
+[CVE-2026-125570](https://nvd.nist.gov/vuln/detail/CVE-2026-125570) | P1 重点关注 | 操作系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
+未授权攻击者经网络向OpenSSH for Windows发送恶意数据，触发栈溢出并执行代码。
+复现: 值得 — 入口SSH服务，发送构造网络包触发栈溢出；需服务可达。 · 影响面: Windows SSH服务，暴露主机风险
+处置: 升级至微软修复版本；限制SSH服务暴露面并监控异常连接。
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570)
+
+### .NET Framework代码注入RCE
+[CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
+nuclei 模板
+未授权攻击者经网络利用.NET Framework代码生成缺陷，在目标上下文执行代码。
+复现: 值得 — 入口为使用受影响.NET Framework的网络服务，发送恶意请求。 · 影响面: .NET应用广泛，内网服务风险
+处置: 升级.NET Framework至修复版本；限制受影响服务网络暴露。
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748)
 
 ### AVideo未授权排序参数SQL注入
 [CVE-2026-145040](https://nvd.nist.gov/vuln/detail/CVE-2026-145040) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-04 | 入库 2026-12-05
