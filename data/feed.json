@@ -1,340 +1,43 @@
 {
  "version": 3,
- "generated_at": "2026-12-08T16:56:50+00:00",
+ "generated_at": "2026-12-09T02:48:20+00:00",
  "lookback_hours": 5,
- "count": 14,
+ "count": 3,
  "stats": {
-  "total": 14,
+  "total": 3,
   "by_tier": {
-   "critical": 10,
-   "high": 4
+   "critical": 3
   },
   "by_urgency": {
-   "P1 重点关注": 14
+   "P1 重点关注": 3
   },
   "by_category": {
-   "边界设备/VPN": 7,
-   "未知": 5,
-   "开发库/依赖": 1,
-   "ERP/业务系统": 1
+   "未知": 3
   },
   "kev": 0,
   "with_poc": 0,
   "with_poc_source": 0,
-  "repro_recommended": 2
+  "repro_recommended": 0
  },
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-126124",
+   "id": "CVE-2026-147358",
    "tier": "critical",
-   "title": "Ivanti ITSM 反序列化未授权RCE",
-   "title_zh": "Ivanti ITSM 反序列化未授权RCE",
-   "summary_zh": "远程未授权攻击者可向ITSM服务提交恶意序列化数据，在服务器端执行任意代码并完全接管系统",
-   "published": "2026-12-08T16:17:56.407",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": "ivanti",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 2026.3.1.3 或安装2026年11月安全补丁",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "未授权入口：向ITSM服务提交恶意序列化载荷，无需任何凭据",
-   "impact_scope": "IT服务管理平台，常暴露于内网或公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126124",
-   "description": "Deserialization of untrusted data in Ivanti IT Service Management before version 2026.3.1.3, and Ivanti IT Service Management (On-Prem) before version 2025.3 Nov 2026 Security Patch, 2025.4 Nov 2026 Security Patch, 2026.1 Nov 2026 Security Patch, and 2026.2 Nov 2026 Security Patch allows a remote unauthenticated attacker to achieve remote code execution."
-  },
-  {
-   "id": "CVE-2026-141275",
-   "tier": "critical",
-   "title": "Ivanti vTM 缺失认证绕过管理员",
-   "title_zh": "Ivanti vTM 缺失认证绕过管理员",
-   "summary_zh": "远程未授权攻击者可绕过管理员认证直接登入，获得流量管理设备的完全管理权限",
-   "published": "2026-12-08T16:17:57.803",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": "ivanti",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 22.9R7，无法升级时限制管理面访问",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "未授权访问管理接口，构造请求绕过认证获取管理员会话",
-   "impact_scope": "应用交付/负载均衡设备，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141275",
-   "description": "Missing authentication in Ivanti Virtual Traffic Manager before version 22.9R7 allows a remote unauthenticated attacker to bypass administrator authentication, resulting in full administrative access to the application."
-  },
-  {
-   "id": "CVE-2026-126125",
-   "tier": "high",
-   "title": "Ivanti ITSM 认证后SQL注入",
-   "title_zh": "Ivanti ITSM 认证后SQL注入",
-   "summary_zh": "已认证远程用户可注入任意SQL语句，读取或篡改数据库数据并造成敏感信息泄露",
-   "published": "2026-12-08T16:17:56.583",
-   "cvss": 8.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": "ivanti",
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 2026.3.1.3 或对应2026年11月补丁",
-   "repro_worthy": "一般",
-   "repro_note": "认证后功能接口参数注入，需有效账号与可控查询参数",
-   "impact_scope": "IT服务管理后台，内网核心业务系统",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126125",
-   "description": "SQL injection in Ivanti IT Service Management before version 2026.3.1.3, and Ivanti IT Service Management (On-Prem) before version 2025.3 Nov 2026 Security Patch, 2025.4 Nov 2026 Security Patch, 2026.1 Nov 2026 Security Patch, and 2026.2 Nov 2026 Security Patch allows a remote authenticated attacker to execute arbitrary SQL statements."
-  },
-  {
-   "id": "CVE-2026-126126",
-   "tier": "high",
-   "title": "Ivanti ITSM 认证后SQL注入",
-   "title_zh": "Ivanti ITSM 认证后SQL注入",
-   "summary_zh": "已认证远程用户可注入任意SQL语句，读取或篡改数据库数据并造成敏感信息泄露",
-   "published": "2026-12-08T16:17:56.760",
-   "cvss": 8.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": "ivanti",
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 2026.3.1.3 或对应2026年11月补丁",
-   "repro_worthy": "一般",
-   "repro_note": "认证后功能接口参数注入，需有效账号与可控查询参数",
-   "impact_scope": "IT服务管理后台，内网核心业务系统",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126126",
-   "description": "SQL injection in Ivanti IT Service Management before version 2026.3.1.3, and Ivanti IT Service Management (On-Prem) before version 2025.3 Nov 2026 Security Patch, 2025.4 Nov 2026 Security Patch, 2026.1 Nov 2026 Security Patch, and 2026.2 Nov 2026 Security Patch allows a remote authenticated attacker to execute arbitrary SQL statements."
-  },
-  {
-   "id": "CVE-2026-126127",
-   "tier": "high",
-   "title": "Ivanti ITSM 认证后SQL注入",
-   "title_zh": "Ivanti ITSM 认证后SQL注入",
-   "summary_zh": "已认证远程用户可注入任意SQL语句，读取或篡改数据库数据并造成敏感信息泄露",
-   "published": "2026-12-08T16:17:56.920",
-   "cvss": 8.8,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": "ivanti",
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-ITSM-Multiple-CVEs"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 2026.3.1.3 或对应2026年11月补丁",
-   "repro_worthy": "一般",
-   "repro_note": "认证后功能接口参数注入，需有效账号与可控查询参数",
-   "impact_scope": "IT服务管理后台，内网核心业务系统",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126127",
-   "description": "SQL injection in Ivanti IT Service Management before version 2026.3.1.3, and Ivanti IT Service Management (On-Prem) before version 2025.3 Nov 2026 Security Patch, 2025.4 Nov 2026 Security Patch, 2026.1 Nov 2026 Security Patch, and 2026.2 Nov 2026 Security Patch allows a remote authenticated attacker to execute arbitrary SQL statements."
-  },
-  {
-   "id": "CVE-2026-142393",
-   "tier": "high",
-   "title": "Ivanti vTM 命令注入管理员RCE",
-   "title_zh": "Ivanti vTM 命令注入管理员RCE",
-   "summary_zh": "具备管理员权限的远程攻击者可通过命令注入在设备上执行系统命令，完全控制设备",
-   "published": "2026-12-08T16:17:58.113",
-   "cvss": 7.2,
-   "severity": "HIGH",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": "ivanti",
-   "difficulty": "中(远程·需高权限)",
-   "products": [],
-   "affected": "Ivanti(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Virtual-Traffic-Manager-CVE-2026-141275-CVE-2026-142393"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 22.9R7，收敛管理员账号与访问来源",
-   "repro_worthy": "一般",
-   "repro_note": "需管理员登录后在相关功能参数中注入系统命令",
-   "impact_scope": "应用交付设备，管理员权限滥用风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142393",
-   "description": "OS command injection in Ivanti Virtual Traffic Manager before version 22.9R7 allows a remote authenticated attacker with admin privileges to achieve remote code execution."
-  },
-  {
-   "id": "CVE-2026-126260",
-   "tier": "critical",
-   "title": "FortiManager OFTP SSRF",
-   "title_zh": "FortiManager OFTP SSRF",
-   "summary_zh": "可达OFTP端口的攻击者发送构造报文触发SSRF，由设备代发服务端请求探测内网",
-   "published": "2026-12-08T15:17:44.220",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SSRF"
-   ],
-   "vuln_class": null,
-   "fame_term": "fortinet",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-274"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级 FortiManager/FortiAnalyzer 修复版本，限制OFTP端口",
-   "repro_worthy": "一般",
-   "repro_note": "向OFTP端口发送构造报文，前置条件为网络可达该端口",
-   "impact_scope": "安全管理平台，多为内网部署，横向跳板",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126260",
-   "description": "A server-side request forgery (ssrf) vulnerability in Fortinet FortiAnalyzer 8.0.0, FortiAnalyzer 7.6.0 through 7.6.7, FortiAnalyzer 7.4.0 through 7.4.11, FortiManager 8.0.0, FortiManager 7.6.0 through 7.6.7, FortiManager 7.4.0 through 7.4.11 may allow an attacker that can reach the oftp port to execute requests server side via crafted OFTP packets."
-  },
-  {
-   "id": "CVE-2026-146765",
-   "tier": "critical",
-   "title": "Flock Safety 平台命令注入",
-   "title_zh": "Flock Safety 平台命令注入",
-   "summary_zh": "具备数据保全申请权限的认证用户可注入系统命令，触达车牌与法务数据导出能力",
-   "published": "2026-12-08T16:18:00.403",
+   "title": "Edimax BR-6478AC 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-08T22:19:36.697",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入(RCE)"
+    "内存破坏",
+    "栈溢出"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": null,
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -343,57 +46,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.flocksafety.com/legal/security-advisories"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "确认厂商已修复，客户侧收紧数据保全申请权限",
-   "repro_worthy": "一般",
-   "repro_note": "需平台账号及数据保全申请权限，仅SaaS环境可测",
-   "impact_scope": "SaaS托管平台，涉车牌与法务敏感数据",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146765",
-   "description": "OS command injection in data-preservation requests in the Flock Safety Platform, Flock's hosted platform, prior to 2026-11-03, allowed an authenticated user permitted to submit data-preservation requests to run operating system commands on Flock backend infrastructure that had access to license plate reader and legal-request data exports across agencies. Flock remediated the issue in the hosted service on 2026-11-03; no customer action is required."
-  },
-  {
-   "id": "CVE-2026-24224",
-   "tier": "critical",
-   "title": "CUDA-Quantum 命令注入RCE",
-   "title_zh": "CUDA-Quantum 命令注入RCE",
-   "summary_zh": "攻击者可利用构造输入触发操作系统命令注入，导致代码执行、提权及数据篡改",
-   "published": "2026-12-08T14:19:15.107",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-829"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/NVIDIA/product-security/tree/main/2026/5934"
+     "url": "https://vuldb.com/cve/CVE-2026-147358"
     },
     {
      "label": "参考",
-     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24224"
+     "url": "https://vuldb.com/submit/1096792"
     },
     {
      "label": "参考",
-     "url": "https://www.cve.org/CVERecord?id=CVE-2026-24224"
+     "url": "https://vuldb.com/vuln/452094"
     }
    ],
    "poc": [],
@@ -404,71 +65,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至 NVIDIA 公告修复版本，限制不可信输入",
-   "repro_worthy": "一般",
-   "repro_note": "通过库接口传入恶意参数触发命令执行，需集成调用环境",
-   "impact_scope": "GPU量子计算开发库，科研仿真环境",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-24224",
-   "description": "NVIDIA CUDA-Quantum contains a vulnerability where an attacker could cause an OS command injection. A successful exploit of this vulnerability might lead to code execution, escalation of privileges, information disclosure, data tampering, or denial of service."
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147358",
+   "description": "A security vulnerability has been detected in Edimax BR-6478AC 1.23. This issue affects the function formiNICbasic of the file /goform/formiNICbasic of the component POST Request Handler. The manipulation of the argument pskValue leads to stack-based buffer overflow. The attack may be initiated remotely."
   },
   {
-   "id": "CVE-2026-121879",
+   "id": "CVE-2026-147359",
    "tier": "critical",
-   "title": "SICAM FCM 配置器路径遍历RCE",
-   "title_zh": "SICAM FCM 配置器路径遍历RCE",
-   "summary_zh": "攻击者利用路径遍历覆盖本地文件，可写入恶意内容并以应用权限执行任意代码",
-   "published": "2026-12-08T13:18:59.243",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "路径遍历"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://cert-portal.siemens.com/productcert/html/ssa-924499.html"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "厂商暂无修复版本，隔离主机并关注安全公告",
-   "repro_worthy": "一般",
-   "repro_note": "本地构造含 ../ 的路径参数覆盖文件，需本机访问",
-   "impact_scope": "工业配置工具，本地部署于工程师站",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-121879",
-   "description": "A vulnerability has been identified in SICAM FCM Configurator (All versions). Directory Path Traversal that allows an attacker to overwrite local files, which subsequently can lead to arbitrary code execution."
-  },
-  {
-   "id": "CVE-2026-76112",
-   "tier": "critical",
-   "title": "Dell ObjectScale 认证缺陷",
-   "title_zh": "Dell ObjectScale 认证缺陷",
-   "summary_zh": "远程未授权攻击者可利用错误的认证校验绕过访问控制，直接读写存储平台资源",
-   "published": "2026-12-08T16:18:15.137",
+   "title": "Edimax BR-6208AC 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-08T22:19:36.953",
    "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "授权错误"
+    "内存破坏",
+    "栈溢出"
    ],
-   "vuln_class": "未授权访问",
+   "vuln_class": null,
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -477,91 +97,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.dell.com/support/kbdoc/en-us/000515771/dsa-2026-448-security-update-for-dell-container-storage-modules-multiple-vulnerabilities"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 ObjectScale 4.4.0.2 及以上版本",
-   "repro_worthy": "一般",
-   "repro_note": "未授权访问对象存储管理/数据接口，绕过认证校验",
-   "impact_scope": "对象存储平台，内网核心数据面",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76112",
-   "description": "Dell ObjectScale, versions prior to ObjectScale 4.4.0.2, contains an Improper Authentication vulnerability. An unauthenticated attacker with remote access could potentially exploit this vulnerability, leading to Unauthorized access."
-  },
-  {
-   "id": "CVE-2026-137830",
-   "tier": "critical",
-   "title": "HEOS 固件更新未授权上传",
-   "title_zh": "HEOS 固件更新未授权上传",
-   "summary_zh": "可访问设备的网络攻击者无需任何凭据即可上传固件包，篡改并控制该音频设备",
-   "published": "2026-12-08T12:18:55.500",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
+     "url": "https://vuldb.com/cve/CVE-2026-147359"
+    },
     {
      "label": "参考",
-     "url": "https://www.certvde.com/en/advisories/VDE-2026-194/"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 AIOS-6 3.139.175，设备隔离至受限网络",
-   "repro_worthy": "一般",
-   "repro_note": "未授权访问固件升级接口直接上传固件包，无需配对",
-   "impact_scope": "智能音频终端，家用/商用局域网暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-137830",
-   "description": "HEOS (AIOS-6) firmware before 3.139.175 exposes a firmware update interface that does not require authentication. An unauthenticated attacker with network access to the device can upload a firmware package without any password, PIN, pairing step or other credential."
-  },
-  {
-   "id": "CVE-2026-143944",
-   "tier": "critical",
-   "title": "HEOS 未授权 签名校验错误",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-08T12:18:57.673",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "签名校验错误"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
+     "url": "https://vuldb.com/submit/1096797"
+    },
     {
      "label": "参考",
-     "url": "https://www.certvde.com/en/advisories/VDE-2026-194/"
+     "url": "https://vuldb.com/vuln/452095"
     }
    ],
    "poc": [],
@@ -576,42 +120,43 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143944",
-   "description": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device can install a modified firmware package and execute arbitrary code as root, persistently."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147359",
+   "description": "A vulnerability was detected in Edimax BR-6208AC 1.03/1.32. Impacted is the function formDNSProxyrules of the file /goform/formDNSProxyrules of the component POST Request Handler. The manipulation of the argument deleteSelProxyrules results in stack-based buffer overflow. The attack may be launched remotely."
   },
   {
-   "id": "CVE-2026-147374",
+   "id": "CVE-2026-147360",
    "tier": "critical",
-   "title": "未授权 越界写入",
+   "title": "Edimax BR-6208AC 内存破坏",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-08T15:18:02.877",
-   "cvss": 9.8,
+   "published": "2026-12-08T22:19:37.217",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "越界写入"
+    "内存破坏",
+    "栈溢出"
    ],
    "vuln_class": null,
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/fujita/tgt"
+     "url": "https://vuldb.com/cve/CVE-2026-147360"
     },
     {
      "label": "参考",
-     "url": "https://github.com/fujita/tgt/blob/v1.0.99/usr/iscsi/iscsid.c#L2185-L2195"
+     "url": "https://vuldb.com/submit/1096799"
     },
     {
      "label": "参考",
-     "url": "https://github.com/fujita/tgt/commit/0aaf045cfabdfaa056b924bf3b459ec76095f3e3"
+     "url": "https://vuldb.com/vuln/452106"
     }
    ],
    "poc": [],
@@ -626,129 +171,70 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147374",
-   "description": "tgt through 1.0.99 contains a heap buffer overflow in iscsi_rx_handler()/do_recv() in usr/iscsi/iscsid.c that allows logged-in initiators to overwrite heap memory. Attackers can send Logout, Task Management, or zero-length SCSI Command PDUs with oversized data segments to crash tgtd, alter served disk data, or hijack control flow as root."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147360",
+   "description": "A vulnerability has been found in Edimax BR-6208AC 1.03/1.32. Impacted is the function formDNSProxyrules of the file /goform/formDNSProxyrules of the component POST Request Handler. The manipulation of the argument url1 leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been disclosed to the public and may be used."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "grafana/grafana",
-   "sha": "9f00c3a1e1e7fc88821e6abfee156f829801a752",
-   "url": "https://github.com/grafana/grafana/commit/9f00c3a1e1e7fc88821e6abfee156f829801a752",
-   "title": "Release: update changelog for main (#139887)",
-   "date": "2026-12-08T16:00:31",
+   "repo": "golang/go",
+   "sha": "ed9e6c5c5656703a5bd13b4a2aa3ca0b1fe56ba5",
+   "url": "https://github.com/golang/go/commit/ed9e6c5c5656703a5bd13b4a2aa3ca0b1fe56ba5",
+   "title": "all: update to x/net v0.64.0",
+   "date": "2026-12-08T23:25:48",
+   "score": 5,
+   "matched": [
+    "CVE",
+    "安全修复"
+   ],
+   "cve": "CVE-2026-97044"
+  },
+  {
+   "repo": "golang/go",
+   "sha": "04ddda32fcbe30d5018f68b0f0b495ec733904b9",
+   "url": "https://github.com/golang/go/commit/04ddda32fcbe30d5018f68b0f0b495ec733904b9",
+   "title": "encoding/json: avoid repeated error allocation with legacy error semantics",
+   "date": "2026-12-08T17:51:20",
    "score": 3,
    "matched": [
     "CVE"
    ],
-   "cve": "CVE-2026-88965"
+   "cve": "CVE-2026-97050"
   },
   {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "18a6a58cc313146b738307a029e1b2552107967c",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/18a6a58cc313146b738307a029e1b2552107967c",
-   "title": "avfilter/avf_showspectrum: fix out-of-bounds read in separate mode",
-   "date": "2026-12-08T16:57:31",
-   "score": 2,
+   "repo": "golang/go",
+   "sha": "10c082b25e6ce547d6402c4eecd3c672a001223c",
+   "url": "https://github.com/golang/go/commit/10c082b25e6ce547d6402c4eecd3c672a001223c",
+   "title": "mime/multipart: don't pin a large content-disposition header",
+   "date": "2026-12-08T17:51:13",
+   "score": 3,
    "matched": [
-    "越界读写"
+    "CVE"
    ],
-   "cve": null
+   "cve": "CVE-2026-97049"
   },
   {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "025cb1f7851147cc5b859b4d6300b47395c366a5",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/025cb1f7851147cc5b859b4d6300b47395c366a5",
-   "title": "avfilter/avf_showspectrum: fix out-of-bounds read in unwrap()",
-   "date": "2026-12-08T16:56:44",
-   "score": 2,
+   "repo": "golang/go",
+   "sha": "cc2ba941aa17dad1bd0d1b4ed06f72e2716b9f1c",
+   "url": "https://github.com/golang/go/commit/cc2ba941aa17dad1bd0d1b4ed06f72e2716b9f1c",
+   "title": "all: avoid excessive allocations in MIME media type decoding",
+   "date": "2026-12-08T17:51:05",
+   "score": 3,
    "matched": [
-    "越界读写"
+    "CVE"
    ],
-   "cve": null
+   "cve": "CVE-2026-97048"
   },
   {
-   "repo": "postgres/postgres",
-   "sha": "36b0c95ba965735cfbbf0fda06bce36c4be3dff4",
-   "url": "https://github.com/postgres/postgres/commit/36b0c95ba965735cfbbf0fda06bce36c4be3dff4",
-   "title": "Fix BRIN minmax-multi losing concurrently inserted values",
-   "date": "2026-12-08T15:14:18",
+   "repo": "python/cpython",
+   "sha": "31171cb807b58e320f2ca4d3eb6c93928c2255a3",
+   "url": "https://github.com/python/cpython/commit/31171cb807b58e320f2ca4d3eb6c93928c2255a3",
+   "title": "gh-163129: Size new generators from the frame's code object (#163130)",
+   "date": "2026-12-08T22:07:17",
    "score": 2,
    "matched": [
-    "反序列化"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "e6289517ea2f2fa2c996db6e85dd4e74ed4b7cb8",
-   "url": "https://github.com/sqlite/sqlite/commit/e6289517ea2f2fa2c996db6e85dd4e74ed4b7cb8",
-   "title": "Avoid an OOB read that could be triggered by a corrupt schema containing a collision on an \"sqlite_autoindex_*\" index na",
-   "date": "2026-12-08T14:43:44",
-   "score": 2,
-   "matched": [
-    "越界读写"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "cf19828bc9c0ba311370641b62c1acce12fbe1d3",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/cf19828bc9c0ba311370641b62c1acce12fbe1d3",
-   "title": "avfilter/vf_stereo3d: clear all chroma rows of the HDMI blanking",
-   "date": "2026-12-08T14:43:10",
-   "score": 2,
-   "matched": [
-    "安全修复"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "ab4299f2500192403ace778b7e03c3d479acd19c",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/ab4299f2500192403ace778b7e03c3d479acd19c",
-   "title": "avfilter/vf_stereo3d: require an even chroma width for side by side and interleaved columns input",
-   "date": "2026-12-08T14:43:10",
-   "score": 2,
-   "matched": [
-    "安全修复"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "elastic/elasticsearch",
-   "sha": "517f90ec4a87d0e3d8e0590884f2531f498f319b",
-   "url": "https://github.com/elastic/elasticsearch/commit/517f90ec4a87d0e3d8e0590884f2531f498f319b",
-   "title": "Update pnpm to v12.26.0 (#169237)",
-   "date": "2026-12-08T14:41:14",
-   "score": 2,
-   "matched": [
-    "安全修复"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "b417e46f5fe2a93c61ab7dcd52e08af8353b558a",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/b417e46f5fe2a93c61ab7dcd52e08af8353b558a",
-   "title": "avfilter/vf_removelogo: do not free an uninitialized pointer when the mask conversion fails",
-   "date": "2026-12-08T14:41:08",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "curl/curl",
-   "sha": "247091fdf1c253e17d6e35fef513adab4a786ce3",
-   "url": "https://github.com/curl/curl/commit/247091fdf1c253e17d6e35fef513adab4a786ce3",
-   "title": "VULN-DISCLOSURE-POLICY: more things that are not vulnerabilities",
-   "date": "2026-12-08T14:23:54",
-   "score": 2,
-   "matched": [
-    "漏洞相关"
+    "缓冲区溢出"
    ],
    "cve": null
   }
