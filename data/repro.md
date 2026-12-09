@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-09 07:55 UTC · 共 **266** 条(强烈推荐 61 / 值得 205)
+**更新**: 2026-12-09 19:10 UTC · 共 **268** 条(强烈推荐 63 / 值得 205)
 
 ---
 
@@ -29,6 +29,15 @@ PoC: [jburgess-r7/CVE-2026-97229-PoC 63★(有源码)](https://github.com/jburge
 影响: proftpd proftpd
 PoC: [t0kx/exploit-CVE-2015-3306 152★(有源码)](https://github.com/t0kx/exploit-CVE-2015-3306) · [nootropics/propane 2★(有源码)](https://github.com/nootropics/propane) · [NVD exploit 引用](https://www.exploit-db.com/exploits/36803/)
 参考: [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157053.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157054.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157581.html)
+
+### BIG-IP APM VDI未授权RCE
+[CVE-2026-145717](https://nvd.nist.gov/vuln/detail/CVE-2026-145717) | P0 立即处置 | 开发库/依赖 | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-09
+🔥 KEV 在野利用,限期 2026-12-12
+未授权远程攻击者可向已配置VDI profile的BIG-IP APM发送构造请求，令TMM执行攻击者代码并控制设备。
+复现: 强烈推荐 — 入口为APM虚拟服务器未授权请求，前置需已配置VDI profile · 影响面: 边界VPN接入网关，常暴露公网
+处置: 升级至F5公告修复版本；暂无法升级时移除APM VDI配置
+影响: F5(产品与版本待 NVD/厂商补充)
+参考: [参考](https://my.f5.com/manage/s/article/K000163963)
 
 ### MiCollab AWV未认证命令注入
 [CVE-2026-133323](https://nvd.nist.gov/vuln/detail/CVE-2026-133323) | P0 立即处置 | CVSS 9.8 | EPSS 2.5% | 披露 2026-11-19 | 入库 2026-11-25
@@ -213,6 +222,13 @@ PoC: [HackSpeak/CVE-2026-67279 5★(有源码)](https://github.com/HackSpeak/CVE
 影响: strapi strapi >=3.2.1 <4.8.0
 PoC: [Saboor-Hakimi/CVE-2023-22894 13★(有源码)](https://github.com/Saboor-Hakimi/CVE-2023-22894) · [maxntv/CVE-2023-22894-PoC 0★(有源码)](https://github.com/maxntv/CVE-2023-22894-PoC) · [NVD exploit 引用](https://www.ghostccamm.com/blog/multi_strapi_vulns/)
 参考: [参考](https://github.com/strapi/strapi/releases) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-22894)
+
+### Cisco 邮件网关SMTP头注入RCE
+[CVE-2026-131530](https://nvd.nist.gov/vuln/detail/CVE-2026-131530) | P0 立即处置 | 网络设备 | 入库 2026-12-09
+🔥 KEV 在野利用,限期 2026-12-12
+未授权攻击者向邮件网关投递构造邮件，在SMTP头注入代码触发反垃圾引擎求值，以root执行系统命令。
+复现: 强烈推荐 — 直接投递含恶意SMTP头的邮件即可，无需认证 · 影响面: 边界邮件安全网关，公网可达
+处置: 升级AsyncOS至厂商修复版本；临时关闭反垃圾引擎头解析缓解
 
 ### ColdFusion XXE可致远程代码执行
 [CVE-2026-130526](https://nvd.nist.gov/vuln/detail/CVE-2026-130526) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-08 | 入库 2026-12-09
@@ -549,6 +565,16 @@ PoC: [abraxas/CVE-2026-5430 1★(有源码)](https://github.com/abraxas/CVE-2026
 处置: 升级至5.2.3.18或6.1.3.10以上，并限制VCO管理接口公网暴露
 影响: arista velocloud_orchestrator >=5.2.0 <5.2.3.18; arista velocloud_orchestrator >=6.1.0 <6.1.3.10
 参考: [厂商通告](https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-114625)
+
+### .NET Framework 代码注入RCE
+[CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) | P0 立即处置 | CVSS 9.8 | EPSS 9.2% | 披露 2026-12-08 | 入库 2026-12-09
+🔥 KEV 在野利用,限期 2026-12-12 | PoC 源码可用
+未授权攻击者可通过网络触发.NET Framework代码求值缺陷，在承载应用进程中执行任意代码。
+复现: 值得 — 入口依赖具体承载应用与调用点，需先核对受影响版本 · 影响面: 海量Windows应用运行时，影响面广
+处置: 尽快安装微软最新月度安全更新修复.NET Framework
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+PoC: [Exploit-Index 0x0asif/CVE-2026-142748(未验证)(有源码)](https://github.com/0x0asif/CVE-2026-142748) · [Exploit-Index Scorp10N/iis-fortigate-ips-signatures(未验证)(有源码)](https://github.com/Scorp10N/iis-fortigate-ips-signatures) · [Exploit-Index dinosn/CVE-2026-142748(未验证)](https://github.com/dinosn/CVE-2026-142748)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748) · [参考](https://nemesiis.org) · [参考](https://www.aikido.dev/blog/nemesiis)
 
 ### Rejetto HFS 弱随机数密钥伪造
 [CVE-2026-61500](https://nvd.nist.gov/vuln/detail/CVE-2026-61500) | P0 立即处置 | CVSS 9.8 | EPSS 2.3% | 披露 2026-07-13 | 入库 2026-12-01
@@ -1170,15 +1196,6 @@ PoC: [foxcornlab/fortinet-scanner 0★(有源码)](https://github.com/foxcornlab
 处置: 升级至微软修复版本；限制SSH服务暴露面并监控异常连接。
 影响: Microsoft(产品与版本待 NVD/厂商补充)
 参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125570)
-
-### .NET Framework代码注入RCE
-[CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
-nuclei 模板
-未授权攻击者经网络利用.NET Framework代码生成缺陷，在目标上下文执行代码。
-复现: 值得 — 入口为使用受影响.NET Framework的网络服务，发送恶意请求。 · 影响面: .NET应用广泛，内网服务风险
-处置: 升级.NET Framework至修复版本；限制受影响服务网络暴露。
-影响: Microsoft(产品与版本待 NVD/厂商补充)
-参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748)
 
 ### AVideo未授权排序参数SQL注入
 [CVE-2026-145040](https://nvd.nist.gov/vuln/detail/CVE-2026-145040) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-04 | 入库 2026-12-05

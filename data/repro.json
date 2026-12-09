@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-09T07:55:18+00:00",
- "count": 266,
- "count_recommended": 61,
+ "updated_at": "2026-12-09T19:10:25+00:00",
+ "count": 268,
+ "count_recommended": 63,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -114,6 +114,42 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-145717",
+   "title": "BIG-IP APM VDI未授权RCE",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口为APM虚拟服务器未授权请求，前置需已配置VDI profile",
+   "impact_scope": "边界VPN接入网关，常暴露公网",
+   "action_zh": "升级至F5公告修复版本；暂无法升级时移除APM VDI配置",
+   "summary_zh": "未授权远程攻击者可向已配置VDI profile的BIG-IP APM发送构造请求，令TMM执行攻击者代码并控制设备。",
+   "category": "开发库/依赖",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-12",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "F5(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://my.f5.com/manage/s/article/K000163963"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
    "change_note": null
   },
   {
@@ -1049,6 +1085,37 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-22894",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-131530",
+   "title": "Cisco 邮件网关SMTP头注入RCE",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "直接投递含恶意SMTP头的邮件即可，无需认证",
+   "impact_scope": "边界邮件安全网关，公网可达",
+   "action_zh": "升级AsyncOS至厂商修复版本；临时关闭反垃圾引擎头解析缓解",
+   "summary_zh": "未授权攻击者向邮件网关投递构造邮件，在SMTP头注入代码触发反垃圾引擎求值，以root执行系统命令。",
+   "category": "网络设备",
+   "cvss": null,
+   "epss": null,
+   "difficulty": null,
+   "kev": true,
+   "kev_due": "2026-12-12",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
    "change_note": null
   },
   {
@@ -2671,6 +2738,63 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-114625",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-142748",
+   "title": ".NET Framework 代码注入RCE",
+   "first_seen": "2026-12-09",
+   "last_seen": "2026-12-09",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-08",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "入口依赖具体承载应用与调用点，需先核对受影响版本",
+   "impact_scope": "海量Windows应用运行时，影响面广",
+   "action_zh": "尽快安装微软最新月度安全更新修复.NET Framework",
+   "summary_zh": "未授权攻击者可通过网络触发.NET Framework代码求值缺陷，在承载应用进程中执行任意代码。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": 0.09176,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-12",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/0x0asif/CVE-2026-142748",
+     "label": "Exploit-Index 0x0asif/CVE-2026-142748(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/Scorp10N/iis-fortigate-ips-signatures",
+     "label": "Exploit-Index Scorp10N/iis-fortigate-ips-signatures(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/dinosn/CVE-2026-142748",
+     "label": "Exploit-Index dinosn/CVE-2026-142748(未验证)"
+    }
+   ],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
+    {
+     "label": "参考",
+     "url": "https://nemesiis.org"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.aikido.dev/blog/nemesiis"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
    "change_note": null
   },
   {
@@ -6104,42 +6228,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125570",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-142748",
-   "title": ".NET Framework代码注入RCE",
-   "first_seen": "2026-12-09",
-   "last_seen": "2026-12-09",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-08",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": "入口为使用受影响.NET Framework的网络服务，发送恶意请求。",
-   "impact_scope": ".NET应用广泛，内网服务风险",
-   "action_zh": "升级.NET Framework至修复版本；限制受影响服务网络暴露。",
-   "summary_zh": "未授权攻击者经网络利用.NET Framework代码生成缺陷，在目标上下文执行代码。",
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": true,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
    "change_note": null
   },
   {
