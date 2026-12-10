@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-10T09:49:10+00:00",
- "count": 268,
- "count_recommended": 63,
+ "updated_at": "2026-12-10T11:33:13+00:00",
+ "count": 272,
+ "count_recommended": 67,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -1440,6 +1440,83 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-142383",
+   "title": "FortiWeb未授权绕过认证",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口：FortiWeb管理HTTP请求；前置：未认证；关键：路径遍历与认证绕过参数",
+   "impact_scope": "FortiWeb边界WAF，公网暴露",
+   "action_zh": "升级FortiWeb至修复版；限制管理接口暴露并监控异常",
+   "summary_zh": "远程未认证攻击者可路径遍历绕过认证，以管理员身份执行任意请求。",
+   "category": "边界设备/VPN",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/#7607"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-147577",
+   "title": "Forti管理设备未授权命令执行",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口：FortiAnalyzer/FortiManager HTTP(S)；前置：未认证；关键：认证绕过请求",
+   "impact_scope": "FortiAnalyzer/FortiManager管理面",
+   "action_zh": "升级FortiAnalyzer/FortiManager至修复版；限制管理接口",
+   "summary_zh": "未认证攻击者经构造HTTP/HTTPS请求绕过认证，在FortiAnalyzer/FortiManager执行代码。",
+   "category": "边界设备/VPN",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "readme",
+   "poc": [
+    {
+     "url": "https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste",
+     "label": "ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)"
+    }
+   ],
+   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/#9222"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-118158",
    "title": "Exchange未认证UAF可远程执行代码",
    "first_seen": "2026-12-09",
@@ -2425,6 +2502,78 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129289",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-149136",
+   "title": "Forti管理设备Oftp认证绕过",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口：oftp端口；前置：未认证；关键：构造oftp认证请求",
+   "impact_scope": "Forti管理设备 oftp 端口",
+   "action_zh": "升级FortiAnalyzer/FortiManager；限制oftp端口访问",
+   "summary_zh": "未认证攻击者经构造oftp请求认证到FortiAnalyzer/FortiManager的oftp端口。",
+   "category": "边界设备/VPN",
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/#7577"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149136",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-149138",
+   "title": "FortiAuth弱密码恢复绕过",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-10",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "入口：忘记密码/恢复流程；前置：未认证；关键：恢复令牌与账户标识",
+   "impact_scope": "FortiAuthenticator身份认证",
+   "action_zh": "升级FortiAuthenticator；收紧密码恢复流程与验证",
+   "summary_zh": "未认证攻击者利用弱密码恢复机制接管FortiAuthenticator用户账户。",
+   "category": "边界设备/VPN",
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/#8531"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149138",
    "change_note": null
   },
   {

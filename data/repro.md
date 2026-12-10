@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-10 09:49 UTC · 共 **268** 条(强烈推荐 63 / 值得 205)
+**更新**: 2026-12-10 11:33 UTC · 共 **272** 条(强烈推荐 67 / 值得 205)
 
 ---
 
@@ -292,6 +292,24 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
 
+### FortiWeb未授权绕过认证
+[CVE-2026-142383](https://nvd.nist.gov/vuln/detail/CVE-2026-142383) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-10
+远程未认证攻击者可路径遍历绕过认证，以管理员身份执行任意请求。
+复现: 强烈推荐 — 入口：FortiWeb管理HTTP请求；前置：未认证；关键：路径遍历与认证绕过参数 · 影响面: FortiWeb边界WAF，公网暴露
+处置: 升级FortiWeb至修复版；限制管理接口暴露并监控异常
+影响: Fortinet(产品与版本待 NVD/厂商补充)
+参考: [参考](https://fortiguard.fortinet.com/psirt/#7607)
+
+### Forti管理设备未授权命令执行
+[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-10
+有PoC
+未认证攻击者经构造HTTP/HTTPS请求绕过认证，在FortiAnalyzer/FortiManager执行代码。
+复现: 强烈推荐 — 入口：FortiAnalyzer/FortiManager HTTP(S)；前置：未认证；关键：认证绕过请求 · 影响面: FortiAnalyzer/FortiManager管理面
+处置: 升级FortiAnalyzer/FortiManager至修复版；限制管理接口
+影响: Fortinet(产品与版本待 NVD/厂商补充)
+PoC: [ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)](https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste)
+参考: [参考](https://fortiguard.fortinet.com/psirt/#9222)
+
 ### Exchange未认证UAF可远程执行代码
 [CVE-2026-118158](https://nvd.nist.gov/vuln/detail/CVE-2026-118158) | P0 立即处置 | 邮件系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
 未授权攻击者经网络触发释放后重用,可在Exchange服务器上执行任意代码,无需凭据
@@ -497,6 +515,22 @@ PoC 源码可用
 处置: 关注PHP-FPM修复版本并升级；临时限制未读请求体的multipart转发
 PoC: [HOSTED-POWER/php_uploadprogress_guard 180★(有源码)](https://github.com/HOSTED-POWER/php_uploadprogress_guard)
 参考: [参考](https://github.com/php/php-src/security/advisories/GHSA-qc49-hpvq-g2w6) · [参考](https://bugzilla.suse.com/show_bug.cgi?id=1290687) · [参考](https://github.com/anonaddy/docker/issues/465)
+
+### Forti管理设备Oftp认证绕过
+[CVE-2026-149136](https://nvd.nist.gov/vuln/detail/CVE-2026-149136) | P0 立即处置 | 边界设备/VPN | CVSS 9.1 | 披露 2026-12-09 | 入库 2026-12-10
+未认证攻击者经构造oftp请求认证到FortiAnalyzer/FortiManager的oftp端口。
+复现: 强烈推荐 — 入口：oftp端口；前置：未认证；关键：构造oftp认证请求 · 影响面: Forti管理设备 oftp 端口
+处置: 升级FortiAnalyzer/FortiManager；限制oftp端口访问
+影响: Fortinet(产品与版本待 NVD/厂商补充)
+参考: [参考](https://fortiguard.fortinet.com/psirt/#7577)
+
+### FortiAuth弱密码恢复绕过
+[CVE-2026-149138](https://nvd.nist.gov/vuln/detail/CVE-2026-149138) | P0 立即处置 | 边界设备/VPN | CVSS 9.1 | 披露 2026-12-09 | 入库 2026-12-10
+未认证攻击者利用弱密码恢复机制接管FortiAuthenticator用户账户。
+复现: 强烈推荐 — 入口：忘记密码/恢复流程；前置：未认证；关键：恢复令牌与账户标识 · 影响面: FortiAuthenticator身份认证
+处置: 升级FortiAuthenticator；收紧密码恢复流程与验证
+影响: Fortinet(产品与版本待 NVD/厂商补充)
+参考: [参考](https://fortiguard.fortinet.com/psirt/#8531)
 
 ### Shibboleth SAML签名绕过
 [CVE-2026-145755](https://nvd.nist.gov/vuln/detail/CVE-2026-145755) | P1 重点关注 | 操作系统 | CVSS 9.1 | EPSS 0.4% | 披露 2026-12-06 | 入库 2026-12-07
