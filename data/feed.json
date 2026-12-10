@@ -1,156 +1,78 @@
 {
  "version": 3,
- "generated_at": "2026-12-09T19:10:25+00:00",
+ "generated_at": "2026-12-10T09:49:10+00:00",
  "lookback_hours": 5,
- "count": 9,
+ "count": 4,
  "stats": {
-  "total": 9,
+  "total": 4,
   "by_tier": {
-   "critical": 9
+   "critical": 4
   },
   "by_urgency": {
-   "P1 重点关注": 5,
-   "P0 立即处置": 4
+   "P0 立即处置": 3,
+   "P1 重点关注": 1
   },
   "by_category": {
-   "未知": 6,
-   "开发库/依赖": 1,
-   "网络设备": 1,
-   "Web框架": 1
+   "操作系统": 2,
+   "Web框架": 1,
+   "未知": 1
   },
-  "kev": 4,
+  "kev": 3,
   "with_poc": 1,
   "with_poc_source": 1,
-  "repro_recommended": 2
+  "repro_recommended": 0
  },
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-145717",
+   "id": "CVE-2026-52910",
    "tier": "critical",
-   "title": "BIG-IP APM VDI未授权RCE",
-   "title_zh": "BIG-IP APM VDI未授权RCE",
-   "summary_zh": "未授权远程攻击者可向已配置VDI profile的BIG-IP APM发送构造请求，令TMM执行攻击者代码并控制设备。",
-   "published": "2026-12-09T15:56:16.117",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
+   "title": "Linux内核BPF越界读取",
+   "title_zh": "Linux内核BPF越界读取",
+   "summary_zh": "本地攻击者可利用BPF reuseport释放时序触发越界读取，致内核信息泄露或崩溃",
+   "published": "2026-06-19T15:16:35.487",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": 0.00157,
+   "epss_percentile": 0.04979,
    "cwe_labels": [
-    "代码注入(RCE)"
+    "越界读取"
    ],
-   "vuln_class": "RCE",
-   "fame_term": "big-ip",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "F5(产品与版本待 NVD/厂商补充)",
+   "vuln_class": null,
+   "fame_term": "linux kernel",
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [
+    "linux linux_kernel"
+   ],
+   "affected": "linux linux_kernel >=4.5 <5.10.259; linux linux_kernel >=5.11 <5.15.210",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://my.f5.com/manage/s/article/K000163963"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-12",
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": "升级至F5公告修复版本；暂无法升级时移除APM VDI配置",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "入口为APM虚拟服务器未授权请求，前置需已配置VDI profile",
-   "impact_scope": "边界VPN接入网关，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
-   "description": "When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). Impact: An unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only. Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
-  },
-  {
-   "id": "CVE-2026-131530",
-   "tier": "critical",
-   "title": "Cisco 邮件网关SMTP头注入RCE",
-   "title_zh": "Cisco 邮件网关SMTP头注入RCE",
-   "summary_zh": "未授权攻击者向邮件网关投递构造邮件，在SMTP头注入代码触发反垃圾引擎求值，以root执行系统命令。",
-   "published": "",
-   "cvss": null,
-   "severity": null,
-   "vector": null,
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "代码注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": "cisco",
-   "difficulty": null,
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-12",
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": "升级AsyncOS至厂商修复版本；临时关闭反垃圾引擎头解析缓解",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "直接投递含恶意SMTP头的邮件即可，无需认证",
-   "impact_scope": "边界邮件安全网关，公网可达",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
-   "description": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system."
-  },
-  {
-   "id": "CVE-2026-142748",
-   "tier": "critical",
-   "title": ".NET Framework 代码注入RCE",
-   "title_zh": ".NET Framework 代码注入RCE",
-   "summary_zh": "未授权攻击者可通过网络触发.NET Framework代码求值缺陷，在承载应用进程中执行任意代码。",
-   "published": "2026-12-08T18:23:30.160",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": 0.09176,
-   "epss_percentile": 0.95507,
-   "cwe_labels": [
-    "代码注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+     "url": "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb"
     },
     {
      "label": "参考",
-     "url": "https://nemesiis.org"
+     "url": "https://git.kernel.org/stable/c/18fc650ccd7fe3376eca89203668cfb8268f60df"
     },
     {
      "label": "参考",
-     "url": "https://www.aikido.dev/blog/nemesiis"
+     "url": "https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e"
     }
    ],
    "poc": [
     {
-     "url": "https://github.com/0x0asif/CVE-2026-142748",
-     "label": "Exploit-Index 0x0asif/CVE-2026-142748(未验证)(有源码)"
+     "url": "https://github.com/Dere3046/ScreenOff",
+     "label": "Exploit-Index Dere3046/ScreenOff(未验证)(有源码)"
     },
     {
-     "url": "https://github.com/Scorp10N/iis-fortigate-ips-signatures",
-     "label": "Exploit-Index Scorp10N/iis-fortigate-ips-signatures(未验证)(有源码)"
+     "url": "https://github.com/Markakd/Container_escape",
+     "label": "Exploit-Index Markakd/Container_escape(未验证)(有源码)"
     },
     {
-     "url": "https://github.com/dinosn/CVE-2026-142748",
-     "label": "Exploit-Index dinosn/CVE-2026-142748(未验证)"
+     "url": "https://github.com/yolkfull/cve-2026-52910-poc",
+     "label": "Exploit-Index yolkfull/cve-2026-52910-poc(未验证)"
     }
    ],
    "nuclei": false,
@@ -160,19 +82,19 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P0 立即处置",
-   "action_zh": "尽快安装微软最新月度安全更新修复.NET Framework",
-   "repro_worthy": "值得",
-   "repro_note": "入口依赖具体承载应用与调用点，需先核对受影响版本",
-   "impact_scope": "海量Windows应用运行时，影响面广",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
-   "description": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network."
+   "action_zh": "升级至修复内核版本，并限制非特权BPF使用",
+   "repro_worthy": "一般",
+   "repro_note": "本地触发BPF reuseport程序释放路径，需相应内核配置",
+   "impact_scope": "本地内核组件，主机权限与稳定",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+   "description": "In the Linux kernel, the following vulnerability has been resolved: bpf: Free reuseport cBPF prog after RCU grace period."
   },
   {
    "id": "CVE-2026-144435",
    "tier": "critical",
-   "title": "F5 AI Guardrails SSRF",
-   "title_zh": "F5 AI Guardrails SSRF",
-   "summary_zh": "具备AI Guardrails与红队Web界面高级管理权限的攻击者可借服务端请求访问内网HTTP服务，探测横向目标。",
+   "title": "F5 AI Guardrails管理SSRF",
+   "title_zh": "F5 AI Guardrails管理SSRF",
+   "summary_zh": "高权限管理员可通过Web界面发起SSRF，访问本地网络HTTP服务",
    "published": "2026-12-09T15:56:15.900",
    "cvss": 6.5,
    "severity": "MEDIUM",
@@ -185,13 +107,20 @@
    "vuln_class": null,
    "fame_term": "f5",
    "difficulty": "中(远程·需高权限)",
-   "products": [],
-   "affected": "F5(产品与版本待 NVD/厂商补充)",
+   "products": [
+    "f5 ai_guardrails",
+    "f5 ai_red_team"
+   ],
+   "affected": "f5 ai_guardrails >=10.102.0 <10.160.5.1; f5 ai_red_team >=10.102.0 <10.160.5.1",
    "ghsa_url": null,
    "refs": [
     {
-     "label": "参考",
+     "label": "厂商通告",
      "url": "https://my.f5.com/manage/s/article/K000163962"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-144435"
     }
    ],
    "poc": [],
@@ -202,214 +131,83 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P0 立即处置",
-   "action_zh": "升级至F5修复版本；限制管理界面来源并收敛管理员账号",
+   "action_zh": "升级至10.160.5.1或更高，限制管理网访问",
    "repro_worthy": "一般",
-   "repro_note": "需高权限管理员登录Web界面，提交指向内网的URL参数",
-   "impact_scope": "AI运维管理平台，内网横向探测跳板",
+   "repro_note": "需高权限管理账号，通过Guardrails/Red Team界面构造URL",
+   "impact_scope": "内网管理平台，可探测本地服务",
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
    "description": "Description: When the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network. Impact: This vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network."
   },
   {
-   "id": "CVE-2026-135499",
+   "id": "CVE-2026-23871",
    "tier": "critical",
-   "title": "jsonpath-plus 沙箱逃逸执行JS",
-   "title_zh": "jsonpath-plus 沙箱逃逸执行JS",
-   "summary_zh": "能控制JSONPath表达式的攻击者可逃逸默认safe求值沙箱，在宿主Node.js进程执行任意JavaScript。",
-   "published": "2026-12-09T15:18:12.423",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
+   "title": "WhatsApp广告回复SSRF",
+   "title_zh": "WhatsApp广告回复SSRF",
+   "summary_zh": "攻击者构造广告回复消息，诱导用户渲染后使设备请求可控URL并泄露IP",
+   "published": "2026-11-20T17:18:25.933",
+   "cvss": 3.5,
+   "severity": "LOW",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
+   "epss": 0.0048,
+   "epss_percentile": 0.43144,
    "cwe_labels": [
-    "代码注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/JSONPath-Plus/JSONPath/commit/78862510d400384f6310f03a30c7eb91149b7f78"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/JSONPath-Plus/JSONPath/pull/278"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/JSONPath-Plus/JSONPath/releases/tag/v11.0.1"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至11.0.1及以上；禁止对不可信输入求值JSONPath",
-   "repro_worthy": "一般",
-   "repro_note": "入口为应用接收并求值的JSONPath表达式，依赖可控输入",
-   "impact_scope": "Node.js依赖库，波及所有内嵌使用方",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135499",
-   "description": "JSONPath Plus (jsonpath-plus) before 11.0.1 contains a sandbox escape vulnerability in the default safe evaluator that allows attackers who can supply JSONPath expressions to execute arbitrary JavaScript in the embedding Node.js process."
-  },
-  {
-   "id": "CVE-2026-147792",
-   "tier": "critical",
-   "title": "OpenL Studio 匿名对比接口RCE",
-   "title_zh": "OpenL Studio 匿名对比接口RCE",
-   "summary_zh": "未认证攻击者向匿名Excel对比接口上传构造工作簿，即可在服务器上执行任意代码，完全接管业务规则平台。",
-   "published": "2026-12-09T15:18:44.053",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "代码注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://codeant.ai/security-research/cve-2026-147792-openl-studio-excel-compare-rce"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/openl-tablets/openl-tablets/commit/f91329bd25dd6e20768716e79b16060f449d8f6d"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/openl-tablets/openl-tablets/releases/tag/7.0.0"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至7.0.0；无法升级时下线/public/compare/xls",
-   "repro_worthy": "一般",
-   "repro_note": "未授权POST /web/public/compare/xls 上传构造xlsx工作簿",
-   "impact_scope": "业务规则平台，暴露公网即高危",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147792",
-   "description": "OpenL Studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous Excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to POST /web/public/compare/xls."
-  },
-  {
-   "id": "CVE-2026-144060",
-   "tier": "critical",
-   "title": "Save as PDF 插件任意文件上传",
-   "title_zh": "Save as PDF 插件任意文件上传",
-   "summary_zh": "攻击者可向受影响WordPress插件上传危险类型文件（如PHP），进而在站点服务器执行任意代码。",
-   "published": "2026-12-09T15:18:35.990",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "任意文件上传"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/save-as-pdf-by-pdfcrowd/vulnerability/wordpress-save-as-pdf-plugin-5-0-1-arbitrary-file-upload-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至5.0.1；无法升级先停用该插件",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress第三方插件，仅安装站点受影响",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144060",
-   "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Pdfcrowd Dev Team Save as PDF save-as-pdf-by-pdfcrowd allows Using Malicious Files.This issue affects Save as PDF: from n/a before 5.0.1."
-  },
-  {
-   "id": "CVE-2026-144061",
-   "tier": "critical",
-   "title": "Authorizer 权限分配错误致提权",
-   "title_zh": "Authorizer 权限分配错误致提权",
-   "summary_zh": "攻击者利用错误的角色权限分配缺陷绕过校验，将自身提升为高权限账户",
-   "published": "2026-12-09T15:18:36.207",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-266"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/authorizer/vulnerability/wordpress-authorizer-plugin-3-17-3-privilege-escalation-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至 3.17.3 以上版本，并复核角色与权限映射配置",
-   "repro_worthy": "一般",
-   "repro_note": "以低权限账号登录，构造请求触发角色权限错配提权",
-   "impact_scope": "站点权限管理组件，影响整站账户体系",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144061",
-   "description": "Incorrect Privilege Assignment vulnerability in Paul Ryan Authorizer authorizer allows Privilege Escalation.This issue affects Authorizer: from n/a through 3.17.3."
-  },
-  {
-   "id": "CVE-2026-147791",
-   "tier": "critical",
-   "title": "OpenL Studio 未授权 CWE-917",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-09T15:18:43.860",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-917"
+    "SSRF"
    ],
    "vuln_class": null,
    "fame_term": null,
+   "difficulty": "中(远程·需低权限·需用户交互)",
+   "products": [
+    "whatsapp whatsapp",
+    "whatsapp whatsapp_business"
+   ],
+   "affected": "whatsapp whatsapp >=2.20.198.3 <=2.26.17.4; whatsapp whatsapp_business >=2.20.198.3 <=2.26.17.4",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://www.facebook.com/security/advisories/cve-2026-23871"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://www.whatsapp.com/security/advisories/2026"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-23871"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-23",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": "升级WhatsApp/Business至2.26.17.4以上",
+   "repro_worthy": "一般",
+   "repro_note": "需构造Click to WhatsApp广告回复并诱导目标渲染",
+   "impact_scope": "Android即时通讯客户端，终端用户",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+   "description": "Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages."
+  },
+  {
+   "id": "CVE-2026-129842",
+   "tier": "critical",
+   "title": "windesk.fm SQL注入高危",
+   "title_zh": "windesk.fm SQL注入高危",
+   "summary_zh": "远程攻击者可向受影响参数注入SQL语句，可能导致数据库数据泄露或被篡改",
+   "published": "2026-12-10T09:17:34.917",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
    "affected": null,
@@ -417,15 +215,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://codeant.ai/security-research/cve-2026-147791-openl-studio-el-injection-rce"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/openl-tablets/openl-tablets/commit/7ab8ab25706460189f1d740c62c0e1e8a0a8e344"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/openl-tablets/openl-tablets/releases/tag/7.0.0"
+     "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1729"
     }
    ],
    "poc": [],
@@ -436,46 +226,22 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147791",
-   "description": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitrary code by sending a request to a path containing /tableEditor/ under /faces/pages/public/."
+   "action_zh": "升级windesk.fm修复版本，使用参数化查询并限制访问",
+   "repro_worthy": "一般",
+   "repro_note": "定位业务参数注入点，提交SQL拼接载荷验证",
+   "impact_scope": "Web业务系统，数据库数据风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129842",
+   "description": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Signum Teknoloji Tanıtım ve Eğitim windesk.fm allows SQL Injection. This issue affects windesk.fm: from 2026-02-27 through 2026-12-01."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "envoyproxy/envoy",
-   "sha": "f96e35a72ddf6870414c07df36350bc5be47ed3b",
-   "url": "https://github.com/envoyproxy/envoy/commit/f96e35a72ddf6870414c07df36350bc5be47ed3b",
-   "title": "compat/openssl: Don't exit in SSL_send_fatal_alert() (#50008)",
-   "date": "2026-12-09T17:02:37",
-   "score": 3,
-   "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-146568"
-  },
-  {
-   "repo": "curl/curl",
-   "sha": "85517c78e3928479ab86a913decc48f1e2637ee5",
-   "url": "https://github.com/curl/curl/commit/85517c78e3928479ab86a913decc48f1e2637ee5",
-   "title": "multi: clear transfer timers before detaching in curl_multi_cleanup",
-   "date": "2026-12-09T13:31:45",
-   "score": 2,
-   "matched": [
-    "UAF"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "openssl/openssl",
-   "sha": "8a365ed50bd5f41f6b9da5e279fef99df0ef52fe",
-   "url": "https://github.com/openssl/openssl/commit/8a365ed50bd5f41f6b9da5e279fef99df0ef52fe",
-   "title": "include/openssl/err.h.in: check printf format arguments to ERR_raise_data()",
-   "date": "2026-12-09T13:01:59",
+   "repo": "haproxy/haproxy",
+   "sha": "5ed9a66fab60cfc08a74e7c4faf873e4a9b6d8d3",
+   "url": "https://github.com/haproxy/haproxy/commit/5ed9a66fab60cfc08a74e7c4faf873e4a9b6d8d3",
+   "title": "BUG/MAJOR: http-act: reject CR/LF/NUL produced by the replace-* actions",
+   "date": "2026-12-10T09:11:20",
    "score": 2,
    "matched": [
     "格式串"
@@ -484,10 +250,10 @@
   },
   {
    "repo": "envoyproxy/envoy",
-   "sha": "e3bd820125d504995096daef733d066eec8a0c53",
-   "url": "https://github.com/envoyproxy/envoy/commit/e3bd820125d504995096daef733d066eec8a0c53",
-   "title": "mcp: Eliminate a few string copies in McpFilter and McpJsonParser (#49981)",
-   "date": "2026-12-09T12:37:38",
+   "sha": "74fcc75254005ce414b1cc33594558ad0c74bca7",
+   "url": "https://github.com/envoyproxy/envoy/commit/74fcc75254005ce414b1cc33594558ad0c74bca7",
+   "title": "fault: promote network fault filter to alpha and stabilize v3 API (#50016)",
+   "date": "2026-12-10T05:28:22",
    "score": 2,
    "matched": [
     "安全修复"
@@ -495,26 +261,14 @@
    "cve": null
   },
   {
-   "repo": "apache/struts",
-   "sha": "3aa4c9481d56c2771bb1a388aa07773b24ba00c7",
-   "url": "https://github.com/apache/struts/commit/3aa4c9481d56c2771bb1a388aa07773b24ba00c7",
-   "title": "docs: add a tool-neutral pre-PR security workflow to AGENTS.md (#2245)",
-   "date": "2026-12-09T11:13:29",
+   "repo": "rust-lang/rust",
+   "sha": "4f273f875ac44aca9097eaaf99fccfb39cd5dee4",
+   "url": "https://github.com/rust-lang/rust/commit/4f273f875ac44aca9097eaaf99fccfb39cd5dee4",
+   "title": "Rollup merge of #166881 - timurmamedov1:diagnostic-on-move-attr-parser, r=mejrs,jonathanbrouwer",
+   "date": "2026-12-10T02:24:01",
    "score": 2,
    "matched": [
-    "漏洞相关"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "openbsd/src",
-   "sha": "683aaae1de4c024fb9678e9dc3e21ce30b886e17",
-   "url": "https://github.com/openbsd/src/commit/683aaae1de4c024fb9678e9dc3e21ce30b886e17",
-   "title": "When transmitting a packet, attach the DMA map and mbuf pointer to the",
-   "date": "2026-12-09T10:35:15",
-   "score": 2,
-   "matched": [
-    "UAF"
+    "格式串"
    ],
    "cve": null
   }
