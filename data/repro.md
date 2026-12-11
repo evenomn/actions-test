@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-10 11:33 UTC · 共 **272** 条(强烈推荐 67 / 值得 205)
+**更新**: 2026-12-11 06:41 UTC · 共 **275** 条(强烈推荐 68 / 值得 207)
 
 ---
 
@@ -29,6 +29,16 @@ PoC: [jburgess-r7/CVE-2026-97229-PoC 63★(有源码)](https://github.com/jburge
 影响: proftpd proftpd
 PoC: [t0kx/exploit-CVE-2015-3306 152★(有源码)](https://github.com/t0kx/exploit-CVE-2015-3306) · [nootropics/propane 2★(有源码)](https://github.com/nootropics/propane) · [NVD exploit 引用](https://www.exploit-db.com/exploits/36803/)
 参考: [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157053.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157054.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157581.html)
+
+### Fortinet边界设备认证绕过RCE
+[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-09 | 入库 2026-12-10
+🔥 KEV 在野利用,限期 2026-12-13 | 有PoC
+未认证者可构造HTTP请求绕过FortiAnalyzer/Manager认证并执行命令。
+复现: 强烈推荐 — 未授权访问管理Web接口，构造HTTP/HTTPS请求绕过认证 · 影响面: 边界安全设备，常暴露管理口
+处置: 升级到8.0.3/7.6.9或按厂商公告修复
+影响: fortinet fortianalyzer >=8.0.1 <8.0.3; fortinet fortianalyzer_cloud >=8.0.1 <8.0.3
+PoC: [Sable-Research/CVE-2026-147577-Private-Module 1★(仅README)](https://github.com/Sable-Research/CVE-2026-147577-Private-Module) · [ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)](https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste)
+参考: [厂商通告](https://fortiguard.fortinet.com/psirt/#9222) · [参考](https://fortiguard.fortinet.com/psirt/FG-IR-26-290) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577)
 
 ### BIG-IP APM VDI未授权RCE
 [CVE-2026-145717](https://nvd.nist.gov/vuln/detail/CVE-2026-145717) | P0 立即处置 | 开发库/依赖 | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-09
@@ -146,6 +156,15 @@ PoC: [Exploit-Index learner202649/CVE-2026-40217-PoC(未验证)(有源码)](http
 影响: ivanti connect_secure >=25.1.0.0 <25.1.1.2; ivanti connect_secure >=25.1.2.0 <25.1.3.0
 PoC: [ApexBreach/CVE-2026-104935-Proof-of-concept 0★(仅README)](https://github.com/ApexBreach/CVE-2026-104935-Proof-of-concept)
 参考: [厂商通告](https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104935)
+
+### Microsoft IIS路径等价缺陷RCE
+[CVE-2026-105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) | P0 立即处置 | 操作系统 | CVSS 8.1 | 披露 2026-12-10 | 入库 2026-12-11
+🔥 KEV 在野利用,限期 2026-12-13
+未认证攻击者可通过网络发送构造请求，利用IIS路径等价解析缺陷执行任意代码。
+复现: 强烈推荐 — 未授权向IIS发送构造路径等价请求触发代码执行 · 影响面: Web中间件，常暴露公网
+处置: 应用微软官方补丁并升级至修复版本
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519)
 
 ### OpenSSH musl环境密码认证绕过
 [CVE-2026-123158](https://nvd.nist.gov/vuln/detail/CVE-2026-123158) | P0 立即处置 | 操作系统 | CVSS 8.1 | EPSS 1.0% | 披露 2026-11-05 | 入库 2026-11-09
@@ -299,16 +318,6 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 处置: 升级FortiWeb至修复版；限制管理接口暴露并监控异常
 影响: Fortinet(产品与版本待 NVD/厂商补充)
 参考: [参考](https://fortiguard.fortinet.com/psirt/#7607)
-
-### Forti管理设备未授权命令执行
-[CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-10
-有PoC
-未认证攻击者经构造HTTP/HTTPS请求绕过认证，在FortiAnalyzer/FortiManager执行代码。
-复现: 强烈推荐 — 入口：FortiAnalyzer/FortiManager HTTP(S)；前置：未认证；关键：认证绕过请求 · 影响面: FortiAnalyzer/FortiManager管理面
-处置: 升级FortiAnalyzer/FortiManager至修复版；限制管理接口
-影响: Fortinet(产品与版本待 NVD/厂商补充)
-PoC: [ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)](https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste)
-参考: [参考](https://fortiguard.fortinet.com/psirt/#9222)
 
 ### Exchange未认证UAF可远程执行代码
 [CVE-2026-118158](https://nvd.nist.gov/vuln/detail/CVE-2026-118158) | P0 立即处置 | 邮件系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
@@ -757,6 +766,16 @@ PoC: [assetnote/node2shell-scanner 74★(有源码)](https://github.com/assetnot
 处置: 升级至26.4.303以上，或临时停用内置CODE服务
 PoC: [adriyansyah-mf/cve-2026-110447 0★(有源码)](https://github.com/adriyansyah-mf/cve-2026-110447) · [sstrobl-osm/php2shell-tools 0★(有源码)](https://github.com/sstrobl-osm/php2shell-tools)
 参考: [参考](https://github.com/CollaboraOnline/richdocumentscode/issues/354) · [参考](https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447)
+
+### TeamCity代理注册绕过可接管代理
+[CVE-2026-136858](https://nvd.nist.gov/vuln/detail/CVE-2026-136858) | P0 立即处置 | 开发运维/CI | CVSS 9.1 | EPSS 1.7% | 披露 2026-12-02 | 入库 2026-12-11
+🔥 KEV 在野利用,限期 2026-12-13 | PoC 源码可用
+未认证攻击者可利用代理注册认证绕过，接管授权构建代理并控制CI构建流程。
+复现: 值得 — 未授权向代理注册接口提交构造请求，绕过认证接管代理 · 影响面: CI服务器，内网高价值跳板
+处置: 升级到2026.1.7/2026.2.3/2026.3
+影响: jetbrains teamcity <2026.1.7; jetbrains teamcity >=2026.2 <2026.2.3
+PoC: [foxcornlab/teamcity-scanner 0★(有源码)](https://github.com/foxcornlab/teamcity-scanner)
+参考: [厂商通告](https://www.jetbrains.com/privacy-security/issues-fixed/) · [参考](https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858)
 
 ### Adobe Commerce and Magento Incorrect Authorization Vulnerability 
 [CVE-2026-71362](https://nvd.nist.gov/vuln/detail/CVE-2026-71362) | P0 立即处置 | CMS | CVSS 9.1 | EPSS 87.5% | 披露 2026-08-11 | 入库 2026-10-01
@@ -1212,6 +1231,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### Ignition数据库空口令致RCE
+[CVE-2026-129747](https://nvd.nist.gov/vuln/detail/CVE-2026-129747) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-11 | 入库 2026-12-11
+攻击者可连接暴露的数据库端口，利用管理员空口令执行任意SQL及Java代码，控制Ignition Gateway。
+复现: 值得 — 直连Ignition数据库端口，用管理员空口令执行SQL/Java代码 · 影响面: 工业SCADA网关，暴露端口风险高
+处置: 设置强数据库口令，限制端口访问并升级
+参考: [参考](https://docs.cirrus-link.com/security/CLS-SA-2026-002) · [参考](https://docs.cirrus-link.com/security/CLS-SA-2026-002.json) · [参考](https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json)
 
 ### Fortinet管理设备OFTP SSRF
 [CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09

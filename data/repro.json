@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-10T11:33:13+00:00",
- "count": 272,
- "count_recommended": 67,
+ "updated_at": "2026-12-11T06:41:37+00:00",
+ "count": 275,
+ "count_recommended": 68,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -114,6 +114,59 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-147577",
+   "title": "Fortinet边界设备认证绕过RCE",
+   "first_seen": "2026-12-10",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权访问管理Web接口，构造HTTP/HTTPS请求绕过认证",
+   "impact_scope": "边界安全设备，常暴露管理口",
+   "action_zh": "升级到8.0.3/7.6.9或按厂商公告修复",
+   "summary_zh": "未认证者可构造HTTP请求绕过FortiAnalyzer/Manager认证并执行命令。",
+   "category": "边界设备/VPN",
+   "cvss": 9.8,
+   "epss": 0.00991,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-13",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "readme",
+   "poc": [
+    {
+     "url": "https://github.com/Sable-Research/CVE-2026-147577-Private-Module",
+     "label": "Sable-Research/CVE-2026-147577-Private-Module 1★(仅README)"
+    },
+    {
+     "url": "https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste",
+     "label": "ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)"
+    }
+   ],
+   "affected": "fortinet fortianalyzer >=8.0.1 <8.0.3; fortinet fortianalyzer_cloud >=8.0.1 <8.0.3",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://fortiguard.fortinet.com/psirt/#9222"
+    },
+    {
+     "label": "参考",
+     "url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-147577"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
    "change_note": null
   },
   {
@@ -679,6 +732,46 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-105519",
+   "title": "Microsoft IIS路径等价缺陷RCE",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-10",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权向IIS发送构造路径等价请求触发代码执行",
+   "impact_scope": "Web中间件，常暴露公网",
+   "action_zh": "应用微软官方补丁并升级至修复版本",
+   "summary_zh": "未认证攻击者可通过网络发送构造请求，利用IIS路径等价解析缺陷执行任意代码。",
+   "category": "操作系统",
+   "cvss": 8.1,
+   "epss": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-13",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
    "change_note": null
   },
   {
@@ -1473,47 +1566,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142383",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-147577",
-   "title": "Forti管理设备未授权命令执行",
-   "first_seen": "2026-12-10",
-   "last_seen": "2026-12-10",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-09",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "入口：FortiAnalyzer/FortiManager HTTP(S)；前置：未认证；关键：认证绕过请求",
-   "impact_scope": "FortiAnalyzer/FortiManager管理面",
-   "action_zh": "升级FortiAnalyzer/FortiManager至修复版；限制管理接口",
-   "summary_zh": "未认证攻击者经构造HTTP/HTTPS请求绕过认证，在FortiAnalyzer/FortiManager执行代码。",
-   "category": "边界设备/VPN",
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": "readme",
-   "poc": [
-    {
-     "url": "https://github.com/ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste",
-     "label": "ansonhsu-ai/fortimanager-fortianalyzer-cve-2026-147577-ste 0★(仅README)"
-    }
-   ],
-   "affected": "Fortinet(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://fortiguard.fortinet.com/psirt/#9222"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
    "change_note": null
   },
   {
@@ -3718,6 +3770,55 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110447",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-136858",
+   "title": "TeamCity代理注册绕过可接管代理",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-02",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "未授权向代理注册接口提交构造请求，绕过认证接管代理",
+   "impact_scope": "CI服务器，内网高价值跳板",
+   "action_zh": "升级到2026.1.7/2026.2.3/2026.3",
+   "summary_zh": "未认证攻击者可利用代理注册认证绕过，接管授权构建代理并控制CI构建流程。",
+   "category": "开发运维/CI",
+   "cvss": 9.1,
+   "epss": 0.01662,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-13",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/foxcornlab/teamcity-scanner",
+     "label": "foxcornlab/teamcity-scanner 0★(有源码)"
+    }
+   ],
+   "affected": "jetbrains teamcity <2026.1.7; jetbrains teamcity >=2026.2 <2026.2.3",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://www.jetbrains.com/privacy-security/issues-fixed/"
+    },
+    {
+     "label": "参考",
+     "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136858"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
    "change_note": null
   },
   {
@@ -6300,6 +6401,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-129747",
+   "title": "Ignition数据库空口令致RCE",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-11",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "直连Ignition数据库端口，用管理员空口令执行SQL/Java代码",
+   "impact_scope": "工业SCADA网关，暴露端口风险高",
+   "action_zh": "设置强数据库口令，限制端口访问并升级",
+   "summary_zh": "攻击者可连接暴露的数据库端口，利用管理员空口令执行任意SQL及Java代码，控制Ignition Gateway。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://docs.cirrus-link.com/security/CLS-SA-2026-002"
+    },
+    {
+     "label": "参考",
+     "url": "https://docs.cirrus-link.com/security/CLS-SA-2026-002.json"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129747",
    "change_note": null
   },
   {
