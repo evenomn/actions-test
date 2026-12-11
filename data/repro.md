@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-11 06:41 UTC · 共 **275** 条(强烈推荐 68 / 值得 207)
+**更新**: 2026-12-11 12:18 UTC · 共 **276** 条(强烈推荐 69 / 值得 207)
 
 ---
 
@@ -156,15 +156,6 @@ PoC: [Exploit-Index learner202649/CVE-2026-40217-PoC(未验证)(有源码)](http
 影响: ivanti connect_secure >=25.1.0.0 <25.1.1.2; ivanti connect_secure >=25.1.2.0 <25.1.3.0
 PoC: [ApexBreach/CVE-2026-104935-Proof-of-concept 0★(仅README)](https://github.com/ApexBreach/CVE-2026-104935-Proof-of-concept)
 参考: [厂商通告](https://hub.ivanti.com/s/article/Security-Advisory-Ivanti-Connect-Secure-CVE-2026-104935) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-104935)
-
-### Microsoft IIS路径等价缺陷RCE
-[CVE-2026-105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) | P0 立即处置 | 操作系统 | CVSS 8.1 | 披露 2026-12-10 | 入库 2026-12-11
-🔥 KEV 在野利用,限期 2026-12-13
-未认证攻击者可通过网络发送构造请求，利用IIS路径等价解析缺陷执行任意代码。
-复现: 强烈推荐 — 未授权向IIS发送构造路径等价请求触发代码执行 · 影响面: Web中间件，常暴露公网
-处置: 应用微软官方补丁并升级至修复版本
-影响: Microsoft(产品与版本待 NVD/厂商补充)
-参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519)
 
 ### OpenSSH musl环境密码认证绕过
 [CVE-2026-123158](https://nvd.nist.gov/vuln/detail/CVE-2026-123158) | P0 立即处置 | 操作系统 | CVSS 8.1 | EPSS 1.0% | 披露 2026-11-05 | 入库 2026-11-09
@@ -463,6 +454,14 @@ PoC 源码可用
 PoC: [ThomasPoppelgaard/netscaler-ctx697096-checker 18★(有源码)](https://github.com/ThomasPoppelgaard/netscaler-ctx697096-checker)
 参考: [参考](https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697191)
 
+### NetScaler SVM认证绕过
+[CVE-2026-141110](https://nvd.nist.gov/vuln/detail/CVE-2026-141110) | P0 立即处置 | 边界设备/VPN | CVSS 9.4 | 披露 2026-12-10 | 入库 2026-12-11
+未授权攻击者可绕过NetScaler SVM认证，访问管理功能并控制设备
+复现: 强烈推荐 — 未授权访问SVM管理接口即可触发认证绕过，无需凭据 · 影响面: 边界NetScaler管理面，常暴露
+处置: 升级NetScaler SVM至14.1-73.64/13.1-64.43+
+影响: Citrix(产品与版本待 NVD/厂商补充)
+参考: [参考](https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390)
+
 ### FortiMail SQL注入未授权命令执行
 [CVE-2026-126164](https://nvd.nist.gov/vuln/detail/CVE-2026-126164) | P0 立即处置 | 边界设备/VPN | CVSS 9.4 | 披露 2026-11-11 | 入库 2026-11-11
 未授权攻击者经特制请求触发FortiMail SQL注入，可执行未授权代码或命令。
@@ -580,6 +579,13 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 处置: 升级至厂商公告修复版本；限制隔离释放接口暴露
 影响: Fortinet(产品与版本待 NVD/厂商补充)
 参考: [参考](https://fortiguard.fortinet.com/psirt/FG-IR-26-212)
+
+### Mailu授权绕过泄露DKIM私钥
+[CVE-2026-149986](https://nvd.nist.gov/vuln/detail/CVE-2026-149986) | P1 重点关注 | CVSS 7.5 | 披露 2026-12-11 | 入库 2026-12-11
+未授权者借Nginx正则绕过/internal限制，读取DKIM私钥并伪造域名邮件
+复现: 强烈推荐 — 未授权请求/internal/rspamd/vault/v1/dkim/api*绕过限制 · 影响面: 邮件服务器，DKIM私钥泄露
+处置: 升级Mailu至2024.06.74+；修正Nginx /internal限制
+参考: [参考](https://github.com/Mailu/Mailu/blob/2024.06.73/core/admin/mailu/internal/views/rspamd.py#L16-L37) · [参考](https://github.com/Mailu/Mailu/blob/2024.06.73/core/nginx/conf/nginx.conf#L268-L285) · [参考](https://github.com/Mailu/Mailu/commit/0f725391d7733468ebb56925ea362ba0ce4c99e0)
 
 ### FortiMail认证算法账户接管
 [CVE-2026-126151](https://nvd.nist.gov/vuln/detail/CVE-2026-126151) | P1 重点关注 | 边界设备/VPN | CVSS 7.5 | 披露 2026-11-11 | 入库 2026-11-11
@@ -819,6 +825,16 @@ PoC: [msuiche/hotcell 5★(有源码)](https://github.com/msuiche/hotcell) · [D
 影响: microsoft sharepoint_server <16.0.19725.20522
 PoC: [ShadowForge-Cyber/CVE-2026-65660-Poc 1★(仅README)](https://github.com/ShadowForge-Cyber/CVE-2026-65660-Poc) · [HORKimhab/CVE-2026-65660 0★(仅README)](https://github.com/HORKimhab/CVE-2026-65660)
 参考: [厂商通告](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-65660)
+
+### Microsoft IIS路径等价RCE
+[CVE-2026-105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) | P0 立即处置 | 操作系统 | CVSS 8.1 | 披露 2026-12-10 | 入库 2026-12-11
+🔥 KEV 在野利用,限期 2026-12-13 | PoC 源码可用
+未授权攻击者可经网络利用路径等价缺陷在IIS服务器执行代码，导致系统被接管
+复现: 值得 — 未授权网络请求构造路径等价绕过；入口为IIS Web服务 · 影响面: 公网IIS服务器，Web入口
+处置: 升级微软修复版本；限制IIS暴露并排查入侵痕迹
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+PoC: [BLuef0x27/IIS2Bleed-Nemesiis-detection-kit 23★(仅README)](https://github.com/BLuef0x27/IIS2Bleed-Nemesiis-detection-kit) · [mr-r3b00t/CVE-2026-142748-CVE-2026-105519-IIS-audit 10★(有源码)](https://github.com/mr-r3b00t/CVE-2026-142748-CVE-2026-105519-IIS-audit)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519)
 
 ### WordPress核心升级期远程代码执行
 [CVE-2026-119977](https://nvd.nist.gov/vuln/detail/CVE-2026-119977) | P0 立即处置 | CMS | CVSS 8.1 | EPSS 0.6% | 披露 2026-10-31 | 入库 2026-11-04
@@ -1231,13 +1247,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
-
-### Ignition数据库空口令致RCE
-[CVE-2026-129747](https://nvd.nist.gov/vuln/detail/CVE-2026-129747) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-11 | 入库 2026-12-11
-攻击者可连接暴露的数据库端口，利用管理员空口令执行任意SQL及Java代码，控制Ignition Gateway。
-复现: 值得 — 直连Ignition数据库端口，用管理员空口令执行SQL/Java代码 · 影响面: 工业SCADA网关，暴露端口风险高
-处置: 设置强数据库口令，限制端口访问并升级
-参考: [参考](https://docs.cirrus-link.com/security/CLS-SA-2026-002) · [参考](https://docs.cirrus-link.com/security/CLS-SA-2026-002.json) · [参考](https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json)
 
 ### Fortinet管理设备OFTP SSRF
 [CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09

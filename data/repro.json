@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-11T06:41:37+00:00",
- "count": 275,
- "count_recommended": 68,
+ "updated_at": "2026-12-11T12:18:52+00:00",
+ "count": 276,
+ "count_recommended": 69,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -732,46 +732,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-104935",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-105519",
-   "title": "Microsoft IIS路径等价缺陷RCE",
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-11",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-10",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "强烈推荐",
-   "repro_note": "未授权向IIS发送构造路径等价请求触发代码执行",
-   "impact_scope": "Web中间件，常暴露公网",
-   "action_zh": "应用微软官方补丁并升级至修复版本",
-   "summary_zh": "未认证攻击者可通过网络发送构造请求，利用IIS路径等价解析缺陷执行任意代码。",
-   "category": "操作系统",
-   "cvss": 8.1,
-   "epss": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "kev": true,
-   "kev_due": "2026-12-13",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
    "change_note": null
   },
   {
@@ -2252,6 +2212,42 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-141110",
+   "title": "NetScaler SVM认证绕过",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-10",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权访问SVM管理接口即可触发认证绕过，无需凭据",
+   "impact_scope": "边界NetScaler管理面，常暴露",
+   "action_zh": "升级NetScaler SVM至14.1-73.64/13.1-64.43+",
+   "summary_zh": "未授权攻击者可绕过NetScaler SVM认证，访问管理功能并控制设备",
+   "category": "边界设备/VPN",
+   "cvss": 9.4,
+   "epss": null,
+   "difficulty": "低(需相邻网络·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Citrix(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-141110",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-126164",
    "title": "FortiMail SQL注入未授权命令执行",
    "first_seen": "2026-11-11",
@@ -2819,6 +2815,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126160",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-149986",
+   "title": "Mailu授权绕过泄露DKIM私钥",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-11",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权请求/internal/rspamd/vault/v1/dkim/api*绕过限制",
+   "impact_scope": "邮件服务器，DKIM私钥泄露",
+   "action_zh": "升级Mailu至2024.06.74+；修正Nginx /internal限制",
+   "summary_zh": "未授权者借Nginx正则绕过/internal限制，读取DKIM私钥并伪造域名邮件",
+   "category": null,
+   "cvss": 7.5,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Mailu/Mailu/blob/2024.06.73/core/admin/mailu/internal/views/rspamd.py#L16-L37"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Mailu/Mailu/blob/2024.06.73/core/nginx/conf/nginx.conf#L268-L285"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Mailu/Mailu/commit/0f725391d7733468ebb56925ea362ba0ce4c99e0"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149986",
    "change_note": null
   },
   {
@@ -4044,6 +4084,55 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-65660",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-105519",
+   "title": "Microsoft IIS路径等价RCE",
+   "first_seen": "2026-12-11",
+   "last_seen": "2026-12-11",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-10",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "未授权网络请求构造路径等价绕过；入口为IIS Web服务",
+   "impact_scope": "公网IIS服务器，Web入口",
+   "action_zh": "升级微软修复版本；限制IIS暴露并排查入侵痕迹",
+   "summary_zh": "未授权攻击者可经网络利用路径等价缺陷在IIS服务器执行代码，导致系统被接管",
+   "category": "操作系统",
+   "cvss": 8.1,
+   "epss": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-13",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/BLuef0x27/IIS2Bleed-Nemesiis-detection-kit",
+     "label": "BLuef0x27/IIS2Bleed-Nemesiis-detection-kit 23★(仅README)"
+    },
+    {
+     "url": "https://github.com/mr-r3b00t/CVE-2026-142748-CVE-2026-105519-IIS-audit",
+     "label": "mr-r3b00t/CVE-2026-142748-CVE-2026-105519-IIS-audit 10★(有源码)"
+    }
+   ],
+   "affected": "Microsoft(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-105519"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
    "change_note": null
   },
   {
@@ -6401,50 +6490,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-129747",
-   "title": "Ignition数据库空口令致RCE",
-   "first_seen": "2026-12-11",
-   "last_seen": "2026-12-11",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-11",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": "直连Ignition数据库端口，用管理员空口令执行SQL/Java代码",
-   "impact_scope": "工业SCADA网关，暴露端口风险高",
-   "action_zh": "设置强数据库口令，限制端口访问并升级",
-   "summary_zh": "攻击者可连接暴露的数据库端口，利用管理员空口令执行任意SQL及Java代码，控制Ignition Gateway。",
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://docs.cirrus-link.com/security/CLS-SA-2026-002"
-    },
-    {
-     "label": "参考",
-     "url": "https://docs.cirrus-link.com/security/CLS-SA-2026-002.json"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/cisagov/CSAF/blob/develop/csaf_files/OT/white/2026/icsa-26-344-01.json"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129747",
    "change_note": null
   },
   {
