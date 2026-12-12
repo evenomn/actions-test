@@ -3,55 +3,468 @@
   <channel>
     <title>CVE 漏洞监控日报</title>
     <link>https://github.com/evenomn/actions-test/blob/main/data/</link>
-    <description>过去 5 小时符合条件的高价值漏洞(KEV/EPSS/PoC/关注词)</description>
+    <description>过去 24 小时符合条件的高价值漏洞(KEV/EPSS/PoC/关注词)</description>
     <language>zh-CN</language>
-    <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
-    <lastBuildDate>Sat, 12 Dec 2026 02:38:56 +0000</lastBuildDate>
+    <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:27:41 +0000</lastBuildDate>
     <item>
-      <title>[critical]Vite开发服务器文件读取与RCE</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-140097</link>
-      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-140097-2026-12-12</guid>
-      <description>CVE-2026-140097 · P0 立即处置 · 披露 2026-11-30 · 组件 Web框架 · CVSS 9.1 · EPSS 2.3%,前 84% · 类型 CWE-116 · 难度 低(远程·利用条件苛刻·免认证)
-A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through…
-信号: KEV 在野利用(CISA 限期 2026-12-14) | 有 PoC
-[Exploit-Index vitejs/vite(未验证)(有源码)](https://github.com/vitejs/vite)</description>
-      <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
-    </item>
-    <item>
-      <title>[critical]MSQUIC释放后重用远程RCE</title>
-      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-135352</link>
-      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-135352-2026-12-12</guid>
-      <description>CVE-2026-135352 · P1 重点关注 · 披露 2026-12-11 · 组件 开发库/依赖 · CVSS 9.8 · EPSS 2.5%,前 85% · 类型 释放后重用(UAF) · 难度 低(远程·免认证)
+      <title>[high]微软QUIC库UAF可远程代码执行</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-139922</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-139922-2026-12-12</guid>
+      <description>CVE-2026-139922 · P1 重点关注 · 披露 2026-12-12 · 组件 开发库/依赖 · CVSS 8.1 · EPSS 1.4%,前 74% · 类型 释放后重用(UAF) · 难度 低(远程·利用条件苛刻·免认证)
 Use after free in Microsoft QUIC allows an unauthorized attacker to execute code over a network.
 信号: 命中关注词 openssl</description>
-      <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
     </item>
     <item>
-      <title>[critical].NET QUIC路径更新释放后重用</title>
-      <link>https://github.com/advisories/GHSA-xgmw-vgg5-rr4v</link>
-      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#GHSA-xgmw-vgg5-rr4v-2026-12-12</guid>
-      <description>GHSA-xgmw-vgg5-rr4v · P0 立即处置 · 披露 2026-12-11 · 组件 ERP/业务系统 · CVSS 9.8 · 类型 释放后重用(UAF) · 难度 低(远程·免认证)
- Executive summary Microsoft is releasing this security advisory to provide information about a vulnerability in .NET.
+      <title>[high]Homarr MCP授权端点CSRF窃取密钥</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-72002</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-72002-2026-12-12</guid>
+      <description>CVE-2026-72002 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 CSRF · 难度 低(远程·免认证·需用户交互)
+Homarr from 1.65.0 prior to 2.5.0 contains a cross-site request forgery vulnerability in the MCP OAuth authorization endpoint that allows unauthenticated attack…
+信号: 命中关注词 exchange</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]nginx-sso ACL顺序错误致绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150513</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150513-2026-12-12</guid>
+      <description>CVE-2026-150513 · P1 重点关注 · 披露 2026-12-12 · CVSS 8.1 · 类型 授权错误 · 难度 低(远程·需低权限)
+Luzifer nginx-sso before 0.27.8 contains an incorrect authorization vulnerability that allows authenticated users to bypass ACL group deny rules depending on gr…
+信号: 命中关注词 nginx</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]crw-renderer SSRF策略绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-87007</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-87007-2026-12-12</guid>
+      <description>CVE-2026-87007 · P1 重点关注 · 披露 2026-12-11 · CVSS 7.5 · EPSS 1.3%,前 72% · 类型 意图代理错误(混源下载)/SSRF · 难度 低(远程·免认证)
+Summary In crw-server, the SSRF allow/deny-list (crw_core::url_safety) is enforced only once, against the caller-supplied url, before the request is d…
+信号: 有 PoC | 命中关注词 nginx
+[squeeze440/crw-PoC 0★(仅README)](https://github.com/squeeze440/crw-PoC)</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]D9 API Argon2参数致DoS</title>
+      <link>https://github.com/advisories/GHSA-vj8w-6ggc-jp53</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#GHSA-vj8w-6ggc-jp53-2026-12-12</guid>
+      <description>GHSA-vj8w-6ggc-jp53 · P1 重点关注 · 披露 2026-12-11 · 组件 CMS · CVSS 7.5 · 类型 缺失认证/资源耗尽(DoS) · 难度 低(远程·免认证)
+Because Argon2 reads its cost parameters (memory, iterations, parallelism) from the encoded hash string, an unauthenticated attacker could supply a hash with ve…
 信号:</description>
-      <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
     </item>
     <item>
-      <title>[critical]Groovy脚本编译沙箱绕过RCE</title>
+      <title>[critical]Incus配置注入可致宿主机root执行</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150338</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150338-2026-12-12</guid>
+      <description>CVE-2026-150338 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 代码注入(RCE) · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a configuration injection vulnerability that allows clients to bypass project restrictions by shipping a liblxc configuration file i…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]HestiaCP备份队列命令注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-137009</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-137009-2026-12-12</guid>
+      <description>CVE-2026-137009 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 命令注入(RCE)/参数拼接注入 · 难度 低(远程·需低权限)
+bin/v-schedule-user-restore-restic receives the original argument bytes after the first shell hop and writes them unescaped into the root-executed $HESTIA/data/…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]HestiaCP低权cron换行注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84979</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84979-2026-12-12</guid>
+      <description>CVE-2026-84979 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 命令注入(RCE) · 难度 低(远程·需低权限)
+Prior to 1.9.5, an authenticated low-privilege HestiaCP user can submit a cron command that bin/v-add-cron-job processes with an unquoted echo invocation, allow…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]HestiaCP沙箱输出二次求值RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84981</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84981-2026-12-12</guid>
+      <description>CVE-2026-84981 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 命令注入(RCE)/代码注入(RCE) · 难度 低(远程·需低权限)
+The function captures trace and command output from a sandboxed eval, splits that output, and evaluates accepted key-value lines again in the root caller, allow…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]HestiaCP路径引号注入致命令执行</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84984</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84984-2026-12-12</guid>
+      <description>CVE-2026-84984 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 命令注入(RCE)/代码注入(RCE) · 难度 低(远程·需低权限)
+Prior to 1.9.7, a low-privilege HestiaCP user can create a quote-bearing directory path and store it in the CUSTOM_DOCROOT, CUSTOM_PHPROOT, or FTP_PATH field of…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Groovy沙箱编译期绕过致RCE</title>
       <link>https://nvd.nist.gov/vuln/detail/CVE-2026-62261</link>
       <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-62261-2026-12-12</guid>
       <description>CVE-2026-62261 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 代码注入(RCE)/CWE-693 · 难度 低(远程·需低权限)
 Prior to 16.1.2, server-side Groovy script compilation permits compile-time transformations such as @groovy.transform.ASTTest and @Grab to execute arbitrary cod…
 信号:</description>
-      <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
     </item>
     <item>
-      <title>[critical]邮件集成附件路径遍历RCE</title>
+      <title>[critical]未授权 CWE-912</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-125936</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-125936-2026-12-12</guid>
+      <description>CVE-2026-125936 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 CWE-912 · 难度 低(远程·免认证)
+If the account is enabled, an attacker may be able to derive valid credentials and obtain unauthorized access to the device with elevated privileges.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]未授权 CWE-321</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-125938</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-125938-2026-12-12</guid>
+      <description>CVE-2026-125938 · P1 重点关注 · 披露 2026-12-11 · 组件 ERP/业务系统 · CVSS 9.9 · 类型 CWE-321 · 难度 低(远程·免认证)
+An attacker with knowledge of device-specific information may be able to generate valid password reset credentials and gain unauthorized access to privileged ac…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus CWE-426</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150314</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150314-2026-12-12</guid>
+      <description>CVE-2026-150314 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 CWE-426 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted clients, incus-user local users, or OCI image authors to execute code as…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus CWE-15</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150319</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150319-2026-12-12</guid>
+      <description>CVE-2026-150319 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 CWE-15 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted project users to mount attacker-built filesystems over any host path by …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus CWE-250</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150320</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150320-2026-12-12</guid>
+      <description>CVE-2026-150320 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 CWE-250 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted project users to read and write host devices by opening device nodes thr…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus 授权错误</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150342</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150342-2026-12-12</guid>
+      <description>CVE-2026-150342 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 授权错误 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains multiple certificate trust handling flaws that allow restricted or revoked TLS clients to gain unrestricted access to the server.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus 授权错误</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150350</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150350-2026-12-12</guid>
+      <description>CVE-2026-150350 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 授权错误 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains an authorization bypass vulnerability that allows restricted clients to create custom volumes in the default project by importing in…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]AutomatorWP反序列化可致对象注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-141082</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-141082-2026-12-12</guid>
+      <description>CVE-2026-141082 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 反序列化(RCE) · 难度 低(远程·免认证)
+Deserialization of Untrusted Data vulnerability in Ruben Garcia AutomatorWP automatorwp allows Object Injection.This issue affects AutomatorWP: from n/a before …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]CGI脚本未认证命令注入可root执行</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-91031</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-91031-2026-12-12</guid>
+      <description>CVE-2026-91031 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 命令注入 · 难度 低(远程·免认证)
+This vulnerability can be exploited by an unauthenticated user and allows a malicious user to execute arbitrary commands on the target device.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]邮件附件路径遍历可覆盖文件致RCE</title>
       <link>https://nvd.nist.gov/vuln/detail/CVE-2026-86037</link>
       <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-86037-2026-12-12</guid>
       <description>CVE-2026-86037 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 路径遍历/任意文件读取/代码注入(RCE) · 难度 低(远程·免认证)
 When an administrator has enabled email integration for a group, an unauthenticated sender able to email the monitored inbox can supply relative traversal compo…
 信号:</description>
-      <pubDate>Sat, 12 Dec 2026 02:38:56 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Jonathan Daggerhart OpenID Connect 未授权 CWE-266</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-143989</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-143989-2026-12-12</guid>
+      <description>CVE-2026-143989 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 CWE-266 · 难度 低(远程·免认证)
+Incorrect Privilege Assignment vulnerability in Jonathan Daggerhart OpenID Connect Generic Client daggerhart-openid-connect-generic allows Privilege Escalation.…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]From 未授权 输入校验缺失</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84976</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84976-2026-12-12</guid>
+      <description>CVE-2026-84976 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 输入校验缺失/权限提升 · 难度 低(远程·免认证)
+From 1.9.0 until 1.9.6, when the web terminal is enabled, an unauthenticated attacker can place a user|s: serialized field marker in an HTTP header that web/inc…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Wollomatic 授权错误</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150514</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150514-2026-12-12</guid>
+      <description>CVE-2026-150514 · P1 重点关注 · 披露 2026-12-12 · CVSS 9.6 · 类型 授权错误 · 难度 低(需相邻网络·免认证)
+Wollomatic socket-proxy 1.8.0 before 1.13.0 contains an incorrect authorization vulnerability that allows permitted clients to bypass the -allowbindmountfrom re…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]DSMLv2 SOAP 未授权 CWE-73</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-77279</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-77279-2026-12-12</guid>
+      <description>CVE-2026-77279 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.4 · 类型 CWE-73/资源耗尽(DoS) · 难度 低(远程·免认证)
+Prior to 5.1.2, the DSMLv2 SOAP gateway, opendj-dsml-servlet, dereferences attacker-supplied xsd:anyURI values server-side without a scheme allowlist, egress fi…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Pickle反序列化先于验签致RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-97386</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-97386-2026-12-12</guid>
+      <description>CVE-2026-97386 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.2 · 类型 反序列化(RCE) · 难度 低(远程·利用条件苛刻·免认证)
+An attacker able to reach the socket can supply crafted pickle data that executes arbitrary code before signature verification occurs.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Red Hat 未授权 缺失授权(越权)</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-121840</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-121840-2026-12-12</guid>
+      <description>CVE-2026-121840 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.1 · 类型 缺失授权(越权) · 难度 低(远程·免认证)
+An unauthenticated attacker could exploit this to bypass security protections and access restricted parts of the application.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Red Hat 未授权 CWE-436</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-121844</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-121844-2026-12-12</guid>
+      <description>CVE-2026-121844 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.1 · 类型 CWE-436 · 难度 低(远程·免认证)
+An attacker can use specially crafted addresses with encoded slashes and matrix parameters to trick the security system into allowing access to protected parts …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]NIC 授权错误</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150330</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150330-2026-12-12</guid>
+      <description>CVE-2026-150330 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.1 · 类型 授权错误 · 难度 低(远程·需低权限)
+Attackers can set a crafted NIC host_name to inject host nftables rules or delete host interfaces, attach host interfaces to OVN networks, inject DNS zone recor…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Iocharger蓝牙注册命令注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-22667</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-22667-2026-12-12</guid>
+      <description>CVE-2026-22667 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 命令注入(RCE) · 难度 低(需相邻网络·免认证)
+Iocharger firmware before 20261027 contains an unauthenticated OS command injection vulnerability in the Bluetooth LE user registration handler on factory-defau…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]AzuraCast媒体名注入命令执行</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150304</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150304-2026-12-12</guid>
+      <description>CVE-2026-150304 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 命令注入(RCE) · 难度 低(远程·需低权限)
+AzuraCast through 0.24.1 contains a command injection vulnerability where a media file name with a line break is written verbatim into the Liquidsoap playlist f…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]HestiaCP恢复队列引号注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84980</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84980-2026-12-12</guid>
+      <description>CVE-2026-84980 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 输入校验缺失/命令注入(RCE) · 难度 低(远程·需低权限)
+bin/v-schedule-user-restore wraps the already shell-quoted values in an additional layer of single quotes when writing the restore command to the root-executed …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Iocharger OCPP命令注入RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-56105</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-56105-2026-12-12</guid>
+      <description>CVE-2026-56105 · P1 重点关注 · 披露 2026-12-11 · 组件 开发库/依赖 · CVSS 8.1 · 类型 命令注入(RCE) · 难度 低(远程·利用条件苛刻·免认证)
+Iocharger firmware before 20261027 contains an OS command injection vulnerability that allows a malicious OCPP backend to execute root commands via vendor-speci…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]GStreamer IIR整数溢出RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150139</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150139-2026-12-12</guid>
+      <description>CVE-2026-150139 · P1 重点关注 · 披露 2026-12-12 · CVSS 8.1 · 类型 整数溢出 · 难度 低(远程·利用条件苛刻·免认证)
+Processing audio with an extremely large number of channels leads to an out-of-bounds write that can crash an application or potentially allow arbitrary code ex…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]PG Anonymizer扩展 普通角色提权</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-136494</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-136494-2026-12-12</guid>
+      <description>CVE-2026-136494 · P1 重点关注 · 披露 2026-12-11 · 组件 数据库 · CVSS 9.9 · 类型 CWE-250 · 难度 低(远程·需低权限)
+PostgreSQL Anonymizer contains a vulnerability that allows any login role to execute arbitrary code with the privileges of the PostgreSQL superuser who installe…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]PG pg_temp域约束代码执行提权</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-136498</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-136498-2026-12-12</guid>
+      <description>CVE-2026-136498 · P1 重点关注 · 披露 2026-12-11 · 组件 数据库 · CVSS 9.9 · 类型 CWE-427 · 难度 低(远程·需低权限)
+Any user able to connect and create objects in pg_temp (granted to PUBLIC by default via the TEMPORARY privilege) can create a domain named pg_temp.bytea or pg_…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus路径遍历 项目用户逃逸提权</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150339</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150339-2026-12-12</guid>
+      <description>CVE-2026-150339 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 路径遍历/任意文件读取 · 难度 低(远程·需低权限)
+Incus incusd before 7.7.0 lets users confined to restricted projects reach the host because disk, unix and TPM device paths may contain '..', root-run QEMU tool…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus备份镜像路径遍历 宿主文件读写</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150340</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150340-2026-12-12</guid>
+      <description>CVE-2026-150340 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 路径遍历/任意文件读取 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a path traversal and symlink-following vulnerability that allows project-scoped clients to read and write arbitrary host files as ro…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]Incus块设备格式化参数注入读文件</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150346</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150346-2026-12-12</guid>
+      <description>CVE-2026-150346 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.9 · 类型 参数拼接注入 · 难度 低(远程·需低权限)
+Incus before 7.7.0 fails to enforce the block.create_options restriction on instance root volumes, allowing restricted project users to pass arguments to a root…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[critical]tedious批量导入列名SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150443</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150443-2026-12-12</guid>
+      <description>CVE-2026-150443 · P1 重点关注 · 披露 2026-12-11 · CVSS 9.8 · 类型 SQL注入 · 难度 低(远程·免认证)
+tedious from 1.3.0 before 20.4.2 contains an SQL injection vulnerability that allows attackers to inject T-SQL by supplying column names containing unescaped cl…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Seafile文件名SQL注入读库</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150206</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150206-2026-12-12</guid>
+      <description>CVE-2026-150206 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 SQL注入 · 难度 低(远程·需低权限)
+Seafile Seafevents through 13.0.32 and 14.0.0 through 14.0.12 contains an SQL injection vulnerability in create_fileuuidmap_by_uuid() that allows authenticated …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]HestiaCP数据库密码参数SQL注入</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-84983</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-84983-2026-12-12</guid>
+      <description>CVE-2026-84983 · P1 重点关注 · 披露 2026-12-11 · 组件 数据库 · CVSS 8.8 · 类型 SQL注入 · 难度 低(远程·需低权限)
+A user who can invoke v-add-database or v-change-database-password, or use the database host password change operation, can terminate the password literal and i…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Cockpit CMS附件上传导致RCE</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150505</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150505-2026-12-12</guid>
+      <description>CVE-2026-150505 · P1 重点关注 · 披露 2026-12-12 · CVSS 8.8 · 类型 任意文件上传 · 难度 低(远程·需低权限)
+Cockpit CMS before 2.14.2 contains an unrestricted file upload vulnerability in modules/Assets/bootstrap.php that allows users with assets/upload permission to …
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Wiki.js 文件链接绕过</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150511</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150511-2026-12-12</guid>
+      <description>CVE-2026-150511 · P1 重点关注 · 披露 2026-12-12 · CVSS 8.8 · 类型 文件链接绕过 · 难度 低(远程·需低权限)
+Wiki.js 3.0.0 before 3.3.1 contains a link following vulnerability in the Git storage module that allows attackers with repository write access to write files i…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]未授权 输入校验缺失</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-97382</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-97382-2026-12-12</guid>
+      <description>CVE-2026-97382 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.6 · 类型 输入校验缺失/SQL注入 · 难度 低(远程·免认证)
+An attacker can infer and exfiltrate arbitrary database data, including credentials and session material, and may modify data or escalate further depending on d…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Relative 路径遍历/任意文件读取</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-86021</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-86021-2026-12-12</guid>
+      <description>CVE-2026-86021 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.3 · 类型 路径遍历/任意文件读取 · 难度 低(远程·需低权限)
+Relative traversal components can move the group directory outside the data directory.
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Incus 路径遍历/任意文件读取</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-150322</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-150322-2026-12-12</guid>
+      <description>CVE-2026-150322 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.1 · 类型 路径遍历/任意文件读取 · 难度 低(远程·需低权限)
+Incus before 7.7.0 contains a path traversal vulnerability that allows restricted project users to write outside their project by importing a btrfs optimized ba…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Suricata-Update 未授权 路径遍历/任意文件读取</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-63347</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-63347-2026-12-12</guid>
+      <description>CVE-2026-63347 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.1 · 类型 路径遍历/任意文件读取 · 难度 低(远程·利用条件苛刻·免认证)
+A malicious rule archive can reference members containing parent-directory traversal components and cause attacker-controlled files to be written outside the co…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]Dynon SkyView 缺失认证</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-126929</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-126929-2026-12-12</guid>
+      <description>CVE-2026-126929 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 缺失认证 · 难度 低(需相邻网络·免认证)
+Dynon SkyView runs a network file service that is enabled by default and performs no authentication, which could allow an unauthenticated attacker on the networ…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>[high]CWE-266</title>
+      <link>https://nvd.nist.gov/vuln/detail/CVE-2026-144168</link>
+      <guid isPermaLink="false">https://github.com/evenomn/actions-test/blob/main/data/#CVE-2026-144168-2026-12-12</guid>
+      <description>CVE-2026-144168 · P1 重点关注 · 披露 2026-12-11 · CVSS 8.8 · 类型 CWE-266 · 难度 低(远程·需低权限)
+Incorrect Privilege Assignment vulnerability in axew3.com WP w3all phpBB wp-w3all-phpbb-integration allows Privilege Escalation.This issue affects WP w3all phpB…
+信号:</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
+    </item>
+    <item>
+      <title>今日要点</title>
+      <description>- 未见在野利用与勒索软件关联，当前不按已失陷事件响应。
+- 批量公告凸显9.9分RCE集中，代码/命令注入占多数，需系统排查。
+- 最急处置CVE-2026-150338：9.9代码注入RCE，立即修补并限权。
+- 其次CVE-2026-84979命令注入9.9，对外服务优先升级隔离。</description>
+      <pubDate>Sat, 12 Dec 2026 12:27:41 +0000</pubDate>
     </item>
   </channel>
 </rss>
