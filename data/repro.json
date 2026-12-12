@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-12-12T12:27:41+00:00",
- "count": 279,
+ "updated_at": "2026-12-12T20:54:46+00:00",
+ "count": 280,
  "count_recommended": 69,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -6601,6 +6601,55 @@
    "patched": true,
    "refs": [],
    "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-150649",
+   "title": "Letta默认PostgreSQL凭据暴露",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-12",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-12",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "直连5432以letta/letta登录，再用COPY FROM PROGRAM执行命令",
+   "impact_scope": "自建Letta环境，数据库常暴露公网",
+   "action_zh": "修改默认数据库口令，禁止将5432暴露公网",
+   "summary_zh": "未认证者用letta/letta默认口令登录暴露的5432，读写全部租户数据并可执行系统命令",
+   "category": "数据库",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "readme",
+   "poc": [
+    {
+     "url": "https://github.com/hashgraph-online/letta-150649-default-database",
+     "label": "hashgraph-online/letta-150649-default-database 0★(仅README)"
+    }
+   ],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml#L17"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.lasso.security/vulnerability-database/cve-2026-77936"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
    "change_note": null
   },
   {

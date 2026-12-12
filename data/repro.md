@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-12 12:27 UTC · 共 **279** 条(强烈推荐 69 / 值得 210)
+**更新**: 2026-12-12 20:54 UTC · 共 **280** 条(强烈推荐 69 / 值得 211)
 
 ---
 
@@ -1272,6 +1272,15 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — 需服务端启用QUIC，发送构造的路径更新帧触发引用计数UAF · 影响面: 通用运行时库，Windows全线受影响
 处置: 升级.NET 10.0.16运行时；无法升级时禁用QUIC/HTTP3
 影响: nuget:Microsoft.NETCore.App.Runtime.win-arm64 >= 10.0.0, <= 10.0.15(修复: 10.0.16); nuget:Microsoft.NETCore.App.Runtime.win-x64 >= 10.0.0, <= 10.0.15(修复: 10.0.16)
+
+### Letta默认PostgreSQL凭据暴露
+[CVE-2026-150649](https://nvd.nist.gov/vuln/detail/CVE-2026-150649) | P1 重点关注 | 数据库 | CVSS 9.8 | 披露 2026-12-12 | 入库 2026-12-12
+有PoC
+未认证者用letta/letta默认口令登录暴露的5432，读写全部租户数据并可执行系统命令
+复现: 值得 — 直连5432以letta/letta登录，再用COPY FROM PROGRAM执行命令 · 影响面: 自建Letta环境，数据库常暴露公网
+处置: 修改默认数据库口令，禁止将5432暴露公网
+PoC: [hashgraph-online/letta-150649-default-database 0★(仅README)](https://github.com/hashgraph-online/letta-150649-default-database)
+参考: [参考](https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml#L17) · [参考](https://www.lasso.security/vulnerability-database/cve-2026-77936) · [参考](https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml)
 
 ### Fortinet管理设备OFTP SSRF
 [CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
