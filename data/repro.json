@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2026-12-11T12:18:52+00:00",
- "count": 276,
+ "updated_at": "2026-12-12T02:38:56+00:00",
+ "count": 279,
  "count_recommended": 69,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -3813,6 +3813,55 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-140097",
+   "title": "Vite开发服务器文件读取与RCE",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-12",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-11-30",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "访问开发服务器导入/Worker入口，构造外部文件导入",
+   "impact_scope": "前端开发服务器，常暴露内网",
+   "action_zh": "升级Vite并避免将开发服务器暴露公网",
+   "summary_zh": "未授权攻击者向Vite开发服务器注入恶意导入，可读本地文件并执行代码。",
+   "category": "Web框架",
+   "cvss": 9.1,
+   "epss": 0.0233,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-14",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/vitejs/vite",
+     "label": "Exploit-Index vitejs/vite(未验证)(有源码)"
+    }
+   ],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/CHANGELOG.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/vitejs/vite/blob/v8.1.7/packages/vite/CHANGELOG.md"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-136858",
    "title": "TeamCity代理注册绕过可接管代理",
    "first_seen": "2026-12-11",
@@ -6490,6 +6539,68 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-135352",
+   "title": "MSQUIC释放后重用远程RCE",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-12",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-12-11",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "向QUIC服务发送构造报文触发UAF",
+   "impact_scope": "开发库依赖，网络栈组件",
+   "action_zh": "升级microsoft.native.quic到2.5.14",
+   "summary_zh": "未授权攻击者经网络发送恶意QUIC报文，触发释放后重用，可执行代码。",
+   "category": "开发库/依赖",
+   "cvss": 9.8,
+   "epss": 0.02461,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "nuget:microsoft.native.quic.msquic.schannel < 2.5.14(修复: 2.5.14); nuget:microsoft.native.quic.msquic.openssl < 2.5.14(修复: 2.5.14)",
+   "patched": true,
+   "refs": [],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135352",
+   "change_note": null
+  },
+  {
+   "id": "GHSA-xgmw-vgg5-rr4v",
+   "title": ".NET QUIC路径更新释放后重用",
+   "first_seen": "2026-12-12",
+   "last_seen": "2026-12-12",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-12-11",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "需服务端启用QUIC，发送构造的路径更新帧触发引用计数UAF",
+   "impact_scope": "通用运行时库，Windows全线受影响",
+   "action_zh": "升级.NET 10.0.16运行时；无法升级时禁用QUIC/HTTP3",
+   "summary_zh": "远程攻击者构造QUIC路径更新触发接收路径引用计数错误，造成内存破坏，可能导致代码执行",
+   "category": "ERP/业务系统",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "nuget:Microsoft.NETCore.App.Runtime.win-arm64 >= 10.0.0, <= 10.0.15(修复: 10.0.16); nuget:Microsoft.NETCore.App.Runtime.win-x64 >= 10.0.0, <= 10.0.15(修复: 10.0.16)",
+   "patched": true,
+   "refs": [],
+   "link": "https://github.com/advisories/GHSA-xgmw-vgg5-rr4v",
    "change_note": null
   },
   {

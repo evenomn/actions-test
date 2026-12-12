@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-11 12:18 UTC · 共 **276** 条(强烈推荐 69 / 值得 207)
+**更新**: 2026-12-12 02:38 UTC · 共 **279** 条(强烈推荐 69 / 值得 210)
 
 ---
 
@@ -773,6 +773,15 @@ PoC: [assetnote/node2shell-scanner 74★(有源码)](https://github.com/assetnot
 PoC: [adriyansyah-mf/cve-2026-110447 0★(有源码)](https://github.com/adriyansyah-mf/cve-2026-110447) · [sstrobl-osm/php2shell-tools 0★(有源码)](https://github.com/sstrobl-osm/php2shell-tools)
 参考: [参考](https://github.com/CollaboraOnline/richdocumentscode/issues/354) · [参考](https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447)
 
+### Vite开发服务器文件读取与RCE
+[CVE-2026-140097](https://nvd.nist.gov/vuln/detail/CVE-2026-140097) | P0 立即处置 | Web框架 | CVSS 9.1 | EPSS 2.3% | 披露 2026-11-30 | 入库 2026-12-12
+🔥 KEV 在野利用,限期 2026-12-14 | PoC 源码可用
+未授权攻击者向Vite开发服务器注入恶意导入，可读本地文件并执行代码。
+复现: 值得 — 访问开发服务器导入/Worker入口，构造外部文件导入 · 影响面: 前端开发服务器，常暴露内网
+处置: 升级Vite并避免将开发服务器暴露公网
+PoC: [Exploit-Index vitejs/vite(未验证)(有源码)](https://github.com/vitejs/vite)
+参考: [参考](https://github.com/vitejs/vite/blob/v6.4.6/packages/vite/CHANGELOG.md) · [参考](https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/CHANGELOG.md) · [参考](https://github.com/vitejs/vite/blob/v8.1.7/packages/vite/CHANGELOG.md)
+
 ### TeamCity代理注册绕过可接管代理
 [CVE-2026-136858](https://nvd.nist.gov/vuln/detail/CVE-2026-136858) | P0 立即处置 | 开发运维/CI | CVSS 9.1 | EPSS 1.7% | 披露 2026-12-02 | 入库 2026-12-11
 🔥 KEV 在野利用,限期 2026-12-13 | PoC 源码可用
@@ -1247,6 +1256,22 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### MSQUIC释放后重用远程RCE
+[CVE-2026-135352](https://nvd.nist.gov/vuln/detail/CVE-2026-135352) | P1 重点关注 | 开发库/依赖 | CVSS 9.8 | EPSS 2.5% | 披露 2026-12-11 | 入库 2026-12-12
+开源,可源码审计复现
+未授权攻击者经网络发送恶意QUIC报文，触发释放后重用，可执行代码。
+复现: 值得 — 向QUIC服务发送构造报文触发UAF · 影响面: 开发库依赖，网络栈组件
+处置: 升级microsoft.native.quic到2.5.14
+影响: nuget:microsoft.native.quic.msquic.schannel < 2.5.14(修复: 2.5.14); nuget:microsoft.native.quic.msquic.openssl < 2.5.14(修复: 2.5.14)
+
+### .NET QUIC路径更新释放后重用
+[GHSA-xgmw-vgg5-rr4v](https://github.com/advisories/GHSA-xgmw-vgg5-rr4v) | P0 立即处置 | ERP/业务系统 | CVSS 9.8 | 披露 2026-12-11 | 入库 2026-12-12
+开源,可源码审计复现
+远程攻击者构造QUIC路径更新触发接收路径引用计数错误，造成内存破坏，可能导致代码执行
+复现: 值得 — 需服务端启用QUIC，发送构造的路径更新帧触发引用计数UAF · 影响面: 通用运行时库，Windows全线受影响
+处置: 升级.NET 10.0.16运行时；无法升级时禁用QUIC/HTTP3
+影响: nuget:Microsoft.NETCore.App.Runtime.win-arm64 >= 10.0.0, <= 10.0.15(修复: 10.0.16); nuget:Microsoft.NETCore.App.Runtime.win-x64 >= 10.0.0, <= 10.0.15(修复: 10.0.16)
 
 ### Fortinet管理设备OFTP SSRF
 [CVE-2026-126260](https://nvd.nist.gov/vuln/detail/CVE-2026-126260) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
