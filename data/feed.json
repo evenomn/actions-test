@@ -1,358 +1,55 @@
 {
  "version": 3,
- "generated_at": "2026-12-12T20:54:46+00:00",
+ "generated_at": "2026-12-13T09:11:32+00:00",
  "lookback_hours": 5,
- "count": 6,
+ "count": 0,
  "stats": {
-  "total": 6,
-  "by_tier": {
-   "critical": 6
-  },
-  "by_urgency": {
-   "P1 重点关注": 6
-  },
-  "by_category": {
-   "未知": 4,
-   "数据库": 1,
-   "开发库/依赖": 1
-  },
+  "total": 0,
+  "by_tier": {},
+  "by_urgency": {},
+  "by_category": {},
   "kev": 0,
-  "with_poc": 1,
+  "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
  },
  "briefing": [],
- "items": [
-  {
-   "id": "CVE-2026-150649",
-   "tier": "critical",
-   "title": "Letta默认PostgreSQL凭据暴露",
-   "title_zh": "Letta默认PostgreSQL凭据暴露",
-   "summary_zh": "未认证者用letta/letta默认口令登录暴露的5432，读写全部租户数据并可执行系统命令",
-   "published": "2026-12-12T17:19:23.550",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "默认凭据"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml#L17"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.lasso.security/vulnerability-database/cve-2026-77936"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/letta-through-0.16.8-default-postgresql-superuser-credentials-exposed-via-compose-yaml"
-    }
-   ],
-   "poc": [
-    {
-     "url": "https://github.com/hashgraph-online/letta-150649-default-database",
-     "label": "hashgraph-online/letta-150649-default-database 0★(仅README)"
-    }
-   ],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "修改默认数据库口令，禁止将5432暴露公网",
-   "repro_worthy": "值得",
-   "repro_note": "直连5432以letta/letta登录，再用COPY FROM PROGRAM执行命令",
-   "impact_scope": "自建Letta环境，数据库常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
-   "description": "Letta through 0.16.8 contains an insecure default configuration in compose.yaml that exposes the letta_db PostgreSQL superuser on port 5432 with default letta/letta credentials. Remote unauthenticated attackers can log in to read and modify every tenant's agents, messages and secrets, and run OS commands via COPY FROM PROGRAM."
-  },
-  {
-   "id": "CVE-2026-150421",
-   "tier": "critical",
-   "title": "WAVLINK中继器登录缺失认证",
-   "title_zh": "WAVLINK中继器登录缺失认证",
-   "summary_zh": "远程攻击者直接调用/protocol.csp登录处理逻辑即可跳过认证，完全控制设备",
-   "published": "2026-12-12T17:19:19.910",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过",
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/levi-5002/wavlink-firstlogin-auth-bypass"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-150421"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1089967"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "暂无官方修复，限制管理面访问并替换设备",
-   "repro_worthy": "一般",
-   "repro_note": "直接请求/protocol.csp登录逻辑，未校验会话即进入管理功能",
-   "impact_scope": "家用无线中继设备，管理面常暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150421",
-   "description": "A vulnerability was found in WAVLINK WL-WN570HA1-B and WL-WN570HA2 M_V260622. This impacts an unknown function of the file /protocol.csp of the component Login Handler. The manipulation results in missing authentication. The attack can be executed remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way."
-  },
-  {
-   "id": "CVE-2026-150683",
-   "tier": "critical",
-   "title": "Incus集群转发头认证绕过",
-   "title_zh": "Incus集群转发头认证绕过",
-   "summary_zh": "持受限TLS证书者可伪造X-Incus-forwarded-*头冒充管理员，取得集群完全控制",
-   "published": "2026-12-12T17:19:30.110",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证欺骗"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/lxc/incus/commit/13f60bb2c9dd558529734aa88b18b0ca56dc4d6a"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/incus-before-7.7.0-authentication-bypass-via-cluster-forwarded-requestor-headers"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级Incus至7.7.0，限制集群成员证书",
-   "repro_worthy": "一般",
-   "repro_note": "需持受限客户端证书，向其它成员请求加X-Incus-forwarded-*头",
-   "impact_scope": "Incus集群API，内网虚拟化控制面",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683",
-   "description": "Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users by supplying X-Incus-forwarded-* headers on forwarded cluster requests. Attackers can send requests targeting instances on another member with headers claiming local administrator identity, passing permission checks and gaining unrestricted cluster access."
-  },
-  {
-   "id": "CVE-2026-150684",
-   "tier": "critical",
-   "title": "Incus CA证书限制绕过提权",
-   "title_zh": "Incus CA证书限制绕过提权",
-   "summary_zh": "启用CA证书信任时受限客户端可绕过项目限制，经/internal/sql等取得服务器控制权",
-   "published": "2026-12-12T17:19:30.303",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "授权错误"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/lxc/incus/commit/6517962438c1bd3c0e287b9e4e28b9373908b89f"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/lxc/incus/commit/a61b3f37b2bdbe7d824682094b5e4443054b7920"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/lxc/incus/commit/cb76316e743d8379ccebbd90b901046592fa6726"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至7.7.0，关闭core.trust_ca_certificates",
-   "repro_worthy": "一般",
-   "repro_note": "需开启core.trust_ca_certificates，用受限CA证书重编码签名",
-   "impact_scope": "Incus集群控制面，依赖CA信任配置",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150684",
-   "description": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to bypass project restrictions when core.trust_ca_certificates is enabled. Attackers can delete or re-key their trust entry, re-encode certificate signatures, abuse metrics certificates, or call /internal/sql during startup to gain unrestricted server control."
-  },
-  {
-   "id": "CVE-2026-130877",
-   "tier": "critical",
-   "title": "Red Hat控制器令牌泄露提权",
-   "title_zh": "Red Hat控制器令牌泄露提权",
-   "summary_zh": "有secret管理权限的已认证用户可诱导控制器外发服务账号令牌，夺取集群管理员权限",
-   "published": "2026-12-12T19:19:44.563",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "信息泄露"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://access.redhat.com/security/cve/CVE-2026-130877"
-    },
-    {
-     "label": "参考",
-     "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"
-    },
-    {
-     "label": "参考",
-     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2582108"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "跟踪厂商修复，限制secret权限并审计出站",
-   "repro_worthy": "一般",
-   "repro_note": "用可管理secret的账号把provider地址指向自控主机抓取令牌",
-   "impact_scope": "Red Hat集群控制器，云内横向跳板",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130877",
-   "description": "A flaw was found in external-secrets-operator. This issue allows privilege escalation when an authenticated user with permissions to manage secret resources configures provider settings that force the controller to send its internal service account token to an attacker-controlled destination. An attacker can use this intercepted credential to access sensitive cluster data and obtain full cluster administrator privileges."
-  },
-  {
-   "id": "CVE-2026-150703",
-   "tier": "critical",
-   "title": "Postiz计费机器人权限越权",
-   "title_zh": "Postiz计费机器人权限越权",
-   "summary_zh": "机器人所在他服务器的管理员即可调用计费功能，退款、取消订阅并加白名单",
-   "published": "2026-12-12T19:19:47.927",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "授权错误"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·需低权限)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://gadvisory.org/advisories/PSA-2026-ASWZBX"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/gitroomhq/postiz-new-support-bot"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/gitroomhq/postiz-new-support-bot/commit/3f45afd546dca5f12a8abb8d48cdd34a4d62bc52"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级Postiz修复版本，收紧机器人管理员授权",
-   "repro_worthy": "一般",
-   "repro_note": "以机器人加入的其它服务器管理员身份调用计费与退款指令",
-   "impact_scope": "Postiz计费SaaS，影响订阅与资金",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150703",
-   "description": "The Postiz support bot serves the Postiz community server on Discord. Anyone who held the Administrator permission in another server the bot had joined could therefore use every administrator function: change the bot's integrations and settings, add themselves to the billing dashboard's allowed users, and use the billing commands that refund payments and cancel or change subscriptions of Postiz customers."
-  }
- ],
+ "items": [],
  "media": [],
  "commits": [
   {
-   "repo": "apache/activemq",
-   "sha": "ac4558e031f9abcbc088bf2bd1fba1f47141d1c5",
-   "url": "https://github.com/apache/activemq/commit/ac4558e031f9abcbc088bf2bd1fba1f47141d1c5",
-   "title": "fix(docker): pin Eclipse Temurin 25.0.5.1_2-jre for CVE-2026-114938 (Java4Shell)",
-   "date": "2026-12-12T17:20:19",
-   "score": 3,
-   "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-114938"
-  },
-  {
-   "repo": "rust-lang/rust",
-   "sha": "d359bee8ac97eb2b7e2d5c3c76c224513ee256de",
-   "url": "https://github.com/rust-lang/rust/commit/d359bee8ac97eb2b7e2d5c3c76c224513ee256de",
-   "title": "Rollup merge of #167361 - saethlin:gep-in-consts, r=tmiasko",
-   "date": "2026-12-12T15:32:26",
+   "repo": "envoyproxy/envoy",
+   "sha": "aedd5713172effeb011bf75d7ab034aa73fd0cb2",
+   "url": "https://github.com/envoyproxy/envoy/commit/aedd5713172effeb011bf75d7ab034aa73fd0cb2",
+   "title": "golang: fix use-after-free when Go calls back while the stream is destroyed (#50040)",
+   "date": "2026-12-13T04:29:03",
    "score": 2,
    "matched": [
-    "越界读写"
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "envoyproxy/envoy",
+   "sha": "48478653a229ef72c0bda8e66d9fea56b5668461",
+   "url": "https://github.com/envoyproxy/envoy/commit/48478653a229ef72c0bda8e66d9fea56b5668461",
+   "title": "stream_info: build new details before releasing the old ones (#50041)",
+   "date": "2026-12-13T03:48:55",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "openssl/openssl",
+   "sha": "61b560a3bdc2fae1c62329d6174adefdc06781ea",
+   "url": "https://github.com/openssl/openssl/commit/61b560a3bdc2fae1c62329d6174adefdc06781ea",
+   "title": "reduce reallocations in ERR_HANDLE_vset_error",
+   "date": "2026-12-12T23:59:58",
+   "score": 2,
+   "matched": [
+    "格式串"
    ],
    "cve": null
   }
