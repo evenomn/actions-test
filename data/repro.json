@@ -1,8 +1,8 @@
 {
  "schema": 2,
- "updated_at": "2026-12-14T01:10:31+00:00",
- "count": 280,
- "count_recommended": 69,
+ "updated_at": "2026-12-14T10:58:48+00:00",
+ "count": 283,
+ "count_recommended": 71,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
@@ -1490,6 +1490,103 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110264",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-151154",
+   "title": "FusionPBX传真钩子未授权命令注入",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-14",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "呼叫入站传真号码，Caller ID 名置无空格 shell 载荷",
+   "impact_scope": "VoIP/传真服务器，常暴露公网",
+   "action_zh": "升级修复版本；无修复则禁用入站传真并过滤Caller ID特殊字符",
+   "summary_zh": "未授权攻击者呼叫入站传真号码并在Caller ID名注入shell载荷，以FreeSWITCH账户执行命令",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/googlesky/CVE-2026-151154",
+     "label": "googlesky/CVE-2026-151154 0★(有源码)"
+    },
+    {
+     "url": "https://github.com/hashgraph-online/fusionpbx-151154-caller-id-injection",
+     "label": "hashgraph-online/fusionpbx-151154-caller-id-injection 0★(仅README)"
+    }
+   ],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/fax/resources/classes/fax.php#L195"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/switch/resources/scripts/app/fax/resources/scripts/hangup_rx.lua#L405-L426"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/switch/resources/scripts/app/fax/resources/scripts/hangup_rx.lua#L56-L71"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151154",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-151073",
+   "title": "D-Link DIR-820LW未授权RCE",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-13",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权请求 api_name=login，api_page 填入含分号的命令",
+   "impact_scope": "家用/小型办公路由器，常暴露公网",
+   "action_zh": "升级固件至厂商修复版本；无修复时关闭远程管理并限制公网访问",
+   "summary_zh": "未授权攻击者向api_page参数注入shell元字符，可root身份执行任意命令控制路由器",
+   "category": "网络设备",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "D-Link(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/V0idTr4ce/iot-security-advisories/blob/bcaa37f7e033a77b761d6f8e58eeb1e376473cf0/github_public_refs/d-link/dir-820lw/2026.12.13-d-link-dir-820lw-mydlink-dispatcher-api-page-command-injection.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/d-link-dir-820lw-through-1-01alb12-os-command-injection-via-api-page"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151073",
    "change_note": null
   },
   {
@@ -10647,6 +10744,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107194",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-151066",
+   "title": "D-Link DIR-820L上传路径遍历",
+   "first_seen": "2026-12-14",
+   "last_seen": "2026-12-14",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-13",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "向 cfg_op.ccp 上传接口提交含 ../ 的文件名",
+   "impact_scope": "边界路由器，管理面暴露公网",
+   "action_zh": "升级至 2.03B01 之后修复固件；无修复则关闭远程管理",
+   "summary_zh": "未授权攻击者用含../的multipart文件名上传，可创建、覆盖或删除root可写文件",
+   "category": "网络设备",
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "D-Link(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/V0idTr4ce/iot-security-advisories/blob/c526488b6bfe654d41d267f31fe199759c9989f6/github_public_refs/d-link/dir-820l/2026.12.13-d-link-dir-820l-ccp-multipart-filename-traversal.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://legacyfiles.us.dlink.com/DIR-820L/DIR-820L_END_OF_SUPPORT_NOTICE.pdf"
+    },
+    {
+     "label": "参考",
+     "url": "https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151066",
    "change_note": null
   },
   {

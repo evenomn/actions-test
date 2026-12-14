@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-14 01:10 UTC · 共 **280** 条(强烈推荐 69 / 值得 211)
+**更新**: 2026-12-14 10:58 UTC · 共 **283** 条(强烈推荐 71 / 值得 212)
 
 ---
 
@@ -301,6 +301,23 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 处置: 升级至18.11.13/19.3.6/19.4.3/19.5.1等修复版
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
+
+### FusionPBX传真钩子未授权命令注入
+[CVE-2026-151154](https://nvd.nist.gov/vuln/detail/CVE-2026-151154) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-14 | 入库 2026-12-14
+PoC 源码可用
+未授权攻击者呼叫入站传真号码并在Caller ID名注入shell载荷，以FreeSWITCH账户执行命令
+复现: 强烈推荐 — 呼叫入站传真号码，Caller ID 名置无空格 shell 载荷 · 影响面: VoIP/传真服务器，常暴露公网
+处置: 升级修复版本；无修复则禁用入站传真并过滤Caller ID特殊字符
+PoC: [googlesky/CVE-2026-151154 0★(有源码)](https://github.com/googlesky/CVE-2026-151154) · [hashgraph-online/fusionpbx-151154-caller-id-injection 0★(仅README)](https://github.com/hashgraph-online/fusionpbx-151154-caller-id-injection)
+参考: [参考](https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/fax/resources/classes/fax.php#L195) · [参考](https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/switch/resources/scripts/app/fax/resources/scripts/hangup_rx.lua#L405-L426) · [参考](https://github.com/fusionpbx/fusionpbx/blob/5.6.5/app/switch/resources/scripts/app/fax/resources/scripts/hangup_rx.lua#L56-L71)
+
+### D-Link DIR-820LW未授权RCE
+[CVE-2026-151073](https://nvd.nist.gov/vuln/detail/CVE-2026-151073) | P1 重点关注 | 网络设备 | CVSS 9.8 | 披露 2026-12-13 | 入库 2026-12-14
+未授权攻击者向api_page参数注入shell元字符，可root身份执行任意命令控制路由器
+复现: 强烈推荐 — 未授权请求 api_name=login，api_page 填入含分号的命令 · 影响面: 家用/小型办公路由器，常暴露公网
+处置: 升级固件至厂商修复版本；无修复时关闭远程管理并限制公网访问
+影响: D-Link(产品与版本待 NVD/厂商补充)
+参考: [参考](https://github.com/V0idTr4ce/iot-security-advisories/blob/bcaa37f7e033a77b761d6f8e58eeb1e376473cf0/github_public_refs/d-link/dir-820lw/2026.12.13-d-link-dir-820lw-mydlink-dispatcher-api-page-command-injection.md) · [参考](https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264) · [参考](https://www.vulncheck.com/advisories/d-link-dir-820lw-through-1-01alb12-os-command-injection-via-api-page)
 
 ### FortiWeb未授权绕过认证
 [CVE-2026-142383](https://nvd.nist.gov/vuln/detail/CVE-2026-142383) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-10
@@ -1943,6 +1960,14 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### D-Link DIR-820L上传路径遍历
+[CVE-2026-151066](https://nvd.nist.gov/vuln/detail/CVE-2026-151066) | P1 重点关注 | 网络设备 | CVSS 9.1 | 披露 2026-12-13 | 入库 2026-12-14
+未授权攻击者用含../的multipart文件名上传，可创建、覆盖或删除root可写文件
+复现: 值得 — 向 cfg_op.ccp 上传接口提交含 ../ 的文件名 · 影响面: 边界路由器，管理面暴露公网
+处置: 升级至 2.03B01 之后修复固件；无修复则关闭远程管理
+影响: D-Link(产品与版本待 NVD/厂商补充)
+参考: [参考](https://github.com/V0idTr4ce/iot-security-advisories/blob/c526488b6bfe654d41d267f31fe199759c9989f6/github_public_refs/d-link/dir-820l/2026.12.13-d-link-dir-820l-ccp-multipart-filename-traversal.md) · [参考](https://legacyfiles.us.dlink.com/DIR-820L/DIR-820L_END_OF_SUPPORT_NOTICE.pdf) · [参考](https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264)
 
 ### Tinyauth路径引用认证绕过
 [CVE-2026-137182](https://nvd.nist.gov/vuln/detail/CVE-2026-137182) | P1 重点关注 | CVSS 9.1 | 披露 2026-11-30 | 入库 2026-12-01
