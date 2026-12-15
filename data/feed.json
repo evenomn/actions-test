@@ -1,23 +1,22 @@
 {
  "version": 3,
- "generated_at": "2026-12-14T15:54:23+00:00",
+ "generated_at": "2026-12-15T13:22:18+00:00",
  "lookback_hours": 5,
  "count": 12,
  "stats": {
   "total": 12,
   "by_tier": {
-   "critical": 11,
-   "high": 1
+   "critical": 12
   },
   "by_urgency": {
-   "P1 重点关注": 11,
-   "P2 保持关注": 1
+   "P1 重点关注": 12
   },
   "by_category": {
-   "未知": 9,
-   "网络设备": 1,
-   "OA/协同办公": 1,
-   "Web中间件": 1
+   "网络设备": 4,
+   "未知": 4,
+   "Web中间件": 2,
+   "Web框架": 1,
+   "安全设备": 1
   },
   "kev": 0,
   "with_poc": 0,
@@ -27,114 +26,19 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-135912",
+   "id": "CVE-2026-129701",
    "tier": "critical",
-   "title": "Apache CXF JMS反序列化RCE",
-   "title_zh": "Apache CXF JMS反序列化RCE",
-   "summary_zh": "能向被CXF JMS端点消费的目的地发布消息者可触发Java反序列化，导致RCE。",
-   "published": "2026-12-14T12:17:43.910",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": "apache",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/cxf/commit/bfb81ca9f977f5ba8d63fdb94d3812730d257c4b"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/5hv4h87ym0f9c3mx4gksk2obkpfob6m6"
-    },
-    {
-     "label": "参考",
-     "url": "http://www.openwall.com/lists/oss-security/2026/12/11/21"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级至修复版本，限制JMS目的地发布权限并禁用对象消息解码",
-   "repro_worthy": "一般",
-   "repro_note": "向CXF JMS端点消费目的发布含序列化对象消息，需消息发布权限",
-   "impact_scope": "内网JMS中间件/集成总线",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135912",
-   "description": "Apache CXF’s JMS transport refuses inbound ObjectMessages unless allowObjectMessages is enabled, but it always read inbound StreamMessages with StreamMessage.readObject(). With JMS providers whose StreamMessage implementation can decode serialized Java objects, such as the RabbitMQ JMS client in its default configuration, an attacker who can publish messages to a destination consumed by a CXF JMS endpoint or client can trigger Java deserialization, even when allowObjectMessages is disabled."
-  },
-  {
-   "id": "CVE-2026-148997",
-   "tier": "high",
-   "title": "Apache Tika gRPC缺失认证",
-   "title_zh": "Apache Tika gRPC缺失认证",
-   "summary_zh": "服务端启用client-auth-required却未配置信任证书或安全模式时，网络可达客户端可无证调用gRPC。",
-   "published": "2026-12-14T12:17:45.077",
-   "cvss": 8.3,
-   "severity": "HIGH",
-   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": "apache",
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "products": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/883tzhxmym0x7pmdyck03flgh9vr1w91"
-    },
-    {
-     "label": "参考",
-     "url": "http://www.openwall.com/lists/oss-security/2026/12/11/6"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级修复版本，确保--secure并配置可读--trust-cert-collection",
-   "repro_worthy": "一般",
-   "repro_note": "按错误配置启动tika-gRPC后，无客户端证书直接调用gRPC服务",
-   "impact_scope": "内网文档解析gRPC服务",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148997",
-   "description": "Missing Authentication for Critical Function in tika-grpc in Apache Tika 3.0.0-BETA2 through 3.3.2, 4.0.0-alpha-1 and 4.0.0-beta-1 on all platforms allows a client with network access to call the gRPC service without a client certificate via a server started with --client-auth-required but without a readable --trust-cert-collection file, or with --client-auth-required but without --secure. Users are recommended to upgrade to version 3.3.3 or 4.0.0, which fixes this issue."
-  },
-  {
-   "id": "CVE-2026-105940",
-   "tier": "critical",
-   "title": "StreamPipes Cookie反序列化",
-   "title_zh": "StreamPipes Cookie反序列化",
-   "summary_zh": "启用OAuth登录时，未认证攻击者可构造恶意Cookie触发反序列化，造成DoS与SSRF。",
-   "published": "2026-12-14T13:17:45.460",
+   "title": "Grails JWT验签绕过致任意登录",
+   "title_zh": "Grails JWT验签绕过致任意登录",
+   "summary_zh": "持有应用RSA公钥的未授权远程攻击者可伪造加密JWT，绕过签名校验冒充任意用户登录",
+   "published": "2026-12-15T12:19:46.407",
    "cvss": null,
    "severity": null,
    "vector": null,
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
+    "签名校验错误",
     "反序列化(RCE)"
    ],
    "vuln_class": "RCE",
@@ -146,11 +50,50 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://lists.apache.org/thread.html/smkswd6pzvlx0vz8n9vk7ybzv1qv3pof"
-    },
+     "url": "https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": "spring",
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至修复版本，轮换RSA密钥并严格校验JWT签名",
+   "repro_worthy": "一般",
+   "repro_note": "入口为REST加密JWT认证接口；需取得应用RSA公钥后构造令牌",
+   "impact_scope": "内网Web应用认证模块，可越权登录",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129701",
+   "description": "Improper Verification of Cryptographic Signature vulnerability in the encrypted JWT support of Apache Grails Spring Security REST from 7.0.0-M4 through 7.0.17, from 7.1.0 through 7.1.7, from 7.2.0 through 7.2.4, and from 8.0.0-M1 through 8.0.0 allows an unauthenticated remote attacker who has the application's RSA public key to authenticate as any user via a JWT encrypted to that key, which the plugin accepted without a signature when grails.plugin.springsecurity.rest.token.storage.jwt.useEncryp…"
+  },
+  {
+   "id": "CVE-2026-149353",
+   "tier": "critical",
+   "title": "安全设备管理口 固定响应登录绕过",
+   "title_zh": "安全设备管理口 固定响应登录绕过",
+   "summary_zh": "未授权攻击者访问管理端口提交固定响应即清空管理账号，随后用全设备通用的默认SUPER_ADMIN接管",
+   "published": "2026-12-15T10:19:57.950",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "初始化不安全(默认凭据)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
     {
      "label": "参考",
-     "url": "http://www.openwall.com/lists/oss-security/2026/12/11/35"
+     "url": "https://turingpoint.de/en/advisories/tp-2026-179/"
     }
    ],
    "poc": [],
@@ -160,24 +103,126 @@
    "kev_due": null,
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P2 保持关注",
-   "action_zh": "升级至0.99.0，启用OAuth时限制Cookie输入",
+   "urgency": "P1 重点关注",
+   "action_zh": "暂无官方修复说明，隔离管理口并禁用出厂重置入口",
    "repro_worthy": "一般",
-   "repro_note": "启用OAuth登录后，向登录流程发送伪造Cookie触发反序列化",
-   "impact_scope": "内网数据管道平台",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105940",
-   "description": "Deserialization of untrusted data vulnerability in Apache StreamPipes. With OAuth login enabled, unauthenticated attackers can trigger Java deserialization of a crafted cookie, leading to denial of service and server-side request forgery. This issue affects Apache StreamPipes: from 0.97.0 before 0.99.0. Users are recommended to upgrade to version 0.99.0, which fixes the issue."
+   "repro_note": "向管理口重置入口提交固定响应清除账号，再用默认口令登录",
+   "impact_scope": "安全设备管理口，内网可达即失陷",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149353",
+   "description": "The alternative login for the factory reset accepts a fixed response outside the reset window. An unauthenticated attacker who reaches the management port deletes all management accounts, after which a default SUPER_ADMIN account applies that is identical on every device."
   },
   {
-   "id": "CVE-2026-151104",
+   "id": "CVE-2026-151622",
    "tier": "critical",
-   "title": "未知产品OS命令注入高危漏洞",
-   "title_zh": "未知产品OS命令注入高危漏洞",
-   "summary_zh": "未披露产品与入口，攻击者可触发OS命令注入执行任意命令，具体利用条件未知。",
-   "published": "2026-12-14T11:19:37.933",
+   "title": "Linksys路由器httpd认证绕过",
+   "title_zh": "Linksys路由器httpd认证绕过",
+   "summary_zh": "远程未授权攻击者可绕过httpd认证访问管理功能，进而完全控制设备配置",
+   "published": "2026-12-15T12:20:19.463",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/limou89/vul/blob/main/Linksys_WRT54GL_apply.cgi_session.cgi_Gozila.cgi_Authentication_Bypass.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-151622"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1126345"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "型号已停止维护，建议替换并禁止管理口公网暴露",
+   "repro_worthy": "一般",
+   "repro_note": "远程访问httpd管理接口，构造未带认证的请求即可访问受保护功能",
+   "impact_scope": "老旧家用路由器，公网暴露可被接管",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151622",
+   "description": "A security vulnerability has been detected in Linksys WRT54GL 4.30.18. Impacted is an unknown function of the component httpd. Such manipulation leads to missing authentication. The attack may be launched remotely. The exploit has been disclosed publicly and may be used."
+  },
+  {
+   "id": "CVE-2026-151623",
+   "tier": "critical",
+   "title": "Linksys E2500 认证绕过",
+   "title_zh": "Linksys E2500 认证绕过",
+   "summary_zh": "远程未授权攻击者通过操纵http_passwd参数绕过httpd认证，可接管设备管理权限",
+   "published": "2026-12-15T12:20:19.733",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "认证绕过",
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/limou89/vul/blob/main/Linksys_E2500_tmUnblock.cgi_Authentication_Bypass.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-151623"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1126346"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "E2500已停止更新，建议更换设备并限制管理口访问",
+   "repro_worthy": "一般",
+   "repro_note": "httpd接口传入特制http_passwd参数触发认证缺失",
+   "impact_scope": "老旧家用路由器，公网暴露可被接管",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151623",
+   "description": "A vulnerability was detected in Linksys E2500 2.0.00.001. The affected element is an unknown function of the component httpd. Performing a manipulation of the argument http_passwd results in missing authentication. Remote exploitation of the attack is possible. The exploit is now public and may be used."
+  },
+  {
+   "id": "CVE-2026-151994",
+   "tier": "critical",
+   "title": "D-Link M32 上传功能命令注入",
+   "title_zh": "D-Link M32 上传功能命令注入",
+   "summary_zh": "远程攻击者可利用flupl上传处理程序注入操作系统命令，执行任意代码控制路由器",
+   "published": "2026-12-15T12:20:22.600",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -193,15 +238,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/Zimo-666/cves/tree/main/fanvil-i16s/01-websocket-diagnostic-command-injection"
+     "url": "https://gist.github.com/ReKon64/a1b778fefc386da5bafe82009ea8ccf5"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151104"
+     "url": "https://vuldb.com/cve/CVE-2026-151994"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1096302"
+     "url": "https://vuldb.com/submit/1126948"
     }
    ],
    "poc": [],
@@ -212,30 +257,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "确认受影响产品并升级；无法确认时限制接口访问",
+   "action_zh": "升级至厂商最新固件，关闭公网远程管理功能",
    "repro_worthy": "一般",
-   "repro_note": "入口与参数未披露，需先确认受影响产品",
-   "impact_scope": "未知产品，影响面待评估",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151104",
-   "description": "A security vulnerability has been detected in Fanvil i16S up to 2.12.19. This affects an unknown part of the file /customer/bin/I10V of the component Diagnostic Endpoint. Such manipulation leads to os command injection. It is possible to launch the attack remotely. The exploit has been disclosed publicly and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "repro_note": "向flupl上传处理接口提交特制文件名/参数注入系统命令",
+   "impact_scope": "消费级Mesh路由器，家庭与分支出口",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151994",
+   "description": "A vulnerability was detected in D-Link AQUILA PRO AI M32 1.03.01/1.10B02. This issue affects some unknown processing of the file /usr/bin/httpd of the component flupl Upload Handler. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit is now public and may be used."
   },
   {
-   "id": "CVE-2026-151105",
+   "id": "CVE-2026-151568",
    "tier": "critical",
-   "title": "Fanvil V64 XGUI命令注入RCE",
-   "title_zh": "Fanvil V64 XGUI命令注入RCE",
-   "summary_zh": "V64的XGUI嵌入式Web服务存在OS命令注入，可远程触发执行任意命令，利用前置条件未明。",
-   "published": "2026-12-14T11:19:38.390",
+   "title": "D-Link DIR-505L HNAP越权",
+   "title_zh": "D-Link DIR-505L HNAP越权",
+   "summary_zh": "远程攻击者可利用 HNAP 接口授权错误，未授权访问设备管理功能，造成配置被篡改。",
+   "published": "2026-12-15T10:20:02.650",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
+    "CWE-285",
+    "授权错误"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -244,15 +289,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/Zimo-666/cves/tree/main/fanvil-v64/01-websocket-diagnostic-command-injection"
+     "url": "https://github.com/limou89/vul/blob/main/D-Link_DIR-505L_A1_HNAP1_Unauthenticated_Administrative_Actions.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151105"
+     "url": "https://vuldb.com/cve/CVE-2026-151568"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1096305"
+     "url": "https://vuldb.com/submit/1124760"
     }
    ],
    "poc": [],
@@ -263,30 +308,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "暂无官方修复，限制XGUI管理口暴露并禁用远程管理",
+   "action_zh": "关闭 HNAP 公网访问并升级固件，无法升级则替换",
    "repro_worthy": "一般",
-   "repro_note": "远程访问XGUI Web服务触发命令注入，入口与参数未详述",
-   "impact_scope": "企业IP话机Web管理面",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151105",
-   "description": "A vulnerability was detected in Fanvil V64 up to 2.12.17.7/2.12.26.1. This vulnerability affects unknown code of the component XGUI Embedded Web Server. Performing a manipulation results in os command injection. The attack can be initiated remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "repro_note": "远程访问 HNAP 接口，触发授权校验错误",
+   "impact_scope": "老旧家用路由器，公网暴露风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151568",
+   "description": "A flaw has been found in D-Link DIR-505L 1.03.B07. Affected by this vulnerability is an unknown functionality of the component HNAP Interface. Executing a manipulation can lead to incorrect authorization. The attack may be performed from remote. The exploit has been published and may be used."
   },
   {
-   "id": "CVE-2026-151118",
+   "id": "CVE-2026-151571",
    "tier": "critical",
-   "title": "TRENDnet路由器Web命令注入RCE",
-   "title_zh": "TRENDnet路由器Web命令注入RCE",
-   "summary_zh": "通过NewInternalClient/NewProtocol/NewRemoteHost参数触发OS命令注入，可远程执行任意命令。",
-   "published": "2026-12-14T14:17:15.597",
+   "title": "D-Link DIR-651 越权重置LED",
+   "title_zh": "D-Link DIR-651 越权重置LED",
+   "summary_zh": "远程攻击者可调用 /mp_mode.ccp 的 resetLed 参数，因缺失授权可越权重置设备 LED。",
+   "published": "2026-12-15T10:20:03.577",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
+    "缺失授权(越权)",
+    "授权错误"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -295,15 +340,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/tew-635brm/1.00.1c/TEW635BRM-F5/README.md"
+     "url": "https://github.com/limou89/vul/blob/main/D-Link_DIR-651_B02_mp_mode.ccp_Unauthenticated_Factory_Reset.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151118"
+     "url": "https://vuldb.com/cve/CVE-2026-151571"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1097080"
+     "url": "https://vuldb.com/submit/1124764"
     }
    ],
    "poc": [],
@@ -314,30 +359,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "暂无官方修复，停用远程管理并限制路由器管理界面访问",
+   "action_zh": "升级固件或关闭远程管理，限制 /mp_mode.ccp 访问",
    "repro_worthy": "一般",
-   "repro_note": "向路由器Web接口提交NewInternalClient等参数注入命令，需确认认证要求",
-   "impact_scope": "边界路由器/网关",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151118",
-   "description": "A vulnerability was found in TRENDnet TEW-635BRM up to 20261115. This affects the function addPortForward/delPortForward of the file /usr/sbin/upnpd. The manipulation of the argument NewInternalClient/NewProtocol/NewRemoteHost results in os command injection. The attack can be launched remotely. The exploit has been made public and could be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "repro_note": "未授权访问 /mp_mode.ccp，修改 resetLed 参数",
+   "impact_scope": "老旧家用路由器，内网设备风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151571",
+   "description": "A vulnerability was determined in D-Link DIR-651 1.10NA B02. This vulnerability affects unknown code of the file /mp_mode.ccp. This manipulation of the argument resetLed causes missing authorization. The attack can be initiated remotely. The exploit has been publicly disclosed and may be utilized."
   },
   {
-   "id": "CVE-2026-151156",
+   "id": "CVE-2026-151621",
    "tier": "critical",
-   "title": "锐捷ReyeeOS发现服务命令注入",
-   "title_zh": "锐捷ReyeeOS发现服务命令注入",
-   "summary_zh": "EasyDiscovery守护进程处理networkId参数未过滤，可远程注入OS命令执行任意代码。",
-   "published": "2026-12-14T14:17:15.863",
+   "title": "Belkin F7D4301 管理端缺失认证",
+   "title_zh": "Belkin F7D4301 管理端缺失认证",
+   "summary_zh": "远程攻击者可未认证访问 HTTP 管理服务器的部分功能，获取设备管理权限并篡改配置。",
+   "published": "2026-12-15T10:20:06.320",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
+    "认证绕过",
+    "缺失认证"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
    "products": [],
@@ -346,15 +391,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/graphworlok/reyee-firmware-analysis"
+     "url": "https://github.com/limou89/vul/blob/main/Belkin_F7D4301_v1_nvramdl.cgi_nvramul.cgi_Unauthenticated_Configuration_Backup_Restore.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151156"
+     "url": "https://vuldb.com/cve/CVE-2026-151621"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1122319"
+     "url": "https://vuldb.com/submit/1126294"
     }
    ],
    "poc": [],
@@ -365,30 +410,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "联系锐捷获取修复；隔离EasyDiscovery端口并限制管理网访问",
+   "action_zh": "升级固件，禁用 WAN 侧 Web 管理并限制访问",
    "repro_worthy": "一般",
-   "repro_note": "向EasyDiscovery服务发送特制networkId参数触发命令注入",
-   "impact_scope": "内网锐捷网络设备",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151156",
-   "description": "A security vulnerability has been detected in Ruijie ReyeeOS 2.248. Impacted is an unknown function of the component Easydisc SON EasyDiscovery Discovery Daemon. Such manipulation of the argument networkId leads to os command injection. The attack can be executed remotely. The exploit has been disclosed publicly and may be used."
+   "repro_note": "远程访问 HTTP 管理服务，未认证调用受保护功能",
+   "impact_scope": "老旧家用路由器，管理面暴露风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151621",
+   "description": "A weakness has been identified in Belkin F7D4301 1.00.30. This issue affects some unknown processing of the component HTTP Web Management Server. This manipulation causes missing authentication. The attack may be initiated remotely. The exploit has been made available to the public and could be used for attacks."
   },
   {
-   "id": "CVE-2026-151117",
+   "id": "CVE-2026-151616",
    "tier": "critical",
-   "title": "未知设备c4_IPAddr命令注入",
-   "title_zh": "未知设备c4_IPAddr命令注入",
-   "summary_zh": "c4_IPAddr与policy_name参数可触发OS命令注入执行任意命令，受影响产品未明。",
-   "published": "2026-12-14T14:17:15.343",
+   "title": "D-Link DIR-651 登录参数越权",
+   "title_zh": "D-Link DIR-651 登录参数越权",
+   "summary_zh": "远程攻击者可向 /get_set.ccp 传入 loginInfo_Password 参数，借授权错误绕过认证。",
+   "published": "2026-12-15T10:20:04.557",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "命令注入",
-    "命令注入(RCE)"
+    "CWE-285",
+    "授权错误"
    ],
-   "vuln_class": "RCE",
+   "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -397,15 +442,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/tew-635brm/1.00.1c/TEW635BRM-F4/README.md"
+     "url": "https://github.com/limou89/vul/blob/main/D-Link_DIR-651_B02_get_set.ccp_Read-Only_User_Admin_Credential_Overwrite.md"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151117"
+     "url": "https://vuldb.com/cve/CVE-2026-151616"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1097079"
+     "url": "https://vuldb.com/submit/1126287"
     }
    ],
    "poc": [],
@@ -416,20 +461,20 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "确认受影响产品并升级；限制相关管理接口的网络访问",
+   "action_zh": "升级固件或关闭远程管理，限制 /get_set.ccp 访问",
    "repro_worthy": "一般",
-   "repro_note": "向相关接口提交c4_IPAddr/policy_name注入命令，产品入口未明",
-   "impact_scope": "未知网络设备管理面",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151117",
-   "description": "A vulnerability has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this issue is the function ping_test/vpn_connect/vpn_drop of the file /usr/sbin/setup.cgi. The manipulation of the argument c4_IPAddr/policy_name leads to os command injection. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "repro_note": "远程请求 /get_set.ccp，构造 loginInfo_Password 参数",
+   "impact_scope": "老旧家用路由器，内网设备风险",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151616",
+   "description": "A vulnerability has been found in D-Link DIR-651 1.10NA B02. Affected is the function callback_ccp_get_set of the file /get_set.ccp of the component ncc. Such manipulation of the argument loginInfo_Password_1.1.1.0.0 leads to incorrect authorization. The attack may be performed from remote. The exploit has been disclosed to the public and may be used."
   },
   {
-   "id": "CVE-2026-151106",
+   "id": "CVE-2026-151937",
    "tier": "critical",
-   "title": "OA协同系统栈溢出高危漏洞",
-   "title_zh": "OA协同系统栈溢出高危漏洞",
-   "summary_zh": "受影响OA系统存在栈溢出内存破坏，可能远程执行代码，具体产品与入口未披露。",
-   "published": "2026-12-14T12:17:45.853",
+   "title": "未授权 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-15T12:20:22.077",
    "cvss": 10.0,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
@@ -448,15 +493,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/Zimo-666/cves/tree/main/blackvue-k970x-plus/02-log-cgi-query-string-overflow"
+     "url": "https://fw.draytek.com.tw/Vigor2962/Firmware/v4.4.6.4/Vigor2962_v4.4.6.4.zip"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151106"
+     "url": "https://github.com/yikesoftware/draytek_drayos_dns_cname_stack_overflow"
     },
     {
      "label": "参考",
-     "url": "https://vuldb.com/submit/1096313"
+     "url": "https://vuldb.com/cve/CVE-2026-151937"
     }
    ],
    "poc": [],
@@ -467,81 +512,30 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "确认受影响OA产品并升级；限制协同系统公网暴露",
-   "repro_worthy": "一般",
-   "repro_note": "栈溢出入口与参数未披露，需先确认OA产品及版本",
-   "impact_scope": "OA协同办公系统",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151106",
-   "description": "A flaw has been found in BlackVue K970X Plus 1.003. This issue affects the function main of the file /res/System/www/blackvue_log.cgi of the component Boa CGI. Executing a manipulation of the argument path can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151937",
+   "description": "A security flaw has been discovered in DrayTek Vigor2962, Vigor2962P, Vigor3910, Vigor3912 and Vigor3912S up to 4.4.6.3. Affected by this vulnerability is an unknown functionality of the component DrayOS DNS Response Handler. The manipulation results in stack-based buffer overflow. The attack may be launched remotely. The exploit has been released to the public and may be used for attacks. Upgrading to version 4.4.6.4 addresses this issue. Upgrading the affected component is recommended."
   },
   {
-   "id": "CVE-2026-151116",
+   "id": "CVE-2026-102440",
    "tier": "critical",
-   "title": "TRENDnet路由器越界写入RCE",
-   "title_zh": "TRENDnet路由器越界写入RCE",
-   "summary_zh": "mini_httpd组件存在越界写入，可远程触发内存破坏并可能执行代码，利用条件未明。",
-   "published": "2026-12-14T13:17:54.030",
-   "cvss": 10.0,
+   "title": "Matter 越界写入",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-15T10:19:49.400",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "内存破坏",
     "越界写入"
    ],
    "vuln_class": null,
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/tew-635brm/1.00.1c/TEW635BRM-F1/README.md"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151116"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097078"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "暂无官方修复，限制管理Web暴露并停用远程管理",
-   "repro_worthy": "一般",
-   "repro_note": "向mini_httpd管理服务发送特制请求触发越界写入，入口未详述",
-   "impact_scope": "边界路由器管理面",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151116",
-   "description": "A flaw has been found in TRENDnet TEW-635BRM up to 20261115. Affected by this vulnerability is an unknown functionality of the component mini_httpd. Executing a manipulation can lead to out-of-bounds write. It is possible to launch the attack remotely. The exploit has been published and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
-  },
-  {
-   "id": "CVE-2026-151641",
-   "tier": "critical",
-   "title": "ToolJet低代码平台SQL注入",
-   "title_zh": "ToolJet低代码平台SQL注入",
-   "summary_zh": "Builder账户可经join_tables或列默认值注入SQL，越权访问其他工作区数据，超级用户可执行主机命令。",
-   "published": "2026-12-14T15:18:14.873",
-   "cvss": 9.9,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SQL注入"
-   ],
-   "vuln_class": "SQL注入",
-   "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
@@ -549,15 +543,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/ToolJet/ToolJet/blob/v4.0.4-beta/server/src/modules/tooljet-db/services/tooljet-db-data-operations.service.ts#L1044-L1062"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ToolJet/ToolJet/blob/v4.0.4-beta/server/src/modules/tooljet-db/services/tooljet-db-table-operations.service.ts#L1836-L1865"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ToolJet/ToolJet/blob/v4.0.4-beta/server/src/modules/tooljet-db/services/tooljet-db-table-operations.service.ts#L510-L512"
+     "url": "https://psirt.bosch.com/security-advisories/BOSCH-SA-829312.html"
     }
    ],
    "poc": [],
@@ -568,27 +554,28 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至4.0.11-lts，限制Builder权限并校验SQL参数",
-   "repro_worthy": "一般",
-   "repro_note": "使用Builder账户在buildJoinQuery的join_tables或列默认值注入SQL",
-   "impact_scope": "内网低代码数据平台",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151641",
-   "description": "ToolJet before 4.0.11-lts contains an sql injection vulnerability that allows builder accounts to execute SQL as the ToolJet Database admin by injecting unescaped join and column default values. Attackers can inject SQL through buildJoinQuery() join_tables fields, column defaults, or privilege-check schema names to access other workspaces' tables or execute host commands when superuser."
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102440",
+   "description": "An out-of-bounds write vulnerability (CWE-787) in the Matter bridge service of the Bosch Smart Home Controller II (BSHC2) firmware versions 10.21 before 10.37.6721-6215 allows an attacker on the same local network to execute arbitrary code on the device via TCP port 2324. Code execution occurs in the context of the affected service, which does not run as root. The vulnerable service is only reachable when the Matter bridge feature is enabled."
   },
   {
-   "id": "CVE-2026-151115",
+   "id": "CVE-2026-149352",
    "tier": "critical",
-   "title": "TEW-635BRM路由器文件包含",
-   "title_zh": "TEW-635BRM路由器文件包含",
-   "summary_zh": "远程攻击者经setup.cgi的savetopath参数触发文件包含，可读取或执行任意文件",
-   "published": "2026-12-14T13:17:53.780",
+   "title": "XPath CWE-643",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-15T10:19:57.773",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "CWE-73"
+    "CWE-643",
+    "SSRF"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -599,15 +586,7 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/tew-635brm/1.00.1c/TEW635BRM-F3/README.md"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-151115"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1097077"
+     "url": "https://turingpoint.de/advisories/tp-2026-178/"
     }
    ],
    "poc": [],
@@ -618,82 +597,60 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "厂商未响应且暂无官方修复，停用远程管理并限制管理接口访问",
-   "repro_worthy": "一般",
-   "repro_note": "访问setup.cgi的vi_save，操控savetopath参数触发文件包含",
-   "impact_scope": "老旧家用路由器，管理接口暴露风险",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151115",
-   "description": "A vulnerability was detected in TRENDnet TEW-635BRM 1.00.1C. Affected is the function vi_save of the file setup.cgi. Performing a manipulation of the argument savetopath/outlog_Display results in file inclusion. It is possible to initiate the attack remotely. The exploit is now public and may be used. The vendor was contacted early about this disclosure but did not respond in any way."
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149352",
+   "description": "An enrolled client system passes an XPath filter that the connector evaluates with document access enabled. Through it the client reads the management key store from an internal service that requires no authentication and issues itself a token with the role SUPER_ADMIN."
   }
  ],
- "media": [],
+ "media": [
+  {
+   "title": "Ethereum Explorer Etherscan Confirms Server Compromise Following Active NemesIIS and IIS2Bleed Exploitation",
+   "link": "https://sh3llc0d3.com/blog/ethereum-explorer-etherscan-confirms-server-compromise-following-active-nemesiis-and-iis2bleed-exploitation/",
+   "cves": [
+    "CVE-2026-142748"
+   ]
+  },
+  {
+   "title": "Amnesty International and Lighthouse Reports Expose U.S. Firm Kryptos Logic as Core Zero-Day Supplier for Intellexa's Predator Spyware",
+   "link": "https://sh3llc0d3.com/blog/amnesty-international-and-lighthouse-reports-expose-us-firm-kryptos-logic-as-core-zero-day-supplier-for-intellexas-predator-spyware/",
+   "cves": []
+  },
+  {
+   "title": "CISA Aviation ICS Alert (ICSA-26-344-03): Four Unpatched Flaws in Dynon SkyView HDX Flight Displays Expose Autopilot Servo Interlock Bypass",
+   "link": "https://sh3llc0d3.com/blog/cisa-aviation-ics-alert-icsa-26-344-03-four-unpatched-flaws-in-dynon-skyview-hdx-flight-displays-expose-autopilot-servo-interlock-bypass/",
+   "cves": []
+  },
+  {
+   "title": "Microsoft Emergency OOB IIS Zero-Day (CVE-2026-105519): Separate From NemesIIS and Actively Exploited Against Forms Auth",
+   "link": "https://sh3llc0d3.com/blog/microsoft-emergency-oob-iis-zero-day-cve-2026-105519-separate-from-nemesiis-and-actively-exploited-against-forms-auth/",
+   "cves": [
+    "CVE-2026-105519"
+   ]
+  }
+ ],
  "commits": [
   {
-   "repo": "openssl/openssl",
-   "sha": "2aea48e339a5bf5c21e2bf62f8e330495e84c7fb",
-   "url": "https://github.com/openssl/openssl/commit/2aea48e339a5bf5c21e2bf62f8e330495e84c7fb",
-   "title": "Stop the ECH inner transcript growing across ClientHellos",
-   "date": "2026-12-14T11:19:34",
-   "score": 3,
+   "repo": "envoyproxy/envoy",
+   "sha": "58b1c7915b906986ed487883cf8068ff2e9c2419",
+   "url": "https://github.com/envoyproxy/envoy/commit/58b1c7915b906986ed487883cf8068ff2e9c2419",
+   "title": "mcp: Prevent use-after-move in McpRouterFilter::lazyInitSingleBackend() (#49984)",
+   "date": "2026-12-15T05:55:54",
+   "score": 4,
    "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-123780"
-  },
-  {
-   "repo": "openssl/openssl",
-   "sha": "84a0df0e87c7c64f02d7f5ccc92442f6c7022ffb",
-   "url": "https://github.com/openssl/openssl/commit/84a0df0e87c7c64f02d7f5ccc92442f6c7022ffb",
-   "title": "asn1: reject cached encodings longer than INT_MAX",
-   "date": "2026-12-14T11:18:07",
-   "score": 3,
-   "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-120667"
-  },
-  {
-   "repo": "openssl/openssl",
-   "sha": "a9828f10218c24d0cc83fda80fd2a009493bc8ef",
-   "url": "https://github.com/openssl/openssl/commit/a9828f10218c24d0cc83fda80fd2a009493bc8ef",
-   "title": "Test that a ServerHello cannot reverse an ECH rejection in a HRR",
-   "date": "2026-12-14T11:08:39",
-   "score": 3,
-   "matched": [
-    "CVE"
-   ],
-   "cve": "CVE-2026-120665"
-  },
-  {
-   "repo": "php/php-src",
-   "sha": "48da83864a3d458f6306d7a2b064f5b22d5107ec",
-   "url": "https://github.com/php/php-src/commit/48da83864a3d458f6306d7a2b064f5b22d5107ec",
-   "title": "ext/dom: Fix use-after-free when an HTML processing instruction sits between text nodes",
-   "date": "2026-12-14T15:20:38",
-   "score": 2,
-   "matched": [
-    "UAF"
+    "安全修复",
+    "漏洞相关"
    ],
    "cve": null
   },
   {
-   "repo": "haproxy/haproxy",
-   "sha": "ca8baac1eab22ca6f6d42a543d1ecb49c57b27d2",
-   "url": "https://github.com/haproxy/haproxy/commit/ca8baac1eab22ca6f6d42a543d1ecb49c57b27d2",
-   "title": "BUG/MEDIUM: backend: queue the evicted idle conn under the idle lock",
-   "date": "2026-12-14T14:46:25",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "haproxy/haproxy",
-   "sha": "8f0883ab3e828de72c507ceab46358cc6bd96962",
-   "url": "https://github.com/haproxy/haproxy/commit/8f0883ab3e828de72c507ceab46358cc6bd96962",
-   "title": "BUG/MINOR: server-state: reject HCHK_STATUS_UNKNOWN as check status",
-   "date": "2026-12-14T13:07:11",
+   "repo": "openbsd/src",
+   "sha": "2606dabb9396119cf0806018e1aed8e64175d671",
+   "url": "https://github.com/openbsd/src/commit/2606dabb9396119cf0806018e1aed8e64175d671",
+   "title": "rpki-client: improve roa_validate()",
+   "date": "2026-12-15T08:13:46",
    "score": 2,
    "matched": [
     "越界读写"
@@ -701,23 +658,23 @@
    "cve": null
   },
   {
-   "repo": "zabbix/zabbix",
-   "sha": "730409feb3b0d11f260cfdd1083096a639929ff4",
-   "url": "https://github.com/zabbix/zabbix/commit/730409feb3b0d11f260cfdd1083096a639929ff4",
-   "title": "........S. [DEV-5413] fixed out-of-bounds read in LLD function macro parameters when the macro contains an expression ma",
-   "date": "2026-12-14T11:49:51",
+   "repo": "openbsd/src",
+   "sha": "ab385a222bad7cd9eed2f246a1d452e92e42c598",
+   "url": "https://github.com/openbsd/src/commit/ab385a222bad7cd9eed2f246a1d452e92e42c598",
+   "title": "while we're here, add support for \"verify-required\" for UV FIDO keys",
+   "date": "2026-12-15T05:13:24",
    "score": 2,
    "matched": [
-    "越界读写"
+    "安全修复"
    ],
    "cve": null
   },
   {
-   "repo": "haproxy/haproxy",
-   "sha": "dfc981a81d022ff8a6d80e085942251331dd1647",
-   "url": "https://github.com/haproxy/haproxy/commit/dfc981a81d022ff8a6d80e085942251331dd1647",
-   "title": "DOC: security: strengthen the wording and clarify strict expectations",
-   "date": "2026-12-14T11:05:53",
+   "repo": "openbsd/src",
+   "sha": "cd66cb8ead15274c21b2ad37bd2c88a9b049782c",
+   "url": "https://github.com/openbsd/src/commit/cd66cb8ead15274c21b2ad37bd2c88a9b049782c",
+   "title": "add support for no-touch-required in sshsig allowed_signers files",
+   "date": "2026-12-15T05:03:26",
    "score": 2,
    "matched": [
     "安全修复"
