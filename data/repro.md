@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-15 13:22 UTC · 共 **283** 条(强烈推荐 71 / 值得 212)
+**更新**: 2026-12-15 17:01 UTC · 共 **293** 条(强烈推荐 71 / 值得 222)
 
 ---
 
@@ -976,6 +976,41 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### CVE-2026-151302
+[CVE-2026-151302](https://nvd.nist.gov/vuln/detail/CVE-2026-151302) | P1 重点关注 | Web中间件 | CVSS 10.0 | EPSS 3.2% | 披露 2026-12-14 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://github.com/wangjunchao187-beep/vulnerability-report/blob/main/Tenda_W18E_V2.0_V16.01.0.23(5258)_Command_Injection_Report_EN.docx) · [参考](https://vuldb.com/cve/CVE-2026-151302) · [参考](https://vuldb.com/submit/1122987)
+
+### CVE-2026-152160
+[CVE-2026-152160](https://nvd.nist.gov/vuln/detail/CVE-2026-152160) | P1 重点关注 | OA/协同办公 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://github.com/Zhaoyang-haha/NC63-cves/tree/main/04-wakeup-wps-command-injection) · [参考](https://vuldb.com/cve/CVE-2026-152160) · [参考](https://vuldb.com/submit/1097074)
+
+### CVE-2026-151623
+[CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://github.com/limou89/vul/blob/main/Linksys_E2500_tmUnblock.cgi_Authentication_Bypass.md) · [参考](https://vuldb.com/cve/CVE-2026-151623) · [参考](https://vuldb.com/submit/1126346)
+
+### CVE-2025-33021
+[CVE-2025-33021](https://nvd.nist.gov/vuln/detail/CVE-2025-33021) | P1 重点关注 | 容器/虚拟化 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-33021/)
+
+### CVE-2026-152161
+[CVE-2026-152161](https://nvd.nist.gov/vuln/detail/CVE-2026-152161) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://github.com/Zhaoyang-haha/NC63-cves/tree/main/05-tools-ping-injection) · [参考](https://vuldb.com/cve/CVE-2026-152161) · [参考](https://vuldb.com/submit/1097075)
+
+### CVE-2026-152163
+[CVE-2026-152163](https://nvd.nist.gov/vuln/detail/CVE-2026-152163) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://gist.github.com/H3rmesk1t/0e01f9c3ceb7e12c4af67a344d284ae2) · [参考](https://vuldb.com/cve/CVE-2026-152163) · [参考](https://vuldb.com/submit/1127899)
+
+### CVE-2026-152164
+[CVE-2026-152164](https://nvd.nist.gov/vuln/detail/CVE-2026-152164) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://gist.github.com/ReKon64/58eb0043351183cb3c6fc5ca37a5725b) · [参考](https://vuldb.com/cve/CVE-2026-152164) · [参考](https://vuldb.com/submit/1127000)
+
 ### D-Link摄像头RTSP认证头栈溢出
 [CVE-2026-145892](https://nvd.nist.gov/vuln/detail/CVE-2026-145892) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
 远程攻击者向RTSP服务提交超长Username，ValidateAuthorizationHeader发生栈溢出，可致崩溃或执行代码
@@ -1238,6 +1273,16 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-150496
+[CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-150496) · [参考](https://access.redhat.com/security/vulnerabilities/RHSB-2026-022)
+
+### CVE-2026-152162
+[CVE-2026-152162](https://nvd.nist.gov/vuln/detail/CVE-2026-152162) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://github.com/ruanyi101/router-firmware-security-advisories/tree/main/tew-635brm/1.00.1c/TEW635BRM-F7) · [参考](https://vuldb.com/cve/CVE-2026-152162) · [参考](https://vuldb.com/submit/1112915)
+
 ### CVE-2026-16884
 [CVE-2026-16884](https://nvd.nist.gov/vuln/detail/CVE-2026-16884) | P1 重点关注 | ERP/业务系统 | CVSS 9.9 | 披露 2026-11-07 | 入库 2026-11-07
 复现: 值得
@@ -1273,6 +1318,12 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-145393
+[CVE-2026-145393](https://nvd.nist.gov/vuln/detail/CVE-2026-145393) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.9% | 披露 2026-12-14 | 入库 2026-12-15
+复现: 值得
+影响: Apple(产品与版本待 NVD/厂商补充)
+参考: [参考](https://support.apple.com/en-us/150143) · [参考](https://support.apple.com/en-us/150144) · [参考](https://support.apple.com/en-us/150145)
 
 ### MSQUIC释放后重用远程RCE
 [CVE-2026-135352](https://nvd.nist.gov/vuln/detail/CVE-2026-135352) | P1 重点关注 | 开发库/依赖 | CVSS 9.8 | EPSS 2.5% | 披露 2026-12-11 | 入库 2026-12-12
