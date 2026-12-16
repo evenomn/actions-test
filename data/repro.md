@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-15 17:01 UTC · 共 **293** 条(强烈推荐 71 / 值得 222)
+**更新**: 2026-12-16 10:17 UTC · 共 **296** 条(强烈推荐 71 / 值得 225)
 
 ---
 
@@ -632,6 +632,22 @@ PoC: [abraxas/CVE-2026-5430 1★(有源码)](https://github.com/abraxas/CVE-2026
 影响: arista velocloud_orchestrator >=5.2.0 <5.2.3.18; arista velocloud_orchestrator >=6.1.0 <6.1.3.10
 参考: [厂商通告](https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-114625)
 
+### Broadcom VMware vCenter Server Improper Authentication Vulnerability
+[CVE-2026-123903](https://nvd.nist.gov/vuln/detail/CVE-2026-123903) | P0 立即处置 | 容器/虚拟化 | CVSS 9.8 | EPSS 20.7% | 披露 2026-11-26 | 入库 2026-11-27
+🔥 KEV 在野利用,限期 2026-12-18 | PoC 源码可用
+复现: 值得
+影响: vmware cloud_foundation >=5.0 <5.2.5; vmware telco_cloud_platform >=3.0 <=5.2
+PoC: [Exploit-Index Hann1bl3L3ct3r/CVE-2026-123903(未验证)(有源码)](https://github.com/Hann1bl3L3ct3r/CVE-2026-123903)
+参考: [厂商通告](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123903) · [参考](https://www.hivepro.com/threat-advisory/ai-driven-actor-hijacks-vcenter-sso-via-cve-2026-123903)
+
+### ONLYOFFICE Workspace Insufficient Verification of Data Authenticity Vulnerability
+[CVE-2026-142119](https://nvd.nist.gov/vuln/detail/CVE-2026-142119) | P0 立即处置 | OA/协同办公 | CVSS 9.8 | EPSS 5.9% | 披露 2026-12-07 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-18 | PoC 源码可用 | 开源,可源码审计复现
+复现: 值得
+影响: onlyoffice onlyoffice <12.9.0
+PoC: [Exploit-Index himfatihoner/CVE-2026-142119(未验证)(有源码)](https://github.com/himfatihoner/CVE-2026-142119)
+参考: [参考](https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9) · [参考](https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119)
+
 ### .NET Framework 代码注入RCE
 [CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) | P0 立即处置 | CVSS 9.8 | EPSS 9.2% | 披露 2026-12-08 | 入库 2026-12-09
 🔥 KEV 在野利用,限期 2026-12-12 | PoC 源码可用
@@ -976,6 +992,18 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### CVE-2026-151623
+[CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
+有PoC
+复现: 值得
+PoC: [Exploit-Index limou89/vul(未验证)(仅README)](https://github.com/limou89/vul)
+参考: [参考](https://github.com/limou89/vul/blob/main/Linksys_E2500_tmUnblock.cgi_Authentication_Bypass.md) · [参考](https://vuldb.com/cve/CVE-2026-151623) · [参考](https://vuldb.com/submit/1126346)
+
+### CVE-2026-152979
+[CVE-2026-152979](https://nvd.nist.gov/vuln/detail/CVE-2026-152979) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-16
+复现: 值得
+参考: [参考](https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5) · [参考](https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport)
+
 ### CVE-2026-151302
 [CVE-2026-151302](https://nvd.nist.gov/vuln/detail/CVE-2026-151302) | P1 重点关注 | Web中间件 | CVSS 10.0 | EPSS 3.2% | 披露 2026-12-14 | 入库 2026-12-15
 复现: 值得
@@ -985,31 +1013,6 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 [CVE-2026-152160](https://nvd.nist.gov/vuln/detail/CVE-2026-152160) | P1 重点关注 | OA/协同办公 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
 复现: 值得
 参考: [参考](https://github.com/Zhaoyang-haha/NC63-cves/tree/main/04-wakeup-wps-command-injection) · [参考](https://vuldb.com/cve/CVE-2026-152160) · [参考](https://vuldb.com/submit/1097074)
-
-### CVE-2026-151623
-[CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://github.com/limou89/vul/blob/main/Linksys_E2500_tmUnblock.cgi_Authentication_Bypass.md) · [参考](https://vuldb.com/cve/CVE-2026-151623) · [参考](https://vuldb.com/submit/1126346)
-
-### CVE-2025-33021
-[CVE-2025-33021](https://nvd.nist.gov/vuln/detail/CVE-2025-33021) | P1 重点关注 | 容器/虚拟化 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://www.nokia.com/we-are-nokia/security/product-security-advisory/cve-2025-33021/)
-
-### CVE-2026-152161
-[CVE-2026-152161](https://nvd.nist.gov/vuln/detail/CVE-2026-152161) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://github.com/Zhaoyang-haha/NC63-cves/tree/main/05-tools-ping-injection) · [参考](https://vuldb.com/cve/CVE-2026-152161) · [参考](https://vuldb.com/submit/1097075)
-
-### CVE-2026-152163
-[CVE-2026-152163](https://nvd.nist.gov/vuln/detail/CVE-2026-152163) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://gist.github.com/H3rmesk1t/0e01f9c3ceb7e12c4af67a344d284ae2) · [参考](https://vuldb.com/cve/CVE-2026-152163) · [参考](https://vuldb.com/submit/1127899)
-
-### CVE-2026-152164
-[CVE-2026-152164](https://nvd.nist.gov/vuln/detail/CVE-2026-152164) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://gist.github.com/ReKon64/58eb0043351183cb3c6fc5ca37a5725b) · [参考](https://vuldb.com/cve/CVE-2026-152164) · [参考](https://vuldb.com/submit/1127000)
 
 ### D-Link摄像头RTSP认证头栈溢出
 [CVE-2026-145892](https://nvd.nist.gov/vuln/detail/CVE-2026-145892) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2026-12-07 | 入库 2026-12-08
@@ -1278,11 +1281,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得
 参考: [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-150496) · [参考](https://access.redhat.com/security/vulnerabilities/RHSB-2026-022)
 
-### CVE-2026-152162
-[CVE-2026-152162](https://nvd.nist.gov/vuln/detail/CVE-2026-152162) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-15 | 入库 2026-12-15
-复现: 值得
-参考: [参考](https://github.com/ruanyi101/router-firmware-security-advisories/tree/main/tew-635brm/1.00.1c/TEW635BRM-F7) · [参考](https://vuldb.com/cve/CVE-2026-152162) · [参考](https://vuldb.com/submit/1112915)
-
 ### CVE-2026-16884
 [CVE-2026-16884](https://nvd.nist.gov/vuln/detail/CVE-2026-16884) | P1 重点关注 | ERP/业务系统 | CVSS 9.9 | 披露 2026-11-07 | 入库 2026-11-07
 复现: 值得
@@ -1318,6 +1316,18 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-132152
+[CVE-2026-132152](https://nvd.nist.gov/vuln/detail/CVE-2026-132152) | P1 重点关注 | CVSS 9.8 | EPSS 2.0% | 披露 2026-12-08 | 入库 2026-12-16
+有PoC
+复现: 值得
+PoC: [Exploit-Index rileytheriault/smartos-vulnerabilities(未验证)(仅README)](https://github.com/rileytheriault/smartos-vulnerabilities)
+参考: [参考](https://github.com/rileytheriault/smartos-vulnerabilities) · [参考](https://kb.cert.org/vuls/id/690630) · [参考](https://github.com/rileytheriault/smartos-vulnerabilities/tree/main/poc-scripts/CVE-2026-132152)
+
+### CVE-2026-151994
+[CVE-2026-151994](https://nvd.nist.gov/vuln/detail/CVE-2026-151994) | P1 重点关注 | 网络设备 | CVSS 9.8 | 披露 2026-12-15 | 入库 2026-12-15
+复现: 值得
+参考: [参考](https://gist.github.com/ReKon64/a1b778fefc386da5bafe82009ea8ccf5) · [参考](https://vuldb.com/cve/CVE-2026-151994) · [参考](https://vuldb.com/submit/1126948)
 
 ### CVE-2026-145393
 [CVE-2026-145393](https://nvd.nist.gov/vuln/detail/CVE-2026-145393) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.9% | 披露 2026-12-14 | 入库 2026-12-15
@@ -1395,16 +1405,6 @@ PoC: [foxcornlab/fortinet-scanner 0★(有源码)](https://github.com/foxcornlab
 复现: 值得 — 未授权访问在线服务端口,向CmpChannelMgr发送畸形长度报文触发越界写 · 影响面: 工业PLC运行时,OT网络核心组件
 处置: 升级CODESYS Control至已修复版本;隔离控制网并限制在线服务端口
 参考: [参考](https://www.certvde.com/en/advisories/VDE-2026-169/)
-
-### vCenter目录服务认证绕过
-[CVE-2026-123903](https://nvd.nist.gov/vuln/detail/CVE-2026-123903) | P1 重点关注 | 容器/虚拟化 | CVSS 9.8 | EPSS 0.6% | 披露 2026-11-26 | 入库 2026-11-27
-PoC 源码可用
-攻击者可绕过vCenter目录服务认证，访问受保护资源，可能完全接管管理平台
-复现: 值得 — 目录服务认证接口；构造绕过请求，版本待确认 · 影响面: 虚拟化管理平台，高价值内网资产
-处置: 按Broadcom公告升级vCenter至修复版本
-影响: Broadcom(产品与版本待 NVD/厂商补充)
-PoC: [dinosn/CVE-2026-123903 26★(有源码)](https://github.com/dinosn/CVE-2026-123903) · [Hann1bl3L3ct3r/CVE-2026-123903 1★(有源码)](https://github.com/Hann1bl3L3ct3r/CVE-2026-123903)
-参考: [参考](https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626)
 
 ### RealVNC UDP越界写入未认证RCE
 [CVE-2026-137738](https://nvd.nist.gov/vuln/detail/CVE-2026-137738) | P1 重点关注 | CVSS 9.8 | 披露 2026-11-27 | 入库 2026-11-27
@@ -1751,6 +1751,11 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 影响: watchguard fireware >=12.0 <12.5.21; watchguard fireware >=12.12 <12.12.3
 参考: [厂商通告](https://psirt.watchguard.com/CVE-2026-86131)
 
+### CVE-2026-152952
+[CVE-2026-152952](https://nvd.nist.gov/vuln/detail/CVE-2026-152952) | P1 重点关注 | OA/协同办公 | CVSS 9.6 | 披露 2026-12-15 | 入库 2026-12-16
+复现: 值得
+参考: [参考](https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-cf68-pxw7-c8fr) · [参考](https://www.vulncheck.com/advisories/mcp-atlassian-before-0.24.1-ssrf-via-confluence-download-attachment-attachment-id)
+
 ### Dell SONiC未认证命令注入
 [CVE-2026-103788](https://nvd.nist.gov/vuln/detail/CVE-2026-103788) | P1 重点关注 | CVSS 9.6 | 披露 2026-11-23 | 入库 2026-11-24
 邻接网络的未认证攻击者可注入命令并执行，受影响交换机存在被完全接管风险
@@ -1975,6 +1980,11 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 影响: Apache(产品与版本待 NVD/厂商补充)
 参考: [参考](https://lists.apache.org/thread.html/gmbsmrs2lycl9nld7rd0h1r1fc4t75qr) · [参考](http://www.openwall.com/lists/oss-security/2026/10/07/27)
 
+### CVE-2026-149647
+[CVE-2026-149647](https://nvd.nist.gov/vuln/detail/CVE-2026-149647) | P1 重点关注 | CVSS 9.2 | 披露 2026-12-16 | 入库 2026-12-16
+复现: 值得
+参考: [参考](https://github.com/symfony/symfony/commit/e2f2a86d3ff392a2838a5ac2f44192f511143b4f) · [参考](https://github.com/symfony/symfony/security/advisories/GHSA-2gcx-4v3c-p5jr) · [参考](https://symfony.com/cve-2026-149647)
+
 ### CVE-2026-73642
 [CVE-2026-73642](https://nvd.nist.gov/vuln/detail/CVE-2026-73642) | CVSS 9.2 | 披露 2026-09-28 | 入库 2026-10-08
 复现: 值得
@@ -2011,6 +2021,16 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### CVE-2026-144507
+[CVE-2026-144507](https://nvd.nist.gov/vuln/detail/CVE-2026-144507) | P1 重点关注 | CVSS 9.1 | EPSS 0.3% | 披露 2026-12-08 | 入库 2026-12-16
+复现: 值得
+参考: [参考](https://metacpan.org/release/NERDVANA/CPAN-InGit-0.011/changes)
+
+### CVE-2026-12069
+[CVE-2026-12069](https://nvd.nist.gov/vuln/detail/CVE-2026-12069) | P1 重点关注 | CVSS 9.1 | EPSS 0.3% | 披露 2026-12-08 | 入库 2026-12-16
+复现: 值得
+参考: [参考](https://support.arm.com/documentation/112827/)
 
 ### D-Link DIR-820L上传路径遍历
 [CVE-2026-151066](https://nvd.nist.gov/vuln/detail/CVE-2026-151066) | P1 重点关注 | 网络设备 | CVSS 9.1 | 披露 2026-12-13 | 入库 2026-12-14
