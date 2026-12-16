@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-16 10:17 UTC · 共 **296** 条(强烈推荐 71 / 值得 225)
+**更新**: 2026-12-16 19:31 UTC · 共 **306** 条(强烈推荐 71 / 值得 235)
 
 ---
 
@@ -127,6 +127,14 @@ PoC: [NVD exploit 引用](https://github.com/nola-milkin/poc_exploits/blob/maste
 影响: f5 big-ip_access_policy_manager >=17.0.0 <=17.1.3; f5 big-ip_access_policy_manager >=17.5.0 <=17.5.1
 PoC: [watchtowrlabs/watchTowr-vs-f5-bigip-PreAuth-RCE-CVE-2026-94127 13★(有源码)](https://github.com/watchtowrlabs/watchTowr-vs-f5-bigip-PreAuth-RCE-CVE-2026-94127) · [FurkanKAYAPINAR/CVE-2026-94127 0★(有源码)](https://github.com/FurkanKAYAPINAR/CVE-2026-94127)
 参考: [厂商通告](https://my.f5.com/manage/s/article/K000162605)
+
+### Google Chromium Out-of-Bounds Write Vulnerability
+[CVE-2024-3157](https://nvd.nist.gov/vuln/detail/CVE-2024-3157) | P0 立即处置 | 操作系统 | CVSS 9.6 | EPSS 0.9% | 披露 2024-04-10 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-30 | PoC 源码可用 | 开源,可源码审计复现
+复现: 强烈推荐
+影响: google chrome <123.0.6312.122
+PoC: [Exploit-Index fkie-cad/nvd-json-data-feeds(可信✓)(仅README)](https://github.com/fkie-cad/nvd-json-data-feeds) · [Exploit-Index gmh5225/vulnjs(未验证)(有源码)](https://github.com/gmh5225/vulnjs) · [Exploit-Index wh1ant/vulnjs(未验证)](https://github.com/wh1ant/vulnjs) · [NVD exploit 引用](https://issues.chromium.org/issues/331237485)
+参考: [参考](https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html) · [参考](https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/5EW66LXDACTB5FCHLUPZOGD2KA2J62Q2/) · [参考](https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVEJEW7UCSUSK2J2FYQRZZPI74P2D3JP/)
 
 ### Barracuda ESG 认证绕过改配置
 [CVE-2026-116606](https://nvd.nist.gov/vuln/detail/CVE-2026-116606) | P0 立即处置 | CVSS 9.3 | EPSS 1.6% | 披露 2026-11-02 | 入库 2026-11-03
@@ -271,13 +279,6 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 复现: 强烈推荐 — 访问gena.cgi的GENA订阅处理，向service参数传超长数据触发溢出 · 影响面: 边界路由器，公网管理面暴露
 处置: 联系厂商升级固件；临时限制gena.cgi访问
 参考: [参考](https://github.com/ruanyi101/router-firmware-security-advisories/blob/main/router-firmware-GitHub-advisories/related-findings/D-Link-DIR-600L-gena-cgi-stack-overflow-review.md) · [参考](https://vuldb.com/cve/CVE-2026-133993) · [参考](https://vuldb.com/submit/1052046)
-
-### OA协同办公签名校验认证绕过
-[CVE-2026-120017](https://nvd.nist.gov/vuln/detail/CVE-2026-120017) | P1 重点关注 | OA/协同办公 | CVSS 10.0 | 披露 2026-11-10 | 入库 2026-11-10
-未认证攻击者提交构造数据绕过签名校验，冒充任意用户含管理员，致系统失陷。
-复现: 强烈推荐 — 向未认证签名校验入口提交伪造数据，验证任意用户冒充 · 影响面: OA/协同办公,未认证入口风险
-处置: 升级至厂商修复版本；启用签名强校验并限制OA公网暴露。
-参考: [参考](https://me.sap.com/notes/3849308) · [参考](https://url.sap/sapsecuritypatchday)
 
 ### OA协同办公未认证内存破坏RCE
 [CVE-2026-76964](https://nvd.nist.gov/vuln/detail/CVE-2026-76964) | P1 重点关注 | OA/协同办公 | CVSS 10.0 | 披露 2026-11-10 | 入库 2026-11-10
@@ -615,6 +616,26 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 
 ## 值得复现
 
+### SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability
+[CVE-2026-120017](https://nvd.nist.gov/vuln/detail/CVE-2026-120017) | P0 立即处置 | OA/协同办公 | CVSS 10.0 | EPSS 0.4% | 披露 2026-11-10 | 入库 2026-11-10
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
+复现: 值得
+PoC: [foxcornlab/sap-patchday-scanner 2★(有源码)](https://github.com/foxcornlab/sap-patchday-scanner)
+参考: [参考](https://me.sap.com/notes/3849308) · [参考](https://url.sap/sapsecuritypatchday)
+
+### Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability
+[CVE-2026-131524](https://nvd.nist.gov/vuln/detail/CVE-2026-131524) | P0 立即处置 | 网络设备 | CVSS 10.0 | 披露 2026-12-16 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+影响: Cisco(产品与版本待 NVD/厂商补充)
+参考: [参考](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV)
+
+### ADOdb SQL Injection Vulnerability
+[CVE-2025-46337](https://nvd.nist.gov/vuln/detail/CVE-2025-46337) | P0 立即处置 | CVSS 10.0 | EPSS 0.8% | 披露 2025-05-01 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+参考: [参考](https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426) · [参考](https://github.com/ADOdb/ADOdb/issues/1070) · [参考](https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545)
+
 ### WSO2 Multiple Products Path Traversal Vulnerability 
 [CVE-2026-5430](https://nvd.nist.gov/vuln/detail/CVE-2026-5430) | P0 立即处置 | CVSS 10.0 | EPSS 0.6% | 披露 2026-08-06 | 入库 2026-09-29
 🔥 KEV 在野利用,限期 2026-09-27 | PoC 源码可用
@@ -647,6 +668,13 @@ PoC: [Exploit-Index Hann1bl3L3ct3r/CVE-2026-123903(未验证)(有源码)](https:
 影响: onlyoffice onlyoffice <12.9.0
 PoC: [Exploit-Index himfatihoner/CVE-2026-142119(未验证)(有源码)](https://github.com/himfatihoner/CVE-2026-142119)
 参考: [参考](https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9) · [参考](https://barricadecyber.com/onlyoffice-community-server-viewstate-rce/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142119)
+
+### Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability
+[CVE-2024-38474](https://nvd.nist.gov/vuln/detail/CVE-2024-38474) | P0 立即处置 | Web中间件 | CVSS 9.8 | EPSS 2.5% | 披露 2024-07-01 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19 | 开源,可源码审计复现
+复现: 值得
+影响: apache http_server >=2.4.0 <2.4.60
+参考: [厂商通告](https://httpd.apache.org/security/vulnerabilities_24.html) · [参考](https://security.netapp.com/advisory/ntap-20240712-0001/) · [参考](http://www.openwall.com/lists/oss-security/2024/07/01/7)
 
 ### .NET Framework 代码注入RCE
 [CVE-2026-142748](https://nvd.nist.gov/vuln/detail/CVE-2026-142748) | P0 立即处置 | CVSS 9.8 | EPSS 9.2% | 披露 2026-12-08 | 入库 2026-12-09
@@ -777,6 +805,12 @@ PoC: [ShadowForge-Cyber/CVE-2026-104286-POC 0★(仅README)](https://github.com/
 复现: 值得
 影响: zammad zammad >=6.3.0 <6.5.4; zammad zammad >=7.0.0 <=7.1.3
 
+### Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
+[CVE-2026-58073](https://nvd.nist.gov/vuln/detail/CVE-2026-58073) | P0 立即处置 | CVSS 9.5 | EPSS 0.3% | 披露 2026-08-04 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+参考: [参考](https://www.veeam.com/kb4893)
+
 ### Exchange 未授权XSS伪造攻击
 [CVE-2026-145693](https://nvd.nist.gov/vuln/detail/CVE-2026-145693) | P0 立即处置 | 邮件系统 | CVSS 9.3 | 披露 2026-12-07 | 入库 2026-12-08
 🔥 KEV 在野利用,限期 2026-12-10 | PoC 源码可用
@@ -806,6 +840,27 @@ PoC: [assetnote/node2shell-scanner 74★(有源码)](https://github.com/assetnot
 PoC: [adriyansyah-mf/cve-2026-110447 0★(有源码)](https://github.com/adriyansyah-mf/cve-2026-110447) · [sstrobl-osm/php2shell-tools 0★(有源码)](https://github.com/sstrobl-osm/php2shell-tools)
 参考: [参考](https://github.com/CollaboraOnline/richdocumentscode/issues/354) · [参考](https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447)
 
+### Vercel Next.js Improper Authorization Vulnerability
+[CVE-2025-29927](https://nvd.nist.gov/vuln/detail/CVE-2025-29927) | P0 立即处置 | Web框架 | CVSS 9.1 | EPSS 99.2% | 披露 2025-03-21 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+影响: vercel next.js >=11.1.4 <12.3.5; vercel next.js >=13.0.0 <13.5.9
+参考: [官方补丁](https://github.com/vercel/next.js/commit/52a078da3884efe6501613c7834a3d02a91676d2) · [官方补丁](https://github.com/vercel/next.js/commit/5fd3ae8f8542677c6294f32d18022731eab6fe48) · [参考](https://github.com/vercel/next.js/releases/tag/v12.3.5)
+
+### F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability
+[CVE-2026-41225](https://nvd.nist.gov/vuln/detail/CVE-2026-41225) | P0 立即处置 | 边界设备/VPN | CVSS 9.1 | EPSS 0.4% | 披露 2026-05-13 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+影响: f5 big-ip_access_policy_manager >=17.1.0 <=17.1.3; f5 big-ip_access_policy_manager >=17.5.0 <=17.5.1
+参考: [厂商通告](https://my.f5.com/manage/s/article/K000160916)
+
+### Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability
+[CVE-2026-86934](https://nvd.nist.gov/vuln/detail/CVE-2026-86934) | P0 立即处置 | 开发库/依赖 | CVSS 9.1 | EPSS 0.3% | 披露 2026-09-23 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+影响: claris filemaker_server <26.0.3
+参考: [厂商通告](https://support.claris.com/s/answerview?anum=000049217&language=en_US)
+
 ### Vite开发服务器文件读取与RCE
 [CVE-2026-140097](https://nvd.nist.gov/vuln/detail/CVE-2026-140097) | P0 立即处置 | Web框架 | CVSS 9.1 | EPSS 2.3% | 披露 2026-11-30 | 入库 2026-12-12
 🔥 KEV 在野利用,限期 2026-12-14 | PoC 源码可用
@@ -832,6 +887,12 @@ PoC: [foxcornlab/teamcity-scanner 0★(有源码)](https://github.com/foxcornlab
 影响: adobe commerce <2.4.4; adobe commerce_b2b <1.3.3
 PoC: [dinosn/cve-2026-71362-magento-lab 5★(有源码)](https://github.com/dinosn/cve-2026-71362-magento-lab)
 参考: [厂商通告](https://helpx.adobe.com/security/products/magento/apsb26-92.html)
+
+### Veeam Service Provider Console Path Traversal Vulnerability
+[CVE-2026-58072](https://nvd.nist.gov/vuln/detail/CVE-2026-58072) | P0 立即处置 | CVSS 9.0 | EPSS 0.5% | 披露 2026-08-04 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+参考: [参考](https://www.veeam.com/kb4893)
 
 ### Chrome XML UAF致沙箱内代码执行
 [CVE-2026-125350](https://nvd.nist.gov/vuln/detail/CVE-2026-125350) | P0 立即处置 | CVSS 8.8 | 披露 2026-11-10 | 入库 2026-11-11
@@ -912,6 +973,13 @@ PoC: [murrez/CVE-2026-88772 13★(有源码)](https://github.com/murrez/CVE-2026
 影响: wordpress wordpress <4.7.37; wordpress wordpress >=4.8 <4.8.32
 PoC: [ressl/cve-2026-87902-poc 38★(有源码)](https://github.com/ressl/cve-2026-87902-poc) · [abraxas/CVE-2026-87902 33★(有源码)](https://github.com/abraxas/CVE-2026-87902)
 参考: [厂商通告](https://github.com/WordPress/wordpress-develop/security/advisories/GHSA-7hp8-65ch-5whp)
+
+### Apple Multiple Products Out-of-Bounds Write Vulnerability
+[CVE-2022-26771](https://nvd.nist.gov/vuln/detail/CVE-2022-26771) | P0 立即处置 | 操作系统 | CVSS 7.8 | EPSS 1.1% | 披露 2022-05-26 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19
+复现: 值得
+影响: apple ipados <15.5; apple iphone_os <15.5
+参考: [厂商通告](https://support.apple.com/en-us/HT213253) · [厂商通告](https://support.apple.com/en-us/HT213254) · [厂商通告](https://support.apple.com/en-us/HT213258)
 
 ### Bitbucket DC 未授权任意文件读取
 [CVE-2026-21589](https://nvd.nist.gov/vuln/detail/CVE-2026-21589) | P0 立即处置 | OA/协同办公 | CVSS 7.5 | EPSS 2.8% | 披露 2026-10-05 | 入库 2026-10-08
