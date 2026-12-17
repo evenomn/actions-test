@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-17 01:50 UTC · 共 **316** 条(强烈推荐 71 / 值得 245)
+**更新**: 2026-12-17 03:30 UTC · 共 **322** 条(强烈推荐 71 / 值得 251)
 
 ---
 
@@ -231,6 +231,14 @@ PoC: [tintinweb/pub 265★(仅README)](https://github.com/tintinweb/pub) · [rob
 PoC: [HackSpeak/CVE-2026-67279 5★(有源码)](https://github.com/HackSpeak/CVE-2026-67279) · [gagaltotal/CVE-2026-mikrotik-poc 3★(有源码)](https://github.com/gagaltotal/CVE-2026-mikrotik-poc) · [NVD exploit 引用](https://npratley.net/reversing-mikrotiks-silent-patch-the-routeros-7-23-4-fix-they-wouldnt-explain/)
 参考: [厂商通告](https://mikrotik.com/supportsec/september-2026-vulnerability/)
 
+### Grafana Cross-Site Scripting and Open Redirect Vulnerability
+[CVE-2025-4123](https://nvd.nist.gov/vuln/detail/CVE-2025-4123) | P0 立即处置 | 监控运维 | CVSS 6.1 | EPSS 97.4% | 披露 2025-05-22 | 入库 2026-12-17
+🔥 KEV 在野利用,限期 2026-12-30 | 有PoC | 开源,可源码审计复现
+复现: 强烈推荐
+影响: grafana grafana <10.4.18; grafana grafana >=11.2.0 <11.2.9
+PoC: [Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)](https://github.com/ARPSyndicate/cve-scores) · [Exploit-Index B1ack4sh/Blackash-CVE-2025-4123(未验证)](https://github.com/B1ack4sh/Blackash-CVE-2025-4123) · [Exploit-Index DesDoTvl/CVE-2025-4123grafana(未验证)](https://github.com/DesDoTvl/CVE-2025-4123grafana) · [NVD exploit 引用](https://www.exploit-db.com/exploits/52491)
+参考: [厂商通告](https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/) · [厂商通告](https://grafana.com/security/security-advisories/cve-2025-4123/) · [参考](https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/)
+
 ### Strapi 管理员面板信息泄露
 [CVE-2023-22894](https://nvd.nist.gov/vuln/detail/CVE-2023-22894) | P0 立即处置 | CMS | CVSS 4.9 | EPSS 1.7% | 披露 2023-04-19 | 入库 2026-10-08
 🔥 KEV 在野利用,限期 2026-10-11 | PoC 源码可用
@@ -319,14 +327,6 @@ PoC: [googlesky/CVE-2026-151154 0★(有源码)](https://github.com/googlesky/CV
 处置: 升级固件至厂商修复版本；无修复时关闭远程管理并限制公网访问
 影响: D-Link(产品与版本待 NVD/厂商补充)
 参考: [参考](https://github.com/V0idTr4ce/iot-security-advisories/blob/bcaa37f7e033a77b761d6f8e58eeb1e376473cf0/github_public_refs/d-link/dir-820lw/2026.12.13-d-link-dir-820lw-mydlink-dispatcher-api-page-command-injection.md) · [参考](https://supportannouncement.us.dlink.com/announcement/publication.aspx?name=SAP10264) · [参考](https://www.vulncheck.com/advisories/d-link-dir-820lw-through-1-01alb12-os-command-injection-via-api-page)
-
-### FortiWeb未授权绕过认证
-[CVE-2026-142383](https://nvd.nist.gov/vuln/detail/CVE-2026-142383) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | 披露 2026-12-09 | 入库 2026-12-10
-远程未认证攻击者可路径遍历绕过认证，以管理员身份执行任意请求。
-复现: 强烈推荐 — 入口：FortiWeb管理HTTP请求；前置：未认证；关键：路径遍历与认证绕过参数 · 影响面: FortiWeb边界WAF，公网暴露
-处置: 升级FortiWeb至修复版；限制管理接口暴露并监控异常
-影响: Fortinet(产品与版本待 NVD/厂商补充)
-参考: [参考](https://fortiguard.fortinet.com/psirt/#7607)
 
 ### Exchange未认证UAF可远程执行代码
 [CVE-2026-118158](https://nvd.nist.gov/vuln/detail/CVE-2026-118158) | P0 立即处置 | 邮件系统 | CVSS 9.8 | 披露 2026-12-08 | 入库 2026-12-09
@@ -618,10 +618,19 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 
 ### ADOdb SQL Injection Vulnerability
 [CVE-2025-46337](https://nvd.nist.gov/vuln/detail/CVE-2025-46337) | P0 立即处置 | 操作系统 | CVSS 10.0 | EPSS 0.8% | 披露 2025-05-01 | 入库 2026-12-16
-🔥 KEV 在野利用,限期 2026-12-19
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
 复现: 值得
 影响: adodb_project adodb <5.22.9
+PoC: [Exploit-Index ADOdb/ADOdb(未验证)(有源码)](https://github.com/ADOdb/ADOdb) · [Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)](https://github.com/ARPSyndicate/cve-scores) · [Exploit-Index fkie-cad/nvd-json-data-feeds(可信✓)](https://github.com/fkie-cad/nvd-json-data-feeds)
 参考: [官方补丁](https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426) · [官方补丁](https://github.com/ADOdb/ADOdb/issues/1070) · [厂商通告](https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545)
+
+### Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability
+[CVE-2026-131524](https://nvd.nist.gov/vuln/detail/CVE-2026-131524) | P0 立即处置 | 网络设备 | CVSS 10.0 | 披露 2026-12-16 | 入库 2026-12-16
+🔥 KEV 在野利用,限期 2026-12-19 | 有PoC
+复现: 值得
+影响: cisco adaptive_security_appliance_software、cisco secure_firewall_threat_defense
+PoC: [Sable-Research/CVE-2026-131524-Private-Module 3★(仅README)](https://github.com/Sable-Research/CVE-2026-131524-Private-Module) · [pjcampbe11/asaftd-vpn-detection 2★(仅README)](https://github.com/pjcampbe11/asaftd-vpn-detection)
+参考: [厂商通告](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131524)
 
 ### SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability
 [CVE-2026-120017](https://nvd.nist.gov/vuln/detail/CVE-2026-120017) | P0 立即处置 | OA/协同办公 | CVSS 10.0 | EPSS 0.4% | 披露 2026-11-10 | 入库 2026-11-10
@@ -629,13 +638,6 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 复现: 值得
 PoC: [foxcornlab/sap-patchday-scanner 2★(有源码)](https://github.com/foxcornlab/sap-patchday-scanner)
 参考: [参考](https://me.sap.com/notes/3849308) · [参考](https://url.sap/sapsecuritypatchday)
-
-### Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability
-[CVE-2026-131524](https://nvd.nist.gov/vuln/detail/CVE-2026-131524) | P0 立即处置 | 网络设备 | CVSS 10.0 | 披露 2026-12-16 | 入库 2026-12-16
-🔥 KEV 在野利用,限期 2026-12-19
-复现: 值得
-影响: Cisco(产品与版本待 NVD/厂商补充)
-参考: [参考](https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV)
 
 ### WSO2 Multiple Products Path Traversal Vulnerability 
 [CVE-2026-5430](https://nvd.nist.gov/vuln/detail/CVE-2026-5430) | P0 立即处置 | CVSS 10.0 | EPSS 0.6% | 披露 2026-08-06 | 入库 2026-09-29
@@ -661,6 +663,14 @@ PoC: [abraxas/CVE-2026-5430 1★(有源码)](https://github.com/abraxas/CVE-2026
 影响: arista velocloud_orchestrator >=5.2.0 <5.2.3.18; arista velocloud_orchestrator >=6.1.0 <6.1.3.10
 参考: [厂商通告](https://www.arista.com/en/support/advisories-notices/security-advisory/24838-security-advisory-0199) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-114625)
 
+### Fortinet FortiWeb Path Traversal Vulnerability
+[CVE-2026-142383](https://nvd.nist.gov/vuln/detail/CVE-2026-142383) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | EPSS 2.5% | 披露 2026-12-09 | 入库 2026-12-10
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
+复现: 值得
+影响: fortinet fortiweb >=7.4.10 <7.4.14; fortinet fortiweb >=7.6.5 <7.6.10
+PoC: [Exploit-Index I3IT/CVE-2026-142383_FG-IR-26-280(未验证)(有源码)](https://github.com/I3IT/CVE-2026-142383_FG-IR-26-280) · [Exploit-Index achrafzaryouh/CVE-2026-142383(未验证)(有源码)](https://github.com/achrafzaryouh/CVE-2026-142383) · [Exploit-Index pouyadarabi/CVE-2026-142383(未验证)](https://github.com/pouyadarabi/CVE-2026-142383)
+参考: [厂商通告](https://fortiguard.fortinet.com/psirt/#7607) · [参考](https://lava.security/blog/fortiweb-cve-2026-142383-exploited-in-the-wild) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-142383)
+
 ### Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability
 [CVE-2024-38474](https://nvd.nist.gov/vuln/detail/CVE-2024-38474) | P0 立即处置 | Web中间件 | CVSS 9.8 | EPSS 2.5% | 披露 2024-07-01 | 入库 2026-12-16
 🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用 | 开源,可源码审计复现
@@ -671,10 +681,19 @@ PoC: [Exploit-Index GhostTroops/TOP(未验证)(有源码)](https://github.com/Gh
 
 ### Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
 [CVE-2026-58073](https://nvd.nist.gov/vuln/detail/CVE-2026-58073) | P0 立即处置 | CVSS 9.8 | EPSS 0.3% | 披露 2026-08-04 | 入库 2026-12-16
-🔥 KEV 在野利用,限期 2026-12-19
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
 复现: 值得
 影响: veeam veeam_service_provider_console >=9.0.0.29555 <9.3.0.35057
+PoC: [BishopFox/CVE-2026-58073-check 2★(有源码)](https://github.com/BishopFox/CVE-2026-58073-check)
 参考: [厂商通告](https://www.veeam.com/kb4893) · [参考](https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073)
+
+### Zyxel Multiple Firewalls Improper Authentication Vulnerability
+[CVE-2022-0342](https://nvd.nist.gov/vuln/detail/CVE-2022-0342) | P0 立即处置 | 网络设备 | CVSS 9.8 | EPSS 94.9% | 披露 2022-03-28 | 入库 2026-12-17
+🔥 KEV 在野利用,限期 2026-12-19 | 有PoC
+复现: 值得
+影响: zyxel usg40_firmware >=4.20 <4.71; zyxel usg40w_firmware >=4.20 <4.71
+PoC: [Exploit-Index 0xor0ne/awesome-list(未验证)(仅README)](https://github.com/0xor0ne/awesome-list) · [Exploit-Index ARPSyndicate/cvemon(可信✓)(仅README)](https://github.com/ARPSyndicate/cvemon) · [Exploit-Index Jalexander798/JA_Tools-Cybersecurity-Resource-2(未验证)](https://github.com/Jalexander798/JA_Tools-Cybersecurity-Resource-2)
+参考: [厂商通告](https://www.zyxel.com/support/Zyxel-security-advisory-for-authentication-bypass-vulnerability-of-firewalls.shtml) · [参考](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2022-0342)
 
 ### Broadcom VMware vCenter Server Improper Authentication Vulnerability
 [CVE-2026-123903](https://nvd.nist.gov/vuln/detail/CVE-2026-123903) | P0 立即处置 | 容器/虚拟化 | CVSS 9.8 | EPSS 20.7% | 披露 2026-11-26 | 入库 2026-11-27
@@ -988,17 +1007,27 @@ PoC: [ressl/cve-2026-87902-poc 38★(有源码)](https://github.com/ressl/cve-20
 
 ### Argo Project Argo CD Improper Authentication Vulnerability
 [CVE-2024-37152](https://nvd.nist.gov/vuln/detail/CVE-2024-37152) | P0 立即处置 | 容器/虚拟化 | CVSS 7.5 | EPSS 2.3% | 披露 2024-06-06 | 入库 2026-12-17
-🔥 KEV 在野利用,限期 2026-12-19 | 开源,可源码审计复现
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用 | 开源,可源码审计复现
 复现: 值得
 影响: argoproj argo_cd >=2.9.3 <2.9.17; argoproj argo_cd >=2.10.0 <2.10.12
+PoC: [Exploit-Index 20142995/nuclei-templates(未验证)](https://github.com/20142995/nuclei-templates) · [Exploit-Index argoproj/argo-cd(未验证)(有源码)](https://github.com/argoproj/argo-cd)
 参考: [官方补丁](https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b) · [厂商通告](https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2) · [参考](https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate)
 
 ### Apple Multiple Products Out-of-Bounds Write Vulnerability
 [CVE-2022-32793](https://nvd.nist.gov/vuln/detail/CVE-2022-32793) | P0 立即处置 | 操作系统 | CVSS 7.5 | EPSS 1.2% | 披露 2022-08-24 | 入库 2026-12-17
-🔥 KEV 在野利用,限期 2026-12-19
+🔥 KEV 在野利用,限期 2026-12-19 | 有PoC
 复现: 值得
 影响: apple ipados <15.6; apple iphone_os <15.6
+PoC: [Exploit-Index pawan-shivarkar/List-of-CVE-s-(未验证)(仅README)](https://github.com/pawan-shivarkar/List-of-CVE-s-) · [Exploit-Index pawan-shivarkar/pawan-shivarkar(未验证)(仅README)](https://github.com/pawan-shivarkar/pawan-shivarkar)
 参考: [参考](https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7SETAAXEPGNBMYKTUDFEZHS5LGSQ64QL/) · [参考](https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YKJGV2EXVMYQW3OAJNI4WUTKKVMD2YYK/) · [厂商通告](https://support.apple.com/en-us/HT213340)
+
+### Microsoft Windows Out-of-bounds Read Vulnerability
+[CVE-2026-145705](https://nvd.nist.gov/vuln/detail/CVE-2026-145705) | P0 立即处置 | 操作系统 | CVSS 7.5 | EPSS 76.9% | 披露 2026-12-08 | 入库 2026-12-17
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
+复现: 值得
+影响: Microsoft(产品与版本待 NVD/厂商补充)
+PoC: [Exploit-Index Ghost-Bx1/aspnet-exploits(未验证)(仅README)](https://github.com/Ghost-Bx1/aspnet-exploits) · [Exploit-Index Hann1bl3L3ct3r/IIS2Bleed(未验证)(有源码)](https://github.com/Hann1bl3L3ct3r/IIS2Bleed) · [Exploit-Index Ibonok/CVE-2026-145705-Poc(未验证)](https://github.com/Ibonok/CVE-2026-145705-Poc)
+参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705) · [参考](https://cert-portal.siemens.com/productcert/html/ssa-476645.html) · [参考](https://cert-portal.siemens.com/productcert/html/ssa-774070.html)
 
 ### Bitbucket DC 未授权任意文件读取
 [CVE-2026-21589](https://nvd.nist.gov/vuln/detail/CVE-2026-21589) | P0 立即处置 | OA/协同办公 | CVSS 7.5 | EPSS 2.8% | 披露 2026-10-05 | 入库 2026-10-08
@@ -1063,9 +1092,10 @@ PoC: [horizon3ai/AhsayCBS-Auth-Bypass-RCE 1★(有源码)](https://github.com/ho
 
 ### Liferay Portal and DXP Cross-Site Scripting Vulnerability
 [CVE-2025-4388](https://nvd.nist.gov/vuln/detail/CVE-2025-4388) | P0 立即处置 | CMS | CVSS 6.1 | EPSS 3.9% | 披露 2025-05-06 | 入库 2026-12-17
-🔥 KEV 在野利用,限期 2026-12-19
+🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
 复现: 值得
 影响: liferay digital_experience_platform >=2024.Q1.1 <2024.Q1.13; liferay digital_experience_platform >=2024.q2.0 <2024.q4.6
+PoC: [Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)](https://github.com/ARPSyndicate/cve-scores) · [Exploit-Index hsamnguyen/lastest-update-bounty(未验证)(有源码)](https://github.com/hsamnguyen/lastest-update-bounty) · [Exploit-Index rix4uni/medium-writeups(未验证)](https://github.com/rix4uni/medium-writeups)
 参考: [厂商通告](https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388) · [参考](https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388)
 
 ### Liferay Portal and DXP Open Redirect Vulnerability
@@ -1077,9 +1107,10 @@ PoC: [horizon3ai/AhsayCBS-Auth-Bypass-RCE 1★(有源码)](https://github.com/ho
 
 ### Liferay Portal and DXP Cross-Site Scripting Vulnerability
 [CVE-2025-4576](https://nvd.nist.gov/vuln/detail/CVE-2025-4576) | P0 立即处置 | CMS | CVSS 6.1 | EPSS 0.6% | 披露 2025-08-08 | 入库 2026-12-17
-🔥 KEV 在野利用,限期 2026-12-19
+🔥 KEV 在野利用,限期 2026-12-19 | 有PoC
 复现: 值得
 影响: liferay digital_experience_platform >=2024.q1.1 <=2024.q1.15; liferay digital_experience_platform >=2024.q2.0 <=2024.q2.13
+PoC: [Exploit-Index fkie-cad/nvd-json-data-feeds(可信✓)(仅README)](https://github.com/fkie-cad/nvd-json-data-feeds)
 参考: [厂商通告](https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576)
 
 ### Apache Tomcat Improper Input Validation Vulnerability
@@ -1399,22 +1430,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
-### CVE-2026-154143
-[CVE-2026-154143](https://nvd.nist.gov/vuln/detail/CVE-2026-154143) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-16 | 入库 2026-12-17
-复现: 值得
-参考: [参考](https://github.com/hestiacp/hestiacp/) · [参考](https://github.com/hestiacp/hestiacp/commit/387c21244709ee043928959a69117015ff16cf3a) · [参考](https://github.com/hestiacp/hestiacp/pull/5768)
-
-### CVE-2026-154146
-[CVE-2026-154146](https://nvd.nist.gov/vuln/detail/CVE-2026-154146) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-16 | 入库 2026-12-17
-复现: 值得
-参考: [参考](https://github.com/hestiacp/hestiacp/) · [参考](https://github.com/hestiacp/hestiacp/commit/0f589cc2496bd3bdd85d2d473993e6a636cea6bb) · [参考](https://github.com/hestiacp/hestiacp/pull/5759)
-
-### CVE-2026-154632
-[CVE-2026-154632](https://nvd.nist.gov/vuln/detail/CVE-2026-154632) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-16 | 入库 2026-12-17
-复现: 值得
-影响: Red Hat(产品与版本待 NVD/厂商补充)
-参考: [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-154632) · [参考](https://access.redhat.com/security/vulnerabilities/RHSB-2026-022)
-
 ### CVE-2026-150496
 [CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
 复现: 值得
@@ -1455,6 +1470,36 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-135902
+[CVE-2026-135902](https://nvd.nist.gov/vuln/detail/CVE-2026-135902) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-15 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/towho7hhzlo7r3k758jt3cdvwm1h4r7p) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/35)
+
+### CVE-2026-136989
+[CVE-2026-136989](https://nvd.nist.gov/vuln/detail/CVE-2026-136989) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-15 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/gwthv2l8fj3k6d47nxyyqvpsscstxhch) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/39)
+
+### CVE-2026-94232
+[CVE-2026-94232](https://nvd.nist.gov/vuln/detail/CVE-2026-94232) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-15 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/w09fr7bl10hbmd08x0vw5xhvcn3y5khg)
+
+### CVE-2026-138046
+[CVE-2026-138046](https://nvd.nist.gov/vuln/detail/CVE-2026-138046) | P1 重点关注 | 开发库/依赖 | CVSS 9.8 | EPSS 0.5% | 披露 2026-12-15 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/rmkwp7pmbqxsl9ocp031g36c4f2ktnvw) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/43)
+
+### CVE-2026-136767
+[CVE-2026-136767](https://nvd.nist.gov/vuln/detail/CVE-2026-136767) | P1 重点关注 | 开发库/依赖 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-15 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/wdnj1fkyhhsocj5y1723xfskk0o39qyo) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/37)
+
+### CVE-2026-105940
+[CVE-2026-105940](https://nvd.nist.gov/vuln/detail/CVE-2026-105940) | P1 重点关注 | CVSS 9.8 | EPSS 0.7% | 披露 2026-12-14 | 入库 2026-12-17
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/smkswd6pzvlx0vz8n9vk7ybzv1qv3pof) · [参考](http://www.openwall.com/lists/oss-security/2026/12/11/35)
 
 ### CVE-2026-132152
 [CVE-2026-132152](https://nvd.nist.gov/vuln/detail/CVE-2026-132152) | P1 重点关注 | CVSS 9.8 | EPSS 2.0% | 披露 2026-12-08 | 入库 2026-12-16
