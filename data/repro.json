@@ -1,9 +1,9 @@
 {
  "schema": 2,
- "updated_at": "2026-12-16T19:31:49+00:00",
- "count": 306,
+ "updated_at": "2026-12-17T01:50:19+00:00",
+ "count": 316,
  "count_recommended": 71,
- "pending_count": 23,
+ "pending_count": 19,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
   {
@@ -3016,6 +3016,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2025-46337",
+   "title": "ADOdb SQL Injection Vulnerability",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": true,
+   "open_source": false,
+   "published": "2025-05-01",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "操作系统",
+   "cvss": 10.0,
+   "epss": 0.00771,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "adodb_project adodb <5.22.9",
+   "patched": null,
+   "refs": [
+    {
+     "label": "官方补丁",
+     "url": "https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426"
+    },
+    {
+     "label": "官方补丁",
+     "url": "https://github.com/ADOdb/ADOdb/issues/1070"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-120017",
    "title": "SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability",
    "first_seen": "2026-11-10",
@@ -3097,50 +3141,6 @@
    "change_note": null
   },
   {
-   "id": "CVE-2025-46337",
-   "title": "ADOdb SQL Injection Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2025-05-01",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 10.0,
-   "epss": 0.00771,
-   "difficulty": "低(远程·免认证)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ADOdb/ADOdb/issues/1070"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-46337",
-   "change_note": null
-  },
-  {
    "id": "CVE-2026-5430",
    "title": "WSO2 Multiple Products Path Traversal Vulnerability ",
    "first_seen": "2026-09-29",
@@ -3185,6 +3185,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-58072",
+   "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-08-04",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.9,
+   "epss": 0.00474,
+   "difficulty": "低(远程·需低权限)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "veeam veeam_service_provider_console >=9.0.0.29555 <9.3.0.35057",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://www.veeam.com/kb4893"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-114625",
    "title": "VeloCloud编排器SQL注入可远程利用",
    "first_seen": "2026-10-23",
@@ -3222,6 +3266,107 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-114625",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2024-38474",
+   "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2024-07-01",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "Web中间件",
+   "cvss": 9.8,
+   "epss": 0.02456,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/GhostTroops/TOP",
+     "label": "Exploit-Index GhostTroops/TOP(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/MizoxXXx/PoC_cryptonic",
+     "label": "Exploit-Index MizoxXXx/PoC_cryptonic(未验证)(仅README)"
+    },
+    {
+     "url": "https://github.com/NeoOniX/5ATTACK",
+     "label": "Exploit-Index NeoOniX/5ATTACK(未验证)"
+    }
+   ],
+   "affected": "apache http_server >=2.4.0 <2.4.60",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
+    },
+    {
+     "label": "参考",
+     "url": "https://security.netapp.com/advisory/ntap-20240712-0001/"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2024/07/01/7"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-58073",
+   "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-08-04",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.8,
+   "epss": 0.00317,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "veeam veeam_service_provider_console >=9.0.0.29555 <9.3.0.35057",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://www.veeam.com/kb4893"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
    "change_note": null
   },
   {
@@ -3320,50 +3465,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2024-38474",
-   "title": "Apache HTTP Server Improper Encoding or Escaping of Output Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": true,
-   "published": "2024-07-01",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "Web中间件",
-   "cvss": 9.8,
-   "epss": 0.02456,
-   "difficulty": "低(远程·免认证)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "apache http_server >=2.4.0 <2.4.60",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://httpd.apache.org/security/vulnerabilities_24.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://security.netapp.com/advisory/ntap-20240712-0001/"
-    },
-    {
-     "label": "参考",
-     "url": "http://www.openwall.com/lists/oss-security/2024/07/01/7"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-38474",
    "change_note": null
   },
   {
@@ -4043,42 +4144,6 @@
    "change_note": null
   },
   {
-   "id": "CVE-2026-58073",
-   "title": "Veeam Service Provider Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-08-04",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.5,
-   "epss": 0.00317,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.veeam.com/kb4893"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58073",
-   "change_note": null
-  },
-  {
    "id": "CVE-2026-145693",
    "title": "Exchange 未授权XSS伪造攻击",
    "first_seen": "2026-12-08",
@@ -4237,7 +4302,7 @@
    "id": "CVE-2025-29927",
    "title": "Vercel Next.js Improper Authorization Vulnerability",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "ai_judged": true,
    "third_party": false,
    "open_source": false,
@@ -4256,8 +4321,21 @@
    "kev_due": "2026-12-19",
    "ransomware": false,
    "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/0xMarcio/cve",
+     "label": "Exploit-Index 0xMarcio/cve(未验证)(仅README)"
+    },
+    {
+     "url": "https://github.com/0xPThree/next.js_cve-2025-29927",
+     "label": "Exploit-Index 0xPThree/next.js_cve-2025-29927(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/0xPb1/Next.js-CVE-2025-29927",
+     "label": "Exploit-Index 0xPb1/Next.js-CVE-2025-29927(未验证)"
+    }
+   ],
    "affected": "vercel next.js >=11.1.4 <12.3.5; vercel next.js >=13.0.0 <13.5.9",
    "patched": null,
    "refs": [
@@ -4281,7 +4359,7 @@
    "id": "CVE-2026-41225",
    "title": "F5 BIG-IP Incorrect Use of Privileged APIs Vulnerability",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "ai_judged": true,
    "third_party": false,
    "open_source": false,
@@ -4308,6 +4386,14 @@
     {
      "label": "厂商通告",
      "url": "https://my.f5.com/manage/s/article/K000160916"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225"
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
@@ -4317,7 +4403,7 @@
    "id": "CVE-2026-86934",
    "title": "Claris FileMaker Server Authorization Bypass Through User-Controlled Key Vulnerability",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "ai_judged": true,
    "third_party": false,
    "open_source": false,
@@ -4344,6 +4430,14 @@
     {
      "label": "厂商通告",
      "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-86934"
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86934",
@@ -4485,42 +4579,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71362",
-   "change_note": null
-  },
-  {
-   "id": "CVE-2026-58072",
-   "title": "Veeam Service Provider Console Path Traversal Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-08-04",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.0,
-   "epss": 0.00474,
-   "difficulty": "中(远程·利用条件苛刻·需低权限)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.veeam.com/kb4893"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
    "change_note": null
   },
   {
@@ -4946,7 +5004,7 @@
    "id": "CVE-2022-26771",
    "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
+   "last_seen": "2026-12-17",
    "ai_judged": true,
    "third_party": false,
    "open_source": false,
@@ -4984,6 +5042,94 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-26771",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2024-37152",
+   "title": "Argo Project Argo CD Improper Authentication Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2024-06-06",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "容器/虚拟化",
+   "cvss": 7.5,
+   "epss": 0.02348,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "argoproj argo_cd >=2.9.3 <2.9.17; argoproj argo_cd >=2.10.0 <2.10.12",
+   "patched": null,
+   "refs": [
+    {
+     "label": "官方补丁",
+     "url": "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2022-32793",
+   "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2022-08-24",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "操作系统",
+   "cvss": 7.5,
+   "epss": 0.0119,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "apple ipados <15.6; apple iphone_os <15.6",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7SETAAXEPGNBMYKTUDFEZHS5LGSQ64QL/"
+    },
+    {
+     "label": "参考",
+     "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YKJGV2EXVMYQW3OAJNI4WUTKKVMD2YYK/"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://support.apple.com/en-us/HT213340"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
    "change_note": null
   },
   {
@@ -5181,6 +5327,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2025-54249",
+   "title": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2025-09-09",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 6.5,
+   "epss": 0.02248,
+   "difficulty": "低(远程·需低权限)",
+   "kev": true,
+   "kev_due": "2026-12-30",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "adobe experience_manager <=6.5.23.0; adobe experience_manager <=2025.8.0",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54249"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
+   "change_note": null
+  },
+  {
    "id": "CVE-2025-42884",
    "title": "SAP NetWeaver门户JNDI注入",
    "first_seen": "2026-11-21",
@@ -5266,6 +5456,191 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-61624",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2025-4388",
+   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2025-05-06",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "CMS",
+   "cvss": 6.1,
+   "epss": 0.03895,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "liferay digital_experience_platform >=2024.Q1.1 <2024.Q1.13; liferay digital_experience_platform >=2024.q2.0 <2024.q4.6",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2024-25608",
+   "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2024-02-20",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "CMS",
+   "cvss": 6.1,
+   "epss": 0.00968,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": true,
+   "kev_due": "2026-12-30",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "liferay digital_experience_platform <7.2; liferay liferay_portal <7.4.3.19",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.acn.gov.it/portale/en/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2025-4576",
+   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2025-08-08",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "CMS",
+   "cvss": 6.1,
+   "epss": 0.00648,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "liferay digital_experience_platform >=2024.q1.1 <=2024.q1.15; liferay digital_experience_platform >=2024.q2.0 <=2024.q2.13",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2023-45648",
+   "title": "Apache Tomcat Improper Input Validation Vulnerability",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2023-10-10",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "Web中间件",
+   "cvss": 5.3,
+   "epss": 0.05883,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/ckiellandpanw/brokenbank",
+     "label": "Exploit-Index ckiellandpanw/brokenbank(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/fkie-cad/nvd-json-data-feeds",
+     "label": "Exploit-Index fkie-cad/nvd-json-data-feeds(可信✓)(仅README)"
+    },
+    {
+     "url": "https://github.com/fractal-visi0n/security-assessement",
+     "label": "Exploit-Index fractal-visi0n/security-assessement(未验证)"
+    }
+   ],
+   "affected": "apache tomcat >=8.5.0 <8.5.94; apache tomcat >=9.0.1 <9.0.81",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://lists.apache.org/thread/2pv8yz1pyp088tsxfb7ogltk9msk0jdp"
+    },
+    {
+     "label": "参考",
+     "url": "http://www.openwall.com/lists/oss-security/2023/10/10/10"
+    },
+    {
+     "label": "参考",
+     "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
    "change_note": null
   },
   {
@@ -7093,6 +7468,138 @@
    "patched": null,
    "refs": [],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105135",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-154143",
+   "title": "CVE-2026-154143",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-16",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.9,
+   "epss": null,
+   "difficulty": "低(远程·需低权限)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/commit/387c21244709ee043928959a69117015ff16cf3a"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/pull/5768"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154143",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-154146",
+   "title": "CVE-2026-154146",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-16",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.9,
+   "epss": null,
+   "difficulty": "低(远程·需低权限)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/commit/0f589cc2496bd3bdd85d2d473993e6a636cea6bb"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/pull/5759"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154146",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-154632",
+   "title": "CVE-2026-154632",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-16",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.9,
+   "epss": null,
+   "difficulty": "低(远程·需低权限)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-133354"
+    },
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-154632"
+    },
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154632",
    "change_note": null
   },
   {
@@ -12518,6 +13025,154 @@
  ],
  "pending": [
   {
+   "id": "CVE-2025-4123",
+   "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2025-05-22",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "监控运维",
+   "cvss": 6.1,
+   "epss": 0.97396,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "kev": true,
+   "kev_due": "2026-12-30",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "readme",
+   "poc": [
+    {
+     "url": "https://github.com/ARPSyndicate/cve-scores",
+     "label": "Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)"
+    },
+    {
+     "url": "https://github.com/B1ack4sh/Blackash-CVE-2025-4123",
+     "label": "Exploit-Index B1ack4sh/Blackash-CVE-2025-4123(未验证)"
+    },
+    {
+     "url": "https://github.com/DesDoTvl/CVE-2025-4123grafana",
+     "label": "Exploit-Index DesDoTvl/CVE-2025-4123grafana(未验证)"
+    }
+   ],
+   "affected": "grafana grafana <10.4.18; grafana grafana >=11.2.0 <11.2.9",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.exploit-db.com/exploits/52491"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
+   "change_note": null,
+   "queued": "2026-12-16"
+  },
+  {
+   "id": "CVE-2026-153406",
+   "title": "CVE-2026-153406",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-16",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE16"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-153406"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1129641"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153406",
+   "change_note": null,
+   "queued": "2026-12-16"
+  },
+  {
+   "id": "CVE-2026-154140",
+   "title": "CVE-2026-154140",
+   "first_seen": "2026-12-16",
+   "last_seen": "2026-12-16",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-16",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": "Web中间件",
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE19"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-154140"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1129705"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154140",
+   "change_note": null,
+   "queued": "2026-12-16"
+  },
+  {
    "id": "CVE-2026-133315",
    "title": "CVE-2026-133315",
    "first_seen": "2026-12-15",
@@ -13220,310 +13875,6 @@
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-151308",
    "change_note": null,
    "queued": "2026-12-15"
-  },
-  {
-   "id": "CVE-2022-32793",
-   "title": "Apple Multiple Products Out-of-Bounds Write Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2022-08-24",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "操作系统",
-   "cvss": 7.5,
-   "epss": 0.0119,
-   "difficulty": "低(远程·免认证)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "apple ipados <15.6; apple iphone_os <15.6",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7SETAAXEPGNBMYKTUDFEZHS5LGSQ64QL/"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/YKJGV2EXVMYQW3OAJNI4WUTKKVMD2YYK/"
-    },
-    {
-     "label": "厂商通告",
-     "url": "https://support.apple.com/en-us/HT213340"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2022-32793",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2025-54249",
-   "title": "Adobe Experience Manager Server-Side Request Forgery Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2025-09-09",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 6.5,
-   "epss": 0.02248,
-   "difficulty": "低(远程·需低权限)",
-   "kev": true,
-   "kev_due": "2026-12-30",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "adobe experience_manager <=6.5.23.0; adobe experience_manager <=2025.8.0",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-54249",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2025-4123",
-   "title": "Grafana Cross-Site Scripting and Open Redirect Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": true,
-   "published": "2025-05-22",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "监控运维",
-   "cvss": 6.1,
-   "epss": 0.97396,
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "kev": true,
-   "kev_due": "2026-12-30",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": "readme",
-   "poc": [
-    {
-     "url": "https://github.com/ARPSyndicate/cve-scores",
-     "label": "Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)"
-    },
-    {
-     "url": "https://github.com/B1ack4sh/Blackash-CVE-2025-4123",
-     "label": "Exploit-Index B1ack4sh/Blackash-CVE-2025-4123(未验证)"
-    },
-    {
-     "url": "https://github.com/DesDoTvl/CVE-2025-4123grafana",
-     "label": "Exploit-Index DesDoTvl/CVE-2025-4123grafana(未验证)"
-    }
-   ],
-   "affected": "grafana grafana <10.4.18; grafana grafana >=11.2.0 <11.2.9",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/"
-    },
-    {
-     "label": "厂商通告",
-     "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.exploit-db.com/exploits/52491"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2025-4388",
-   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2025-05-06",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "CMS",
-   "cvss": 6.1,
-   "epss": 0.03895,
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "liferay digital_experience_platform >=2024.Q1.1 <2024.Q1.13; liferay digital_experience_platform >=2024.q2.0 <2024.q4.6",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2025-4576",
-   "title": "Liferay Portal and DXP Cross-Site Scripting Vulnerability",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2025-08-08",
-   "urgency": "P0 立即处置",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "CMS",
-   "cvss": 6.1,
-   "epss": 0.00648,
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "liferay digital_experience_platform >=2024.q1.1 <=2024.q1.15; liferay digital_experience_platform >=2024.q2.0 <=2024.q2.13",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4576",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2026-153406",
-   "title": "CVE-2026-153406",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-16",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 10.0,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE16"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-153406"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1129641"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153406",
-   "change_note": null,
-   "queued": "2026-12-16"
-  },
-  {
-   "id": "CVE-2026-154140",
-   "title": "CVE-2026-154140",
-   "first_seen": "2026-12-16",
-   "last_seen": "2026-12-16",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-16",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "Web中间件",
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE19"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-154140"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1129705"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154140",
-   "change_note": null,
-   "queued": "2026-12-16"
   }
  ]
 }

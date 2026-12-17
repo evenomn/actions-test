@@ -1,203 +1,88 @@
 {
  "version": 3,
- "generated_at": "2026-12-16T19:31:49+00:00",
+ "generated_at": "2026-12-17T01:50:19+00:00",
  "lookback_hours": 5,
- "count": 21,
+ "count": 19,
  "stats": {
-  "total": 21,
+  "total": 19,
   "by_tier": {
-   "critical": 21
+   "critical": 19
   },
   "by_urgency": {
-   "P0 立即处置": 16,
-   "P1 重点关注": 5
+   "P0 立即处置": 15,
+   "P1 重点关注": 4
   },
   "by_category": {
-   "未知": 8,
+   "未知": 6,
    "操作系统": 3,
+   "CMS": 3,
    "Web中间件": 2,
-   "CMS": 2,
-   "监控运维": 1,
-   "OA/协同办公": 1,
    "Web框架": 1,
    "边界设备/VPN": 1,
-   "网络设备": 1,
-   "开发库/依赖": 1
+   "开发库/依赖": 1,
+   "容器/虚拟化": 1,
+   "网络设备": 1
   },
-  "kev": 16,
+  "kev": 15,
   "with_poc": 3,
-  "with_poc_source": 2,
-  "repro_recommended": 1
+  "with_poc_source": 3,
+  "repro_recommended": 0
  },
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2024-3157",
+   "id": "CVE-2023-45648",
    "tier": "critical",
-   "title": "Google Chromium Out-of-Bounds Write Vulnerability",
+   "title": "Apache Tomcat Improper Input Validation Vulnerability",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2024-04-10T19:15:49.623",
-   "cvss": 9.6,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-   "epss": 0.00857,
-   "epss_percentile": 0.60125,
+   "published": "2023-10-10T19:15:09.690",
+   "cvss": 5.3,
+   "severity": "MEDIUM",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+   "epss": 0.05883,
+   "epss_percentile": 0.93535,
    "cwe_labels": [
-    "越界写入"
+    "输入校验缺失"
    ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证·需用户交互)",
+   "vuln_class": null,
+   "fame_term": "tomcat",
+   "difficulty": "低(远程·免认证)",
    "products": [
-    "google chrome",
-    "fedoraproject fedora"
+    "netapp brocade_san_navigator",
+    "netapp ontap_tools",
+    "netapp bootstrap_os",
+    "apache tomcat",
+    "debian debian_linux"
    ],
-   "affected": "google chrome <123.0.6312.122",
+   "affected": "apache tomcat >=8.5.0 <8.5.94; apache tomcat >=9.0.1 <9.0.81",
    "ghsa_url": null,
    "refs": [
     {
-     "label": "参考",
-     "url": "https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop_10.html"
+     "label": "厂商通告",
+     "url": "https://lists.apache.org/thread/2pv8yz1pyp088tsxfb7ogltk9msk0jdp"
     },
     {
      "label": "参考",
-     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/5EW66LXDACTB5FCHLUPZOGD2KA2J62Q2/"
+     "url": "http://www.openwall.com/lists/oss-security/2023/10/10/10"
     },
     {
      "label": "参考",
-     "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/EVEJEW7UCSUSK2J2FYQRZZPI74P2D3JP/"
+     "url": "https://lists.debian.org/debian-lts-announce/2023/10/msg00020.html"
     }
    ],
    "poc": [
+    {
+     "url": "https://github.com/ckiellandpanw/brokenbank",
+     "label": "Exploit-Index ckiellandpanw/brokenbank(未验证)(有源码)"
+    },
     {
      "url": "https://github.com/fkie-cad/nvd-json-data-feeds",
      "label": "Exploit-Index fkie-cad/nvd-json-data-feeds(可信✓)(仅README)"
     },
     {
-     "url": "https://github.com/gmh5225/vulnjs",
-     "label": "Exploit-Index gmh5225/vulnjs(未验证)(有源码)"
-    },
-    {
-     "url": "https://github.com/wh1ant/vulnjs",
-     "label": "Exploit-Index wh1ant/vulnjs(未验证)"
-    }
-   ],
-   "nuclei": false,
-   "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-30",
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": null,
-   "repro_worthy": "强烈推荐",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-3157",
-   "description": "Out of bounds memory access in Compositing in Google Chrome prior to 123.0.6312.122 allowed a remote attacker who had compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. (Chromium security severity: High)"
-  },
-  {
-   "id": "CVE-2025-4123",
-   "tier": "critical",
-   "title": "grafana 在野利用 未授权 XSS",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2025-05-22T08:15:52.720",
-   "cvss": 6.1,
-   "severity": "MEDIUM",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-   "epss": 0.97396,
-   "epss_percentile": 0.99898,
-   "cwe_labels": [
-    "XSS",
-    "开放重定向"
-   ],
-   "vuln_class": "任意文件读写",
-   "fame_term": "grafana",
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "products": [
-    "grafana grafana"
-   ],
-   "affected": "grafana grafana <10.4.18; grafana grafana >=11.2.0 <11.2.9",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://grafana.com/blog/2025/05/23/grafana-security-release-medium-and-high-severity-security-fixes-for-cve-2025-4123-and-cve-2025-3580/"
-    },
-    {
-     "label": "厂商通告",
-     "url": "https://grafana.com/security/security-advisories/cve-2025-4123/"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.exploit-db.com/exploits/52491"
-    }
-   ],
-   "poc": [
-    {
-     "url": "https://github.com/ARPSyndicate/cve-scores",
-     "label": "Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)"
-    },
-    {
-     "url": "https://github.com/B1ack4sh/Blackash-CVE-2025-4123",
-     "label": "Exploit-Index B1ack4sh/Blackash-CVE-2025-4123(未验证)"
-    },
-    {
-     "url": "https://github.com/DesDoTvl/CVE-2025-4123grafana",
-     "label": "Exploit-Index DesDoTvl/CVE-2025-4123grafana(未验证)"
-    }
-   ],
-   "nuclei": false,
-   "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-30",
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4123",
-   "description": "A cross-site scripting (XSS) vulnerability exists in Grafana caused by combining a client path traversal and open redirect. This allows attackers to redirect users to a website that hosts a frontend plugin that will execute arbitrary JavaScript."
-  },
-  {
-   "id": "CVE-2026-120017",
-   "tier": "critical",
-   "title": "在野利用 未授权 签名校验错误",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-11-10T01:17:16.803",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": 0.0044,
-   "epss_percentile": 0.39881,
-   "cwe_labels": [
-    "签名校验错误"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": "weaver",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://me.sap.com/notes/3849308"
-    },
-    {
-     "label": "参考",
-     "url": "https://url.sap/sapsecuritypatchday"
-    }
-   ],
-   "poc": [
-    {
-     "url": "https://github.com/foxcornlab/sap-patchday-scanner",
-     "label": "foxcornlab/sap-patchday-scanner 2★(有源码)"
+     "url": "https://github.com/fractal-visi0n/security-assessement",
+     "label": "Exploit-Index fractal-visi0n/security-assessement(未验证)"
     }
    ],
    "nuclei": false,
@@ -205,14 +90,14 @@
    "kev": true,
    "kev_due": "2026-12-19",
    "ransomware": false,
-   "keyword_hit": null,
+   "keyword_hit": "tomcat",
    "urgency": "P0 立即处置",
    "action_zh": null,
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
-   "description": "An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-45648",
+   "description": "Improper Input Validation vulnerability in Apache Tomcat.Tomcat from 11.0.0-M1 through 11.0.0-M11, from 10.1.0-M1 through 10.1.13, from 9.0.0-M1 through 9.0.81 and from 8.5.0 through 8.5.93 did not correctly parse HTTP trailer headers. A specially crafted, invalid trailer header could cause Tomcat to treat a single request as multiple requests leading to the possibility of request smuggling when behind a reverse proxy."
   },
   {
    "id": "CVE-2024-38474",
@@ -252,7 +137,20 @@
      "url": "http://www.openwall.com/lists/oss-security/2024/07/01/7"
     }
    ],
-   "poc": [],
+   "poc": [
+    {
+     "url": "https://github.com/GhostTroops/TOP",
+     "label": "Exploit-Index GhostTroops/TOP(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/MizoxXXx/PoC_cryptonic",
+     "label": "Exploit-Index MizoxXXx/PoC_cryptonic(未验证)(仅README)"
+    },
+    {
+     "url": "https://github.com/NeoOniX/5ATTACK",
+     "label": "Exploit-Index NeoOniX/5ATTACK(未验证)"
+    }
+   ],
    "nuclei": false,
    "patched": null,
    "kev": true,
@@ -304,7 +202,20 @@
      "url": "https://github.com/vercel/next.js/releases/tag/v12.3.5"
     }
    ],
-   "poc": [],
+   "poc": [
+    {
+     "url": "https://github.com/0xMarcio/cve",
+     "label": "Exploit-Index 0xMarcio/cve(未验证)(仅README)"
+    },
+    {
+     "url": "https://github.com/0xPThree/next.js_cve-2025-29927",
+     "label": "Exploit-Index 0xPThree/next.js_cve-2025-29927(未验证)(有源码)"
+    },
+    {
+     "url": "https://github.com/0xPb1/Next.js-CVE-2025-29927",
+     "label": "Exploit-Index 0xPb1/Next.js-CVE-2025-29927(未验证)"
+    }
+   ],
    "nuclei": false,
    "patched": null,
    "kev": true,
@@ -350,6 +261,14 @@
     {
      "label": "厂商通告",
      "url": "https://my.f5.com/manage/s/article/K000160916"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-41225"
     }
    ],
    "poc": [],
@@ -366,48 +285,6 @@
    "impact_scope": null,
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-41225",
    "description": "A vulnerability exists in iControl REST where a highly privileged, authenticated attacker with at least the Manager role can create configuration objects that allow running arbitrary commands. Note: Software versions which have reached End of Technical Support (EoTS) are not evaluated."
-  },
-  {
-   "id": "CVE-2026-131524",
-   "tier": "critical",
-   "title": "Cisco Secure Firewall Adaptive 在野利用 未授权 堆溢出",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-16T17:17:53.093",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "堆溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": "cisco",
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": "Cisco(产品与版本待 NVD/厂商补充)",
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": true,
-   "kev_due": "2026-12-19",
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P0 立即处置",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
-   "description": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device."
   },
   {
    "id": "CVE-2025-46337",
@@ -427,20 +304,23 @@
    "vuln_class": "SQL注入",
    "fame_term": null,
    "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
+   "products": [
+    "adodb_project adodb",
+    "debian debian_linux"
+   ],
+   "affected": "adodb_project adodb <5.22.9",
    "ghsa_url": null,
    "refs": [
     {
-     "label": "参考",
+     "label": "官方补丁",
      "url": "https://github.com/ADOdb/ADOdb/commit/11107d6d6e5160b62e05dff8a3a2678cf0e3a426"
     },
     {
-     "label": "参考",
+     "label": "官方补丁",
      "url": "https://github.com/ADOdb/ADOdb/issues/1070"
     },
     {
-     "label": "参考",
+     "label": "厂商通告",
      "url": "https://github.com/ADOdb/ADOdb/security/advisories/GHSA-8x27-jwjr-8545"
     }
    ],
@@ -460,15 +340,67 @@
    "description": "ADOdb is a PHP database class library that provides abstractions for performing queries and managing databases. Prior to version 5.22.9, improper escaping of a query parameter may allow an attacker to execute arbitrary SQL statements when the code using ADOdb connects to a PostgreSQL database and calls pg_insert_id() with user-supplied data. This issue has been patched in version 5.22.9."
   },
   {
+   "id": "CVE-2026-58072",
+   "tier": "critical",
+   "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-08-04T17:16:56.633",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": 0.00474,
+   "epss_percentile": 0.42537,
+   "cwe_labels": [
+    "路径遍历/任意文件读取"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [
+    "veeam veeam_service_provider_console"
+   ],
+   "affected": "veeam veeam_service_provider_console >=9.0.0.29555 <9.3.0.35057",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://www.veeam.com/kb4893"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58072"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-19",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
+   "description": "A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remotecode execution."
+  },
+  {
    "id": "CVE-2026-58073",
    "tier": "critical",
-   "title": "Veeam Service Provider Console 在野利用 未授权 认证绕过",
+   "title": "veeam service provider console 在野利用 未授权 认证绕过",
    "title_zh": null,
    "summary_zh": null,
    "published": "2026-08-04T17:16:56.930",
-   "cvss": 9.5,
+   "cvss": 9.8,
    "severity": "CRITICAL",
-   "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": 0.00317,
    "epss_percentile": 0.26279,
    "cwe_labels": [
@@ -476,14 +408,24 @@
    ],
    "vuln_class": "未授权访问",
    "fame_term": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "products": [],
-   "affected": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [
+    "veeam veeam_service_provider_console"
+   ],
+   "affected": "veeam veeam_service_provider_console >=9.0.0.29555 <9.3.0.35057",
    "ghsa_url": null,
    "refs": [
     {
-     "label": "参考",
+     "label": "厂商通告",
      "url": "https://www.veeam.com/kb4893"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-58073"
     }
    ],
    "poc": [],
@@ -529,6 +471,14 @@
     {
      "label": "厂商通告",
      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4388"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4388"
     }
    ],
    "poc": [],
@@ -545,6 +495,59 @@
    "impact_scope": null,
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-4388",
    "description": "A reflected cross-site scripting (XSS) vulnerability in the Liferay Portal 7.4.0 through 7.4.3.131, and Liferay DXP 2024.Q4.0 through 2024.Q4.5, 2024.Q3.1 through 2024.Q3.13, 2024.Q2.0 through 2024.Q2.13, 2024.Q1.1 through 2024.Q1.12, 7.4 GA through update 92 allows an remote non-authenticated attacker to inject JavaScript into the modules/apps/marketplace/marketplace-app-manager-web."
+  },
+  {
+   "id": "CVE-2024-25608",
+   "tier": "critical",
+   "title": "Liferay Portal and DXP Open Redirect Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2024-02-20T10:15:08.530",
+   "cvss": 6.1,
+   "severity": "MEDIUM",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+   "epss": 0.00968,
+   "epss_percentile": 0.635,
+   "cwe_labels": [
+    "开放重定向"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "低(远程·免认证·需用户交互)",
+   "products": [
+    "liferay digital_experience_platform",
+    "liferay liferay_portal"
+   ],
+   "affected": "liferay digital_experience_platform <7.2; liferay liferay_portal <7.4.3.19",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.acn.gov.it/portale/en/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-25608"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-30",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-25608",
+   "description": "HtmlUtil.escapeRedirect in Liferay Portal 7.2.0 through 7.4.3.18, and older unsupported versions, and Liferay DXP 7.4 before update 19, 7.3 before update 4, 7.2 before fix pack 19, and older unsupported versions can be circumvented by using the 'REPLACEMENT CHARACTER' (U+FFFD), which allows remote attackers to redirect users to arbitrary external URLs via the (1) 'redirect` parameter (2) `FORWARD_URL` parameter, (3) `noSuchEntryRedirect` parameter, and (4) others parameters that rely on HtmlUtil…"
   },
   {
    "id": "CVE-2025-4576",
@@ -574,6 +577,10 @@
     {
      "label": "厂商通告",
      "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/CVE-2025-4576"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-4576"
     }
    ],
    "poc": [],
@@ -618,6 +625,14 @@
     {
      "label": "厂商通告",
      "url": "https://support.claris.com/s/answerview?anum=000049217&language=en_US"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-86934"
     }
    ],
    "poc": [],
@@ -636,30 +651,40 @@
    "description": "An authorization bypass vulnerability in the FileMaker Server Web Publishing Engine allowed requests containing an extended privilege header to bypass the disabled Custom Web Publishing with XML setting and access the XML Web Publishing interface. This vulnerability is addressed in FileMaker Server version 26.0.3."
   },
   {
-   "id": "CVE-2026-58072",
+   "id": "CVE-2024-37152",
    "tier": "critical",
-   "title": "Veeam Service Provider Console Path Traversal Vulnerability",
+   "title": "Argo Project Argo CD Improper Authentication Vulnerability",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-08-04T17:16:56.633",
-   "cvss": 9.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "epss": 0.00474,
-   "epss_percentile": 0.42537,
+   "published": "2024-06-06T16:15:13.190",
+   "cvss": 7.5,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+   "epss": 0.02348,
+   "epss_percentile": 0.84501,
    "cwe_labels": [
-    "路径遍历/任意文件读取"
+    "缺失认证"
    ],
-   "vuln_class": "任意文件读写",
+   "vuln_class": "未授权访问",
    "fame_term": null,
-   "difficulty": "中(远程·利用条件苛刻·需低权限)",
-   "products": [],
-   "affected": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [
+    "argoproj argo_cd"
+   ],
+   "affected": "argoproj argo_cd >=2.9.3 <2.9.17; argoproj argo_cd >=2.10.0 <2.10.12",
    "ghsa_url": null,
    "refs": [
     {
+     "label": "官方补丁",
+     "url": "https://github.com/argoproj/argo-cd/commit/256d90178b11b04bc8174d08d7b663a2a7b1771b"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-87p9-x75h-p4j2"
+    },
+    {
      "label": "参考",
-     "url": "https://www.veeam.com/kb4893"
+     "url": "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
     }
    ],
    "poc": [],
@@ -674,8 +699,8 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072",
-   "description": "A vulnerability in Veeam Service Provider Console allowing arbitrary file write on the management server, which can lead to remotecode execution."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-37152",
+   "description": "Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. The vulnerability allows unauthorized access to the sensitive settings exposed by /api/v1/settings endpoint without authentication. All sensitive settings are hidden except passwordPattern. This vulnerability is fixed in 2.11.3, 2.10.12, and 2.9.17."
   },
   {
    "id": "CVE-2022-32793",
@@ -760,6 +785,14 @@
     {
      "label": "厂商通告",
      "url": "https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html"
+    },
+    {
+     "label": "参考",
+     "url": "https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54249"
     }
    ],
    "poc": [],
@@ -833,166 +866,22 @@
    "description": "A memory corruption issue was addressed with improved state management. This issue is fixed in watchOS 8.6, tvOS 15.5, iOS 15.5 and iPadOS 15.5. A malicious application may be able to execute arbitrary code with kernel privileges."
   },
   {
-   "id": "CVE-2026-154140",
+   "id": "CVE-2026-154143",
    "tier": "critical",
-   "title": "Tenda AC18 未授权 内存破坏",
+   "title": "命令注入",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-16T18:19:16.700",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "内存破坏",
-    "栈溢出"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE19"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-154140"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1129705"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154140",
-   "description": "A security flaw has been discovered in Tenda AC18 15.03.05.05. This affects the function formGetPortStatus of the file /bin/httpd. The manipulation of the argument wan.ipv6.en results in stack-based buffer overflow. It is possible to launch the attack remotely. The exploit has been released to the public and may be used for attacks."
-  },
-  {
-   "id": "CVE-2026-153406",
-   "tier": "critical",
-   "title": "TOTOLINK EX200 未授权 CWE-266",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-16T15:18:04.607",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-266",
-    "访问控制缺失"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/qwq-nm/CVE/tree/main/CVE16"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-153406"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1129641"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153406",
-   "description": "A vulnerability was identified in TOTOLINK EX200 5.2.3c.7200_B20190524. Affected by this vulnerability is the function setPasswordCfg of the file /tmp/loginAuth of the component Page Authentication. The manipulation of the argument admpass/oldadmpass leads to improper access controls. The attack may be initiated remotely. The exploit is publicly available and might be used."
-  },
-  {
-   "id": "CVE-2026-145679",
-   "tier": "critical",
-   "title": "HBA 未授权 认证绕过",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-16T15:17:57.317",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145679",
-   "description": "In PgBouncer 1.25.0 through 1.26.1, with auth_type = hba and an HBA file containing ldap rules for non-replication connections, the wrong HBA rule is checked for replication connections. An unauthenticated remote attacker can use this to log in as any user that has no entry in auth_file."
-  },
-  {
-   "id": "CVE-2026-145683",
-   "tier": "critical",
-   "title": "PgBouncer 释放后重用(UAF)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-16T15:17:57.960",
+   "published": "2026-12-16T21:22:21.730",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "释放后重用(UAF)",
-    "CWE-488"
+    "命令注入",
+    "命令注入(RCE)"
    ],
-   "vuln_class": null,
+   "vuln_class": "RCE",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
@@ -1001,7 +890,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
+     "url": "https://github.com/hestiacp/hestiacp/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/commit/387c21244709ee043928959a69117015ff16cf3a"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/pull/5768"
     }
    ],
    "poc": [],
@@ -1016,23 +913,125 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145683",
-   "description": "In transaction and statement pooling mode, PgBouncer before 1.26.2 can release a server connection back to the pool while its client is still forwarding a packet to it. The rest of that packet is then sent to whichever server connection next reuses the same slot, including one in another pool authenticated as a different user. An authenticated client can use this to execute SQL as another user, in another database."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154143",
+   "description": "The manipulation of the argument v_proxy_ext leads to os command injection. The exploit has been disclosed to the public and may be used."
   },
   {
-   "id": "CVE-2026-145680",
+   "id": "CVE-2026-154146",
    "tier": "critical",
-   "title": "PgBouncer 未授权 CWE-303",
+   "title": "HestiaCP 命令注入",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-16T15:17:57.477",
-   "cvss": 9.8,
+   "published": "2026-12-16T21:22:21.983",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "CWE-303"
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/commit/0f589cc2496bd3bdd85d2d473993e6a636cea6bb"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/hestiacp/hestiacp/pull/5759"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154146",
+   "description": "A vulnerability was determined in HestiaCP up to 1.10.5. This issue affects the function add_web_config of the file func/domain.sh. This manipulation of the argument v-custom-doc-folder causes os command injection. The attack is possible to be carried out remotely. The exploit has been publicly disclosed and may be utilized. Upgrading to version 1.10.6 is capable of addressing this issue. Patch name: 0f589cc2496bd3bdd85d2d473993e6a636cea6bb. It is advisable to upgrade the affected component."
+  },
+  {
+   "id": "CVE-2026-154632",
+   "tier": "critical",
+   "title": "Source 权限提升",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-16T22:22:28.163",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "权限提升"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Red Hat(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-133354"
+    },
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-154632"
+    },
+    {
+     "label": "参考",
+     "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154632",
+   "description": "Source review identified potential credential disclosure in 3scale Operator. Tenant-controlled resource references can make the operator read credentials from another namespace and send them to a tenant-selected endpoint, including through Tenant master credential configuration. Other audit paths involve restore ServiceAccounts with Secret and Pod-exec permissions, backup references and workload images. Consequences depend on the referenced credentials and the operator's effective access."
+  },
+  {
+   "id": "CVE-2026-154160",
+   "tier": "critical",
+   "title": "D-Link DIR-615 未授权 内存破坏",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-16T23:17:49.007",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "内存破坏",
+    "缓冲区溢出"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -1043,7 +1042,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x"
+     "url": "https://github.com/i-QvQ-i/first-OvO/issues/20"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-154160"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1130872"
     }
    ],
    "poc": [],
@@ -1058,69 +1065,33 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145680",
-   "description": "PgBouncer before 1.26.2 accepts a SCRAM login with an empty password for users whose stored password is empty. This includes users listed in auth_file without a password, users removed from auth_file followed by a reload, and, when auth_user is set, password-less entries such as the built-in pgbouncer user for which auth_query returns no row. An unauthenticated remote attacker can log in as such a user."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154160",
+   "description": "A vulnerability was identified in D-Link DIR-615 5.11RU. This vulnerability affects the function FUN_0042cf54 of the file /sbin/httpd of the component HTTP Request Handler. The manipulation of the argument SOAPAction leads to buffer overflow. The attack is possible to be carried out remotely. The exploit is publicly available and might be used."
   }
  ],
  "media": [],
  "commits": [
   {
    "repo": "envoyproxy/envoy",
-   "sha": "af2a5dcdd9062f2fdf0233b8da0308f1ab6fb79c",
-   "url": "https://github.com/envoyproxy/envoy/commit/af2a5dcdd9062f2fdf0233b8da0308f1ab6fb79c",
-   "title": "Update CODEOWNERS for tcp_proxy ownership (#50070)",
-   "date": "2026-12-16T19:22:18",
+   "sha": "3509bdc5a7285b6c74948699fdec1c43e39d3bb6",
+   "url": "https://github.com/envoyproxy/envoy/commit/3509bdc5a7285b6c74948699fdec1c43e39d3bb6",
+   "title": "network: handle client socket creation failures in TCP ClientConnectionImpl (#49264)",
+   "date": "2026-12-17T01:36:39",
    "score": 2,
    "matched": [
-    "安全修复"
+    "UAF"
    ],
    "cve": null
   },
   {
-   "repo": "sqlite/sqlite",
-   "sha": "2f98790dd224128726c92a5771334d50fbab5f3a",
-   "url": "https://github.com/sqlite/sqlite/commit/2f98790dd224128726c92a5771334d50fbab5f3a",
-   "title": "Address another heap buffer overflow in fts5. Report [bugs:/info/2026-12-16T02:05:18Z | 2026-12-16T02:05:18Z].",
-   "date": "2026-12-16T18:52:40",
+   "repo": "php/php-src",
+   "sha": "5edd2a150fbd45d9c36a44946b7155980aa864ca",
+   "url": "https://github.com/php/php-src/commit/5edd2a150fbd45d9c36a44946b7155980aa864ca",
+   "title": "ext/pdo_pgsql: PDOStatement::execute() UAF on an omitted bound parameter",
+   "date": "2026-12-16T22:13:05",
    "score": 2,
    "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "sqlite/sqlite",
-   "sha": "2e21a28e8d6f579abceae3e995797a866e83356e",
-   "url": "https://github.com/sqlite/sqlite/commit/2e21a28e8d6f579abceae3e995797a866e83356e",
-   "title": "Fix a buffer overflow in fts5 when merging prefix indexes. Report [bugs:/info/2026-12-16T02:03:22Z | 2026-12-16T02:03:22",
-   "date": "2026-12-16T18:09:43",
-   "score": 2,
-   "matched": [
-    "缓冲区溢出"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "elastic/elasticsearch",
-   "sha": "c543f2fbe2f1066069d48968383c0625a06bed12",
-   "url": "https://github.com/elastic/elasticsearch/commit/c543f2fbe2f1066069d48968383c0625a06bed12",
-   "title": "[ESQL] Optimize multiline CSV chunk boundary detection (#170555)",
-   "date": "2026-12-16T16:44:07",
-   "score": 2,
-   "matched": [
-    "越界读写"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "apache/httpd",
-   "sha": "d94bded6b1d9b1f594b48ef4a4b7e38777660543",
-   "url": "https://github.com/apache/httpd/commit/d94bded6b1d9b1f594b48ef4a4b7e38777660543",
-   "title": "fix out-of-bounds read in mod_proxy_html metafix (#783)",
-   "date": "2026-12-16T11:12:31",
-   "score": 2,
-   "matched": [
-    "越界读写"
+    "UAF"
    ],
    "cve": null
   }
