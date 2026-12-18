@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-18 02:42 UTC · 共 **338** 条(强烈推荐 71 / 值得 267)
+**更新**: 2026-12-18 15:52 UTC · 共 **348** 条(强烈推荐 71 / 值得 277)
 
 ---
 
@@ -1180,6 +1180,31 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 影响: Apache(产品与版本待 NVD/厂商补充)
 参考: [参考](https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3)
 
+### CVE-2026-155294
+[CVE-2026-155294](https://nvd.nist.gov/vuln/detail/CVE-2026-155294) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://vuldb.com/cve/CVE-2026-155294) · [参考](https://vuldb.com/submit/1138247) · [参考](https://vuldb.com/vuln/460949)
+
+### CVE-2026-155295
+[CVE-2026-155295](https://nvd.nist.gov/vuln/detail/CVE-2026-155295) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://vuldb.com/cve/CVE-2026-155295) · [参考](https://vuldb.com/submit/1138248) · [参考](https://vuldb.com/vuln/460950)
+
+### CVE-2026-132058
+[CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://cert.pl/posts/2026/12/CVE-2026-132058) · [参考](https://perfexcrm.com/) · [参考](https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release)
+
+### CVE-2026-155120
+[CVE-2026-155120](https://nvd.nist.gov/vuln/detail/CVE-2026-155120) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### CVE-2026-155121
+[CVE-2026-155121](https://nvd.nist.gov/vuln/detail/CVE-2026-155121) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
 ### CVE-2026-151623
 [CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
 有PoC
@@ -1464,6 +1489,26 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-146868
+[CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### CVE-2026-155592
+[CVE-2026-155592](https://nvd.nist.gov/vuln/detail/CVE-2026-155592) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://github.com/zitadel/zitadel/security/advisories/GHSA-5gr8-8wfj-3rhc) · [参考](https://www.vulncheck.com/advisories/zitadel-4.15.2-before-4.22.1-cross-organization-project-takeover-via-project-api)
+
+### CVE-2026-155594
+[CVE-2026-155594](https://nvd.nist.gov/vuln/detail/CVE-2026-155594) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://github.com/zitadel/zitadel/security/advisories/GHSA-qx3g-qf45-rmvq) · [参考](https://www.vulncheck.com/advisories/zitadel-4.2.0-before-4.20.8-privilege-escalation-via-project-creation)
+
+### CVE-2026-110515
+[CVE-2026-110515](https://nvd.nist.gov/vuln/detail/CVE-2026-110515) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.secomea.com/support/cybersecurity-advisory/)
+
 ### CVE-2026-150496
 [CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
 复现: 值得
@@ -1554,6 +1599,11 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-151127](https://nvd.nist.gov/vuln/detail/CVE-2026-151127) | P1 重点关注 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-16 | 入库 2026-12-18
 复现: 值得
 参考: [参考](https://github.com/perl-net-saml2/perl-Net-SAML2/commit/e28e9e588d3e72e5bd627c4f741b0c1ffbab14bc.patch) · [参考](https://metacpan.org/release/TIMLEGGE/Net-SAML2-0.90/changes) · [参考](http://www.openwall.com/lists/oss-security/2026/12/16/1)
+
+### CVE-2026-138673
+[CVE-2026-138673](https://nvd.nist.gov/vuln/detail/CVE-2026-138673) | P1 重点关注 | CMS | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1782)
 
 ### CVE-2026-135902
 [CVE-2026-135902](https://nvd.nist.gov/vuln/detail/CVE-2026-135902) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-15 | 入库 2026-12-17
