@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-18 00:50 UTC · 共 **332** 条(强烈推荐 71 / 值得 261)
+**更新**: 2026-12-18 02:42 UTC · 共 **338** 条(强烈推荐 71 / 值得 267)
 
 ---
 
@@ -1174,6 +1174,12 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得
 参考: [参考](https://github.com/qwq-nm/CVE/tree/main/CVE16) · [参考](https://vuldb.com/cve/CVE-2026-153406) · [参考](https://vuldb.com/submit/1129641)
 
+### CVE-2026-150543
+[CVE-2026-150543](https://nvd.nist.gov/vuln/detail/CVE-2026-150543) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-17 | 入库 2026-12-18
+复现: 值得
+影响: Apache(产品与版本待 NVD/厂商补充)
+参考: [参考](https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3)
+
 ### CVE-2026-151623
 [CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
 有PoC
@@ -1458,16 +1464,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
-### CVE-2026-119314
-[CVE-2026-119314](https://nvd.nist.gov/vuln/detail/CVE-2026-119314) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-17 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.tenable.com/security/tns-2026-34)
-
-### CVE-2026-131888
-[CVE-2026-131888](https://nvd.nist.gov/vuln/detail/CVE-2026-131888) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-17 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.tenable.com/security/tns-2026-39)
-
 ### CVE-2026-150496
 [CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
 复现: 值得
@@ -1509,17 +1505,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
 
-### CVE-2026-147536
-[CVE-2026-147536](https://nvd.nist.gov/vuln/detail/CVE-2026-147536) | P1 重点关注 | 安全设备 | CVSS 9.8 | 披露 2026-12-17 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01)
-
-### CVE-2026-125148
-[CVE-2026-125148](https://nvd.nist.gov/vuln/detail/CVE-2026-125148) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-17 | 入库 2026-12-18
-复现: 值得
-影响: Microsoft(产品与版本待 NVD/厂商补充)
-参考: [参考](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148)
-
 ### CVE-2026-154140
 [CVE-2026-154140](https://nvd.nist.gov/vuln/detail/CVE-2026-154140) | P1 重点关注 | Web中间件 | CVSS 9.8 | 披露 2026-12-16 | 入库 2026-12-16
 复现: 值得
@@ -1529,6 +1514,46 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-133315](https://nvd.nist.gov/vuln/detail/CVE-2026-133315) | P1 重点关注 | ERP/业务系统 | CVSS 9.8 | 披露 2026-12-15 | 入库 2026-12-15
 复现: 值得
 参考: [参考](https://github.com/NVIDIA/product-security/tree/main/2026/5949) · [参考](https://nvd.nist.gov/vuln/detail/CVE-2026-133315) · [参考](https://www.cve.org/CVERecord?id=CVE-2026-133315)
+
+### CVE-2026-129701
+[CVE-2026-129701](https://nvd.nist.gov/vuln/detail/CVE-2026-129701) | P1 重点关注 | Web框架 | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-15 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://lists.apache.org/thread.html/zp06lyrqodptzl94x7gpo95x13yhhv40) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/24)
+
+### CVE-2026-149857
+[CVE-2026-149857](https://nvd.nist.gov/vuln/detail/CVE-2026-149857) | P1 重点关注 | CVSS 9.8 | EPSS 0.8% | 披露 2026-12-15 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://metacpan.org/release/JDEGUEST/Cookie-v0.5.0/changes)
+
+### CVE-2022-51036
+[CVE-2022-51036](https://nvd.nist.gov/vuln/detail/CVE-2022-51036) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | 披露 2026-12-17 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://github.com/projectdiscovery/nuclei-templates/blob/be847910f632b6231774b2c010950cf5e15cdde6/http/vulnerabilities/landray/landray-oa-treexml-rce.yaml) · [参考](https://github.com/tangxiaofeng7/Landray-OA-Treexml-Rce) · [参考](https://www.landray.com.cn/)
+
+### CVE-2026-146667
+[CVE-2026-146667](https://nvd.nist.gov/vuln/detail/CVE-2026-146667) | P1 重点关注 | 安全设备 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-09 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://devolutions.net/security/advisories/DEVO-2026-0049/)
+
+### CVE-2026-145401
+[CVE-2026-145401](https://nvd.nist.gov/vuln/detail/CVE-2026-145401) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-14 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://support.apple.com/en-us/150141) · [参考](https://support.apple.com/en-us/150143) · [参考](https://support.apple.com/en-us/150146)
+
+### CVE-2026-132541
+[CVE-2026-132541](https://nvd.nist.gov/vuln/detail/CVE-2026-132541) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-14 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://support.apple.com/en-us/150141) · [参考](https://support.apple.com/en-us/150142) · [参考](https://support.apple.com/en-us/150148)
+
+### CVE-2026-145436
+[CVE-2026-145436](https://nvd.nist.gov/vuln/detail/CVE-2026-145436) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-14 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://support.apple.com/en-us/150141) · [参考](https://support.apple.com/en-us/150143) · [参考](https://support.apple.com/en-us/150146)
+
+### CVE-2026-151127
+[CVE-2026-151127](https://nvd.nist.gov/vuln/detail/CVE-2026-151127) | P1 重点关注 | CVSS 9.8 | EPSS 0.3% | 披露 2026-12-16 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://github.com/perl-net-saml2/perl-Net-SAML2/commit/e28e9e588d3e72e5bd627c4f741b0c1ffbab14bc.patch) · [参考](https://metacpan.org/release/TIMLEGGE/Net-SAML2-0.90/changes) · [参考](http://www.openwall.com/lists/oss-security/2026/12/16/1)
 
 ### CVE-2026-135902
 [CVE-2026-135902](https://nvd.nist.gov/vuln/detail/CVE-2026-135902) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-15 | 入库 2026-12-17
@@ -2423,3 +2448,11 @@ PoC 源码可用 | 开源,可源码审计复现
 处置: 升级@theia/core与@theia/terminal至1.73.0
 影响: npm:@theia/core >= 1.8.1, < 1.73.0(修复: 1.73.0); npm:@theia/terminal >= 1.8.1, < 1.73.0(修复: 1.73.0)
 PoC: [googlesky/CVE-2026-10054 0★(有源码)](https://github.com/googlesky/CVE-2026-10054)
+
+### CVE-2026-146633
+[CVE-2026-146633](https://nvd.nist.gov/vuln/detail/CVE-2026-146633) | P1 重点关注 | CVSS 8.1 | EPSS 0.7% | 披露 2026-12-07 | 入库 2026-12-18
+PoC 源码可用
+复现: 值得
+影响: supertokens supertokens <0.26.1
+PoC: [Exploit-Index supertokens/supertokens-golang(未验证)(有源码)](https://github.com/supertokens/supertokens-golang) · [NVD exploit 引用](https://www.vulncheck.com/advisories/supertokens-golang-before-0.26.1-authentication-bypass-via-missing-id-token-audience-validation)
+参考: [参考](https://github.com/supertokens/supertokens-golang/blob/v0.26.0/recipe/thirdparty/providers/oauth2_impl.go) · [官方补丁](https://github.com/supertokens/supertokens-golang/commit/7062b6046f38d1a20c77c589d97897580311a8c2) · [参考](https://github.com/supertokens/supertokens-golang/releases/tag/v0.26.1)
