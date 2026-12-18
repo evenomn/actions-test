@@ -1,22 +1,21 @@
 {
  "version": 3,
- "generated_at": "2026-12-18T15:52:02+00:00",
+ "generated_at": "2026-12-18T21:14:29+00:00",
  "lookback_hours": 5,
- "count": 17,
+ "count": 20,
  "stats": {
-  "total": 17,
+  "total": 20,
   "by_tier": {
-   "critical": 17
+   "critical": 20
   },
   "by_urgency": {
-   "P1 重点关注": 17
+   "P0 立即处置": 10,
+   "P1 重点关注": 10
   },
   "by_category": {
-   "未知": 14,
-   "Web中间件": 2,
-   "CMS": 1
+   "未知": 20
   },
-  "kev": 0,
+  "kev": 10,
   "with_poc": 0,
   "with_poc_source": 0,
   "repro_recommended": 0
@@ -24,208 +23,15 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-155294",
+   "id": "CVE-2026-146888",
    "tier": "critical",
-   "title": "Executing 未授权 认证绕过",
+   "title": "Mitel MiCollab OS Command Injection Vulnerability",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T11:17:57.420",
-   "cvss": 10.0,
+   "published": "2026-12-18T16:18:01.110",
+   "cvss": 9.0,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-155294"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1138247"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/460949"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155294",
-   "description": "A weakness has been identified in TOTOLINK X6000R 9.4.0cu.1640_B20260528. This issue affects some unknown processing of the file /cgi-bin/cstecgi.cgi?t=app of the component shttpd. Executing a manipulation of the argument p can lead to authentication bypass using alternate channel. The attack may be performed from remote. The exploit has been made available to the public and could be used for attacks."
-  },
-  {
-   "id": "CVE-2026-155295",
-   "tier": "critical",
-   "title": "TOTOLINK X6000R 未授权 认证绕过",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T11:17:57.683",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "认证绕过",
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-155295"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1138248"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/vuln/460950"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295",
-   "description": "A security vulnerability has been detected in TOTOLINK X6000R 9.4.0cu.1640_B20260528. Impacted is the function getVpnAccountCfg/setVpnAccountCfg/delVpnAccountCfg of the component shttpd. The manipulation leads to missing authentication. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used."
-  },
-  {
-   "id": "CVE-2026-138673",
-   "tier": "critical",
-   "title": "Missing 未授权 缺失认证",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T12:18:43.007",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1782"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138673",
-   "description": "Missing authentication for critical function vulnerability in EticSoft Bilgi Teknolojileri Anonim Şirketi SanalPosPRO PrestaShop Payment Module allows Authentication Bypass. This issue affects SanalPosPRO PrestaShop Payment Module: from 10.1.0 before 10.1.1."
-  },
-  {
-   "id": "CVE-2026-132058",
-   "tier": "critical",
-   "title": "PHP 未授权 反序列化(RCE)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T15:18:18.023",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://cert.pl/posts/2026/12/CVE-2026-132058"
-    },
-    {
-     "label": "参考",
-     "url": "https://perfexcrm.com/"
-    },
-    {
-     "label": "参考",
-     "url": "https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132058",
-   "description": "Perfex CRM is vulnerable to insecure deserialization of untrusted data at the /admin/authentication/ endpoint. The autologin (\"remember me\") cookie is passed to PHP's unserialize() before authentication, which allows an unauthenticated remote attacker to submit a crafted cookie and execute arbitrary code, leading to Remote Code Execution. The issue was fixed in 3.4.1. The vendor recommends upgrading to the latest release, 3.4.2, which includes other fixes as well."
-  },
-  {
-   "id": "CVE-2026-155120",
-   "tier": "critical",
-   "title": "NuPoint Unified Messaging 未授权 命令注入(RCE)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T15:18:32.517",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -233,7 +39,7 @@
    ],
    "vuln_class": "RCE",
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
@@ -246,28 +52,28 @@
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": false,
-   "kev_due": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P1 重点关注",
+   "urgency": "P0 立即处置",
    "action_zh": null,
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155120",
-   "description": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the integrity and availability of the system."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+   "description": "A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insufficient parameter sanitization."
   },
   {
-   "id": "CVE-2026-155121",
+   "id": "CVE-2026-155112",
    "tier": "critical",
-   "title": "NuPoint Unified Messaging 未授权 命令注入(RCE)",
+   "title": "Mitel MiCollab OS Command Injection Vulnerability",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T15:18:32.687",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "published": "2026-12-18T16:18:15.750",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
@@ -275,7 +81,7 @@
    ],
    "vuln_class": "RCE",
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
@@ -288,148 +94,22 @@
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": false,
-   "kev_due": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P1 重点关注",
+   "urgency": "P0 立即处置",
    "action_zh": null,
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155121",
-   "description": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in user and mailbox management functions. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
-  },
-  {
-   "id": "CVE-2026-150834",
-   "tier": "critical",
-   "title": "Deserialization 未授权 反序列化(RCE)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T11:17:53.367",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/social-icons-widget-by-wpzoom/vulnerability/wordpress-social-icons-widget-block-by-wpzoom-plugin-5-0-5-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150834",
-   "description": "Deserialization of Untrusted Data vulnerability in WPZOOM Social Icons Widget & Block by WPZOOM social-icons-widget-by-wpzoom allows Object Injection.This issue affects Social Icons Widget & Block by WPZOOM: from n/a through 5.0.5."
-  },
-  {
-   "id": "CVE-2026-150849",
-   "tier": "critical",
-   "title": "Deserialization 未授权 反序列化(RCE)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T11:17:53.563",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "反序列化(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/church-admin/vulnerability/wordpress-church-admin-plugin-5-1-16-php-object-injection-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150849",
-   "description": "Deserialization of Untrusted Data vulnerability in Andy Moyle Church Admin church-admin allows Object Injection.This issue affects Church Admin: from n/a through 5.1.16."
-  },
-  {
-   "id": "CVE-2026-155119",
-   "tier": "critical",
-   "title": "NuPoint Unified Messaging 未授权 命令注入(RCE)",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T15:18:32.330",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "命令注入(RCE)"
-   ],
-   "vuln_class": "RCE",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155119",
-   "description": "A command injection vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization in a user-directory search function. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155112",
+   "description": "A command injection vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026."
   },
   {
    "id": "CVE-2026-146868",
    "tier": "critical",
-   "title": "任意文件上传",
+   "title": "在野利用 任意文件上传",
    "title_zh": null,
    "summary_zh": null,
    "published": "2026-12-18T15:18:20.373",
@@ -456,11 +136,11 @@
    "poc": [],
    "nuclei": false,
    "patched": null,
-   "kev": false,
-   "kev_due": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
    "ransomware": false,
    "keyword_hit": null,
-   "urgency": "P1 重点关注",
+   "urgency": "P0 立即处置",
    "action_zh": null,
    "repro_worthy": "值得",
    "repro_note": null,
@@ -469,35 +149,423 @@
    "description": "A successful exploit could allow an attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system."
   },
   {
-   "id": "CVE-2026-128971",
+   "id": "CVE-2026-152079",
    "tier": "critical",
-   "title": "未授权 路径遍历/任意文件读取",
+   "title": "Acronis Backup OS Command Injection Vulnerability",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T13:17:48.740",
-   "cvss": 9.8,
+   "published": "2026-12-17T15:24:44.807",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": 0.00818,
+   "epss_percentile": 0.59009,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2027-01-01",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079",
+   "description": "Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039."
+  },
+  {
+   "id": "CVE-2026-155111",
+   "tier": "critical",
+   "title": "Audio 在野利用 未授权 初始化不安全(默认凭据)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:15.587",
+   "cvss": 8.1,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "初始化不安全(默认凭据)"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
+   "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration."
+  },
+  {
+   "id": "CVE-2026-146859",
+   "tier": "critical",
+   "title": "Mitel MiCollab OS Command Injection Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:00.620",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146859",
+   "description": "A command injection vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity and availability of the system."
+  },
+  {
+   "id": "CVE-2026-146879",
+   "tier": "critical",
+   "title": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:00.943",
+   "cvss": 6.5,
+   "severity": "MEDIUM",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "硬编码凭据"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146879",
+   "description": "A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to the embedded service account credentials. A successful exploit could allow an attacker to create and schedule conferences, which may result in unauthorized use of conferencing resources and access to conference metadata."
+  },
+  {
+   "id": "CVE-2026-146857",
+   "tier": "critical",
+   "title": "Mitel MiCollab SQL Injection Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:00.427",
+   "cvss": 7.2,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "SQL注入"
+   ],
+   "vuln_class": "SQL注入",
+   "fame_term": null,
+   "difficulty": "中(远程·需高权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146857",
+   "description": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. A successful exploit could let the attacker run arbitrary operating system commands with potential impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026."
+  },
+  {
+   "id": "CVE-2026-152070",
+   "tier": "critical",
+   "title": "Acronis Backup Improper Authorization Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-17T15:24:42.450",
+   "cvss": 8.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": 0.0014,
+   "epss_percentile": 0.03416,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "提权",
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://security-advisory.acronis.com/advisories/SEC-12765"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2027-01-01",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+   "description": "Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039."
+  },
+  {
+   "id": "CVE-2026-155117",
+   "tier": "critical",
+   "title": "Mitel MiCollab Untrusted Search Path Vulnerability",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T15:18:32.153",
+   "cvss": 7.8,
+   "severity": "HIGH",
+   "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-426"
+   ],
+   "vuln_class": null,
+   "fame_term": null,
+   "difficulty": "高(需本地访问·需低权限)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": true,
+   "kev_due": "2026-12-21",
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P0 立即处置",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155117",
+   "description": "A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local access to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files."
+  },
+  {
+   "id": "CVE-2026-153034",
+   "tier": "critical",
+   "title": "LXD 命令注入(RCE)",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:11.427",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入(RCE)",
+    "参数拼接注入"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-9423-rjr5-j2vw"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153034",
+   "description": "OS command injection in xtables firewall rule teardown in LXD allows an authenticated user with container creation permissions to execute arbitrary commands as root on the host via shell metacharacters in an instance interface host name."
+  },
+  {
+   "id": "CVE-2026-153051",
+   "tier": "critical",
+   "title": "LXD 文件链接绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:12.910",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "文件链接绕过",
+    "权限提升"
+   ],
+   "vuln_class": "任意文件读写",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-cjjm-89w7-h7hc"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153051",
+   "description": "Improper privilege management and link following in disk devices and user namespace ID mapping in LXD allow an authenticated user in a restricted project (or a local host user) to read or write host files and block devices or map containers to host UID 0 via crafted disk or ID map configurations, resulting in host root privilege escalation."
+  },
+  {
+   "id": "CVE-2026-153054",
+   "tier": "critical",
+   "title": "LXD 路径遍历/任意文件读取",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:13.270",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
     "路径遍历/任意文件读取",
-    "缺失认证"
+    "文件链接绕过"
    ],
    "vuln_class": "任意文件读写",
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
-   "affected": null,
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://offseq.com/en/research/trustlynx-signbox-path-traversal-rce/"
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
     },
     {
      "label": "参考",
-     "url": "https://trustlynx.com/blog/post/archive-service-security-advisory-2026-12"
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-wg3h-2cvm-6756"
     }
    ],
    "poc": [],
@@ -512,38 +580,38 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128971",
-   "description": "An unauthenticated remote attacker with network access to the service can read, write and delete any file accessible to the service account. Because the application files were writable by the service account, arbitrary file write can lead to code execution with the privileges of the service."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153054",
+   "description": "Path traversal, symlink following, and race conditions in instance and volume imports, migrations, and refreshes in LXD allow an authenticated user in a restricted project to read, overwrite, or delete arbitrary host files and other projects' volumes via untrusted resource names, crafted symlinks, or concurrent operations, resulting in host root privilege escalation."
   },
   {
-   "id": "CVE-2026-155592",
+   "id": "CVE-2026-127164",
    "tier": "critical",
-   "title": "ZITADEL 越权(IDOR)",
+   "title": "LXD 缺失授权(越权)",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T13:17:59.207",
+   "published": "2026-12-18T16:17:55.893",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "越权(IDOR)"
+    "缺失授权(越权)"
    ],
    "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
-   "affected": null,
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-5gr8-8wfj-3rhc"
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
     },
     {
      "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/zitadel-4.15.2-before-4.22.1-cross-organization-project-takeover-via-project-api"
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-rc2q-6638-4368"
     }
    ],
    "poc": [],
@@ -558,38 +626,39 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155592",
-   "description": "ZITADEL from 4.15.2 before 4.22.1 contains an authorization bypass vulnerability that allows organization administrators to take over other organizations' projects by creating a project with an existing project ID. Attackers can supply a known project ID through the Project API v2 or v2beta to modify OIDC application redirect URIs, grant roles to their users, or delete the project."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127164",
+   "description": "In LXD, a missing authorization vulnerability allows an authenticated attacker with edit permission on a profile in an unrestricted project to execute commands as root on the host of a multi-tenant LXD server."
   },
   {
-   "id": "CVE-2026-155594",
+   "id": "CVE-2026-153033",
    "tier": "critical",
-   "title": "ZITADEL 权限提升",
+   "title": "Incorrect 权限提升",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T13:17:59.580",
+   "published": "2026-12-18T16:18:11.247",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "权限提升"
+    "权限提升",
+    "权限错误"
    ],
    "vuln_class": "提权",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
-   "affected": null,
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-qx3g-qf45-rmvq"
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
     },
     {
      "label": "参考",
-     "url": "https://www.vulncheck.com/advisories/zitadel-4.2.0-before-4.20.8-privilege-escalation-via-project-creation"
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-vgqq-8mqx-j7j3"
     }
    ],
    "poc": [],
@@ -604,34 +673,131 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155594",
-   "description": "ZITADEL 4.2.0 before 4.20.8 does not validate that admins[].roles values supplied to the Management API V1 project-creation endpoint (POST /management/v1/projects) are project-scoped roles. An authenticated user holding the ORG_PROJECT_CREATOR or organization owner role can assign themselves IAM_OWNER or SYSTEM_OWNER, gaining control of all organizations and the instance, including deleting it."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153033",
+   "description": "Incorrect permission assignment for critical resource in the migration rsync receiver in LXD allows an authenticated user with container creation permissions to access host block devices via transferring device nodes during instance migration."
   },
   {
-   "id": "CVE-2026-110515",
+   "id": "CVE-2026-153047",
    "tier": "critical",
-   "title": "User-Controlled 越权(IDOR)",
+   "title": "OVN 授权错误",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T14:17:59.057",
+   "published": "2026-12-18T16:18:12.183",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-5xhv-jp7g-fwpq"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153047",
+   "description": "Improper authorization in OVN network configuration in LXD allows an authenticated user in a restricted project to hijack external or cross-project IP addresses, intercept traffic, announce arbitrary BGP prefixes, and modify or view other projects' network resources via unauthorized addresses, routes, NAT entries, or peerings."
+  },
+  {
+   "id": "CVE-2026-153050",
+   "tier": "critical",
+   "title": "NIC 授权错误",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:12.733",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-pvgj-qmxc-244m"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153050",
+   "description": "Improper authorization in network device (NIC) handling in LXD allows an authenticated user in a restricted project to attach instances to disallowed host interfaces or networks, hijack IP addresses or network forwards, signal host processes, and disrupt host interfaces via crafted NIC configurations."
+  },
+  {
+   "id": "CVE-2026-153053",
+   "tier": "critical",
+   "title": "LXD 认证绕过",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T16:18:13.087",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "越权(IDOR)"
+    "认证绕过",
+    "证书校验缺陷"
    ],
    "vuln_class": "未授权访问",
    "fame_term": null,
    "difficulty": "低(远程·需低权限)",
    "products": [],
-   "affected": null,
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.secomea.com/support/cybersecurity-advisory/"
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-wv58-grgp-4xjh"
     }
    ],
    "poc": [],
@@ -646,65 +812,70 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110515",
-   "description": "Authorization bypass through User-Controlled key vulnerability in Secomea GateManager allows Accessing Functionality Not Properly Constrained by ACLs and Exploiting Incorrectly Configured Access Control Security Levels. This issue affects GateManager: 11.9.626364010;0."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153053",
+   "description": "Improper authentication, authorization, and certificate validation in LXD allow a restricted client to bypass project isolation, obtain unrestricted access or cluster secrets, and access cross-project volumes via crafted requests or certificates."
   },
   {
-   "id": "CVE-2026-144039",
+   "id": "CVE-2026-153056",
    "tier": "critical",
-   "title": "Marco 未授权 CWE-266",
+   "title": "LXD CWE-362",
    "title_zh": null,
    "summary_zh": null,
-   "published": "2026-12-18T13:17:49.407",
+   "published": "2026-12-18T16:18:13.643",
+   "cvss": 9.9,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "CWE-362",
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·需低权限)",
+   "products": [],
+   "affected": "Ubuntu(产品与版本待 NVD/厂商补充)",
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/canonical/lxd/security/advisories/GHSA-6vv6-2xcf-pj85"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": null,
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153056",
+   "description": "Improper authorization and race conditions in restricted project validation in LXD allow an authenticated user in a restricted project to set disallowed configuration options (such as raw.lxc), attach unauthorized host devices, and access or overwrite cross-project storage resources via concurrent instance or profile updates and unvalidated device or storage operations, resulting in host root privilege escalation."
+  },
+  {
+   "id": "CVE-2026-155221",
+   "tier": "critical",
+   "title": "Inclusion 未授权 CWE-829",
+   "title_zh": null,
+   "summary_zh": null,
+   "published": "2026-12-18T20:19:14.430",
    "cvss": 9.8,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "CWE-266"
-   ],
-   "vuln_class": "提权",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/wpo365-login/vulnerability/wordpress-wpo365-plugin-45-5-privilege-escalation-vulnerability?_s_id=cve"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144039",
-   "description": "Incorrect Privilege Assignment vulnerability in Marco van Wieren WPO365 wpo365-login allows Privilege Escalation.This issue affects WPO365: from n/a through 45.5."
-  },
-  {
-   "id": "CVE-2026-128897",
-   "tier": "critical",
-   "title": "Server-Side 未授权 SSRF",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T14:18:01.980",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "SSRF"
+    "CWE-829"
    ],
    "vuln_class": null,
    "fame_term": null,
@@ -715,49 +886,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://www.secomea.com/support/cybersecurity-advisory/"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": null,
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128897",
-   "description": "Server-Side request forgery (SSRF) vulnerability in Secomea GateManager allows Server Side Request Forgery. This issue affects GateManager: 11.9.626463021;0."
-  },
-  {
-   "id": "CVE-2026-128899",
-   "tier": "critical",
-   "title": "External 未授权 CWE-73",
-   "title_zh": null,
-   "summary_zh": null,
-   "published": "2026-12-18T14:18:02.317",
-   "cvss": 10.0,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "CWE-73"
-   ],
-   "vuln_class": null,
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
+     "url": "https://aws.amazon.com/security/security-bulletins/2026-233-aws/"
+    },
     {
      "label": "参考",
-     "url": "https://www.secomea.com/support/cybersecurity-advisory/"
+     "url": "https://github.com/deepjavalibrary/djl-serving/security/advisories/GHSA-jr59-fgr8-6cw6"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0"
     }
    ],
    "poc": [],
@@ -772,32 +909,43 @@
    "repro_worthy": "值得",
    "repro_note": null,
    "impact_scope": null,
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128899",
-   "description": "External control of file name or path vulnerability in Secomea GateManager allows File Manipulation. This issue affects GateManager: 11.9.626463021;0."
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155221",
+   "description": "Inclusion of functionality from an untrusted source exists in model loading in Amazon Deep Java Library before 0.37.0. This might allow an actor who controls a model package to run arbitrary code in the process that loads the model via Java source files bundled in the package. To remediate this issue, users should upgrade Amazon Deep Java Library to version 0.37.0 or later, where compilation of bundled Java sources is disabled by default and must be explicitly enabled."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "envoyproxy/envoy",
-   "sha": "cb68319dd9de29190ae83dbe80236cf91392fd93",
-   "url": "https://github.com/envoyproxy/envoy/commit/cb68319dd9de29190ae83dbe80236cf91392fd93",
-   "title": "deps/cve: Ignore CVE-2026-135168 and CVE-2026-135169 (msgpack-c X3 parser, unused) (#50284)",
-   "date": "2026-12-18T13:03:07",
-   "score": 7,
+   "repo": "openssl/openssl",
+   "sha": "9f08dad1be856454f2f0efa69ea1defeea26d00f",
+   "url": "https://github.com/openssl/openssl/commit/9f08dad1be856454f2f0efa69ea1defeea26d00f",
+   "title": "[NSF] Buffer overflow in EVP_EncodeBlock()",
+   "date": "2026-12-18T17:51:10",
+   "score": 5,
    "matched": [
     "CVE",
-    "UAF",
-    "越界读写"
+    "缓冲区溢出"
    ],
-   "cve": "CVE-2026-135168"
+   "cve": "CVE-2026-121481"
+  },
+  {
+   "repo": "openssl/openssl",
+   "sha": "2f51acf4905da858369f0b83f22747799b221edf",
+   "url": "https://github.com/openssl/openssl/commit/2f51acf4905da858369f0b83f22747799b221edf",
+   "title": "DTLS: keep only the received bytes of DTLS handshake fragments",
+   "date": "2026-12-18T17:37:11",
+   "score": 3,
+   "matched": [
+    "CVE"
+   ],
+   "cve": "CVE-2026-95690"
   },
   {
    "repo": "sqlite/sqlite",
-   "sha": "ba0c2b9d4a8f3a74f72b5b6ba05bfc3b711740ed",
-   "url": "https://github.com/sqlite/sqlite/commit/ba0c2b9d4a8f3a74f72b5b6ba05bfc3b711740ed",
-   "title": "Fix a buffer overread in fts5 involving an overloaded infix operator (e.g. GLOB) with fts5 cursor values on both sides a",
-   "date": "2026-12-18T15:37:27",
+   "sha": "d829805113f6ce458ec8fe77b8e8cda2e17d0875",
+   "url": "https://github.com/sqlite/sqlite/commit/d829805113f6ce458ec8fe77b8e8cda2e17d0875",
+   "title": "Fix a buffer overwrite in fts3 that could occur within a NEAR query on a corrupt db. Bug 49 of [bugs:/info/2026-12-18T12",
+   "date": "2026-12-18T19:38:22",
    "score": 2,
    "matched": [
     "缓冲区溢出"
@@ -805,98 +953,26 @@
    "cve": null
   },
   {
-   "repo": "nodejs/node",
-   "sha": "484d44901aadaed13b6e68bf2d4d5b3f02c1de69",
-   "url": "https://github.com/nodejs/node/commit/484d44901aadaed13b6e68bf2d4d5b3f02c1de69",
-   "title": "deps: V8: cherry-pick 79efc90e8557",
-   "date": "2026-12-18T15:11:11",
+   "repo": "sqlite/sqlite",
+   "sha": "b9551f934666c1e2ab4f1c5ec656ecde8a62d068",
+   "url": "https://github.com/sqlite/sqlite/commit/b9551f934666c1e2ab4f1c5ec656ecde8a62d068",
+   "title": "Fix another buffer overwrite in fts3 that could occur in a DESC query that uses deferred tokens. Bug 15 of [bugs:/info/2",
+   "date": "2026-12-18T18:13:49",
    "score": 2,
    "matched": [
-    "未初始化/内存破坏"
+    "缓冲区溢出"
    ],
    "cve": null
   },
   {
-   "repo": "haproxy/haproxy",
-   "sha": "a49faef3416325b49bcab4047fd5518fe269c3c1",
-   "url": "https://github.com/haproxy/haproxy/commit/a49faef3416325b49bcab4047fd5518fe269c3c1",
-   "title": "BUG/MEDIUM: http-ana: refresh the HTX message after the evaluation of rules",
-   "date": "2026-12-18T14:39:13",
+   "repo": "openbsd/src",
+   "sha": "409832006bcd9fe52873cf91d6d5110552de8ee4",
+   "url": "https://github.com/openbsd/src/commit/409832006bcd9fe52873cf91d6d5110552de8ee4",
+   "title": "checkdirs: Ignore processes that exit",
+   "date": "2026-12-18T15:52:31",
    "score": 2,
    "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "haproxy/haproxy",
-   "sha": "2446443570809ff19798afc96d0a0cdb80f48fff",
-   "url": "https://github.com/haproxy/haproxy/commit/2446443570809ff19798afc96d0a0cdb80f48fff",
-   "title": "MINOR: http-ana/http-act: don't keep uri pointers when evaluating log-formats",
-   "date": "2026-12-18T14:39:13",
-   "score": 2,
-   "matched": [
-    "格式串"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "haproxy/haproxy",
-   "sha": "9f86d9f04a0329d35c2192199c2b9f61d7dc6ca0",
-   "url": "https://github.com/haproxy/haproxy/commit/9f86d9f04a0329d35c2192199c2b9f61d7dc6ca0",
-   "title": "BUG/MAJOR: http-fetch: don't defrag the HTX message when fetching the body",
-   "date": "2026-12-18T14:39:13",
-   "score": 2,
-   "matched": [
-    "格式串"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "envoyproxy/envoy",
-   "sha": "e2598550833ee232b53f74cd5b6ab8ab19c6da4a",
-   "url": "https://github.com/envoyproxy/envoy/commit/e2598550833ee232b53f74cd5b6ab8ab19c6da4a",
-   "title": "tcp_proxy: fix double counting of tunnel bytes (#48644)",
-   "date": "2026-12-18T11:39:52",
-   "score": 2,
-   "matched": [
-    "安全修复"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "php/php-src",
-   "sha": "2b4e6e96f752c9bd1b9df1402d6a610c3246a6eb",
-   "url": "https://github.com/php/php-src/commit/2b4e6e96f752c9bd1b9df1402d6a610c3246a6eb",
-   "title": "Zend: Initialize CG(in_compilation) for new threads",
-   "date": "2026-12-18T11:11:36",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "45145c643c8976d9644de8119e2b86508c1261de",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/45145c643c8976d9644de8119e2b86508c1261de",
-   "title": "avcodec/4xm: keep the cfrm buffer when av_fast_realloc() fails",
-   "date": "2026-12-18T06:20:09",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
-   ],
-   "cve": null
-  },
-  {
-   "repo": "FFmpeg/FFmpeg",
-   "sha": "1ac0548c6fc1de43ea146dd93c5557deafada680",
-   "url": "https://github.com/FFmpeg/FFmpeg/commit/1ac0548c6fc1de43ea146dd93c5557deafada680",
-   "title": "avcodec/agm: reject code length tables with symbols left without a code",
-   "date": "2026-12-18T06:20:09",
-   "score": 2,
-   "matched": [
-    "未初始化/内存破坏"
+    "UAF"
    ],
    "cve": null
   }

@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-18 15:52 UTC · 共 **348** 条(强烈推荐 71 / 值得 277)
+**更新**: 2026-12-18 21:14 UTC · 共 **358** 条(强烈推荐 71 / 值得 287)
 
 ---
 
@@ -647,6 +647,12 @@ PoC: [foxcornlab/sap-patchday-scanner 2★(有源码)](https://github.com/foxcor
 PoC: [abraxas/CVE-2026-5430 1★(有源码)](https://github.com/abraxas/CVE-2026-5430) · [HORKimhab/CVE-2026-5430 0★(仅README)](https://github.com/HORKimhab/CVE-2026-5430)
 参考: [厂商通告](https://security.docs.wso2.com/en/latest/security-announcements/security-advisories/2026/WSO2-2026-5328/)
 
+### Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability
+[CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | P0 立即处置 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
 ### Veeam Service Provider Console Path Traversal Vulnerability
 [CVE-2026-58072](https://nvd.nist.gov/vuln/detail/CVE-2026-58072) | P0 立即处置 | CVSS 9.9 | EPSS 0.5% | 披露 2026-08-04 | 入库 2026-12-16
 🔥 KEV 在野利用,限期 2026-12-19
@@ -932,6 +938,30 @@ PoC: [foxcornlab/teamcity-scanner 0★(有源码)](https://github.com/foxcornlab
 PoC: [dinosn/cve-2026-71362-magento-lab 5★(有源码)](https://github.com/dinosn/cve-2026-71362-magento-lab)
 参考: [厂商通告](https://helpx.adobe.com/security/products/magento/apsb26-92.html)
 
+### Mitel MiCollab OS Command Injection Vulnerability
+[CVE-2026-146888](https://nvd.nist.gov/vuln/detail/CVE-2026-146888) | P0 立即处置 | CVSS 9.0 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### Mitel MiCollab OS Command Injection Vulnerability
+[CVE-2026-155112](https://nvd.nist.gov/vuln/detail/CVE-2026-155112) | P0 立即处置 | CVSS 8.8 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### Acronis Backup OS Command Injection Vulnerability
+[CVE-2026-152079](https://nvd.nist.gov/vuln/detail/CVE-2026-152079) | P0 立即处置 | CVSS 8.8 | EPSS 0.8% | 披露 2026-12-17 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2027-01-01
+复现: 值得
+参考: [参考](https://security-advisory.acronis.com/advisories/SEC-12778)
+
+### Acronis Backup Improper Authorization Vulnerability
+[CVE-2026-152070](https://nvd.nist.gov/vuln/detail/CVE-2026-152070) | P0 立即处置 | CVSS 8.8 | EPSS 0.1% | 披露 2026-12-17 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2027-01-01
+复现: 值得
+参考: [参考](https://security-advisory.acronis.com/advisories/SEC-12765)
+
 ### Chrome XML UAF致沙箱内代码执行
 [CVE-2026-125350](https://nvd.nist.gov/vuln/detail/CVE-2026-125350) | P0 立即处置 | CVSS 8.8 | 披露 2026-11-10 | 入库 2026-11-11
 🔥 KEV 在野利用,限期 2026-11-24 | PoC 源码可用 | 开源,可源码审计复现
@@ -966,6 +996,12 @@ PoC: [msuiche/hotcell 5★(有源码)](https://github.com/msuiche/hotcell) · [D
 影响: microsoft sharepoint_server <16.0.19725.20522
 PoC: [ShadowForge-Cyber/CVE-2026-65660-Poc 1★(仅README)](https://github.com/ShadowForge-Cyber/CVE-2026-65660-Poc) · [HORKimhab/CVE-2026-65660 0★(仅README)](https://github.com/HORKimhab/CVE-2026-65660)
 参考: [厂商通告](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-65660)
+
+### Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability
+[CVE-2026-155111](https://nvd.nist.gov/vuln/detail/CVE-2026-155111) | P0 立即处置 | CVSS 8.1 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
 
 ### Microsoft IIS路径等价RCE
 [CVE-2026-105519](https://nvd.nist.gov/vuln/detail/CVE-2026-105519) | P0 立即处置 | 操作系统 | CVSS 8.1 | 披露 2026-12-10 | 入库 2026-12-11
@@ -1019,6 +1055,12 @@ PoC: [ressl/cve-2026-87902-poc 38★(有源码)](https://github.com/ressl/cve-20
 影响: apple ipados <15.5; apple iphone_os <15.5
 参考: [厂商通告](https://support.apple.com/en-us/HT213253) · [厂商通告](https://support.apple.com/en-us/HT213254) · [厂商通告](https://support.apple.com/en-us/HT213258)
 
+### Mitel MiCollab Untrusted Search Path Vulnerability
+[CVE-2026-155117](https://nvd.nist.gov/vuln/detail/CVE-2026-155117) | P0 立即处置 | CVSS 7.8 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
 ### Argo Project Argo CD Improper Authentication Vulnerability
 [CVE-2024-37152](https://nvd.nist.gov/vuln/detail/CVE-2024-37152) | P0 立即处置 | 容器/虚拟化 | CVSS 7.5 | EPSS 2.3% | 披露 2024-06-06 | 入库 2026-12-17
 🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用 | 开源,可源码审计复现
@@ -1070,6 +1112,18 @@ PoC: [ThomasPoppelgaard/netscaler-ctx697096-checker 15★(有源码)](https://gi
 PoC: [horizon3ai/AhsayCBS-Auth-Bypass-RCE 1★(有源码)](https://github.com/horizon3ai/AhsayCBS-Auth-Bypass-RCE)
 参考: [参考](https://vuldb.com/cve/CVE-2026-105133) · [参考](https://vuldb.com/submit/942688) · [参考](https://vuldb.com/vuln/413350)
 
+### Mitel MiCollab OS Command Injection Vulnerability
+[CVE-2026-146859](https://nvd.nist.gov/vuln/detail/CVE-2026-146859) | P0 立即处置 | CVSS 7.2 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### Mitel MiCollab SQL Injection Vulnerability
+[CVE-2026-146857](https://nvd.nist.gov/vuln/detail/CVE-2026-146857) | P0 立即处置 | CVSS 7.2 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
 ### Ivanti VPN提权至root
 [CVE-2026-111357](https://nvd.nist.gov/vuln/detail/CVE-2026-111357) | P0 立即处置 | 边界设备/VPN | CVSS 7.0 | EPSS 0.3% | 披露 2026-10-15 | 入库 2026-10-30
 🔥 KEV 在野利用,限期 2026-11-02
@@ -1086,6 +1140,12 @@ PoC: [horizon3ai/AhsayCBS-Auth-Bypass-RCE 1★(有源码)](https://github.com/ho
 影响: adobe experience_manager <=6.5.23.0; adobe experience_manager <=2025.8.0
 PoC: [Exploit-Index ARPSyndicate/cve-scores(可信✓)(仅README)](https://github.com/ARPSyndicate/cve-scores) · [Exploit-Index assetnote/hopgoblin(未验证)(有源码)](https://github.com/assetnote/hopgoblin)
 参考: [厂商通告](https://helpx.adobe.com/security/products/experience-manager/apsb25-90.html) · [参考](https://csirt.regione.toscana.it/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate-bl01-261123-csirt-ita/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-54249)
+
+### Mitel MiCollab Use of Hard-coded Credentials Vulnerability
+[CVE-2026-146879](https://nvd.nist.gov/vuln/detail/CVE-2026-146879) | P0 立即处置 | CVSS 6.5 | 披露 2026-12-18 | 入库 2026-12-18
+🔥 KEV 在野利用,限期 2026-12-21
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
 
 ### SAP NetWeaver门户JNDI注入
 [CVE-2025-42884](https://nvd.nist.gov/vuln/detail/CVE-2025-42884) | P0 立即处置 | OA/协同办公 | CVSS 6.5 | EPSS 0.3% | 披露 2025-11-11 | 入库 2026-11-21
@@ -1489,11 +1549,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
-### CVE-2026-146868
-[CVE-2026-146868](https://nvd.nist.gov/vuln/detail/CVE-2026-146868) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
-
 ### CVE-2026-155592
 [CVE-2026-155592](https://nvd.nist.gov/vuln/detail/CVE-2026-155592) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
 复现: 值得
@@ -1508,6 +1563,12 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-110515](https://nvd.nist.gov/vuln/detail/CVE-2026-110515) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
 复现: 值得
 参考: [参考](https://www.secomea.com/support/cybersecurity-advisory/)
+
+### CVE-2026-153034
+[CVE-2026-153034](https://nvd.nist.gov/vuln/detail/CVE-2026-153034) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+影响: Ubuntu(产品与版本待 NVD/厂商补充)
+参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-9423-rjr5-j2vw)
 
 ### CVE-2026-150496
 [CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
