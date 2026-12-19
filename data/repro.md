@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-19 00:44 UTC · 共 **368** 条(强烈推荐 71 / 值得 297)
+**更新**: 2026-12-19 02:37 UTC · 共 **366** 条(强烈推荐 71 / 值得 295)
 
 ---
 
@@ -1229,6 +1229,26 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### CVE-2026-132058
+[CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://cert.pl/posts/2026/12/CVE-2026-132058) · [参考](https://perfexcrm.com/) · [参考](https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release)
+
+### CVE-2026-155120
+[CVE-2026-155120](https://nvd.nist.gov/vuln/detail/CVE-2026-155120) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### CVE-2026-155121
+[CVE-2026-155121](https://nvd.nist.gov/vuln/detail/CVE-2026-155121) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### CVE-2026-155217
+[CVE-2026-155217](https://nvd.nist.gov/vuln/detail/CVE-2026-155217) | P1 重点关注 | CVSS 10.0 | EPSS 3.1% | 披露 2026-12-18 | 入库 2026-12-19
+复现: 值得
+参考: [参考](https://github.com/vuln-1/vuln/blob/main/Tenda/HG10_HG9_V3.3.0-250113/report-1.md) · [参考](https://vuldb.com/cve/CVE-2026-155217) · [参考](https://vuldb.com/submit/1135693)
+
 ### CVE-2026-153406
 [CVE-2026-153406](https://nvd.nist.gov/vuln/detail/CVE-2026-153406) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-16 | 入库 2026-12-16
 复现: 值得
@@ -1249,21 +1269,6 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 [CVE-2026-155295](https://nvd.nist.gov/vuln/detail/CVE-2026-155295) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
 复现: 值得
 参考: [参考](https://vuldb.com/cve/CVE-2026-155295) · [参考](https://vuldb.com/submit/1138248) · [参考](https://vuldb.com/vuln/460950)
-
-### CVE-2026-132058
-[CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://cert.pl/posts/2026/12/CVE-2026-132058) · [参考](https://perfexcrm.com/) · [参考](https://perfexcrm.com/docs/classic/3.x/changelog/version-3-4-1-security-maintenance-release)
-
-### CVE-2026-155120
-[CVE-2026-155120](https://nvd.nist.gov/vuln/detail/CVE-2026-155120) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
-
-### CVE-2026-155121
-[CVE-2026-155121](https://nvd.nist.gov/vuln/detail/CVE-2026-155121) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
 
 ### CVE-2026-151623
 [CVE-2026-151623](https://nvd.nist.gov/vuln/detail/CVE-2026-151623) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-15 | 入库 2026-12-15
@@ -1549,50 +1554,16 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
-### CVE-2026-153051
-[CVE-2026-153051](https://nvd.nist.gov/vuln/detail/CVE-2026-153051) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-影响: Ubuntu(产品与版本待 NVD/厂商补充)
-参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-cjjm-89w7-h7hc)
-
-### CVE-2026-153054
-[CVE-2026-153054](https://nvd.nist.gov/vuln/detail/CVE-2026-153054) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-影响: Ubuntu(产品与版本待 NVD/厂商补充)
-参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-wg3h-2cvm-6756)
-
-### CVE-2026-127164
-[CVE-2026-127164](https://nvd.nist.gov/vuln/detail/CVE-2026-127164) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-影响: Ubuntu(产品与版本待 NVD/厂商补充)
-参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-rc2q-6638-4368)
-
-### CVE-2026-153033
-[CVE-2026-153033](https://nvd.nist.gov/vuln/detail/CVE-2026-153033) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-影响: Ubuntu(产品与版本待 NVD/厂商补充)
-参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-vgqq-8mqx-j7j3)
-
-### CVE-2026-155592
-[CVE-2026-155592](https://nvd.nist.gov/vuln/detail/CVE-2026-155592) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://github.com/zitadel/zitadel/security/advisories/GHSA-5gr8-8wfj-3rhc) · [参考](https://www.vulncheck.com/advisories/zitadel-4.15.2-before-4.22.1-cross-organization-project-takeover-via-project-api)
-
-### CVE-2026-155594
-[CVE-2026-155594](https://nvd.nist.gov/vuln/detail/CVE-2026-155594) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://github.com/zitadel/zitadel/security/advisories/GHSA-qx3g-qf45-rmvq) · [参考](https://www.vulncheck.com/advisories/zitadel-4.2.0-before-4.20.8-privilege-escalation-via-project-creation)
-
-### CVE-2026-110515
-[CVE-2026-110515](https://nvd.nist.gov/vuln/detail/CVE-2026-110515) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
-复现: 值得
-参考: [参考](https://www.secomea.com/support/cybersecurity-advisory/)
-
 ### CVE-2026-153034
 [CVE-2026-153034](https://nvd.nist.gov/vuln/detail/CVE-2026-153034) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
 复现: 值得
 影响: Ubuntu(产品与版本待 NVD/厂商补充)
 参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-9423-rjr5-j2vw)
+
+### CVE-2026-154329
+[CVE-2026-154329](https://nvd.nist.gov/vuln/detail/CVE-2026-154329) | P1 重点关注 | 操作系统 | CVSS 9.9 | EPSS 0.8% | 披露 2026-12-16 | 入库 2026-12-19
+复现: 值得
+参考: [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-154329) · [参考](https://access.redhat.com/security/vulnerabilities/RHSB-2026-022)
 
 ### CVE-2026-150496
 [CVE-2026-150496](https://nvd.nist.gov/vuln/detail/CVE-2026-150496) | P1 重点关注 | CVSS 9.9 | EPSS 0.9% | 披露 2026-12-12 | 入库 2026-12-15
@@ -1640,30 +1611,35 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得
 参考: [参考](https://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html) · [参考](https://www.linkpi.cn/) · [参考](https://www.vulncheck.com/advisories/linkpi-enc1-builds-20260731-through-20260930-unauthenticated-os-command-injection-via-upgrade-php)
 
-### CVE-2026-155920
-[CVE-2026-155920](https://nvd.nist.gov/vuln/detail/CVE-2026-155920) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+### CVE-2026-136824
+[CVE-2026-136824](https://nvd.nist.gov/vuln/detail/CVE-2026-136824) | P1 重点关注 | Web中间件 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-16 | 入库 2026-12-19
 复现: 值得
-参考: [参考](https://github.com/ggml-org/llama.cpp/blob/b13467/ggml/src/ggml-rpc/ggml-rpc.cpp#L1517-L1540) · [参考](https://github.com/ggml-org/llama.cpp/blob/b13467/ggml/src/ggml-rpc/ggml-rpc.cpp#L2006-L2030) · [参考](https://github.com/ggml-org/llama.cpp/pull/34105)
+参考: [参考](https://lists.apache.org/thread.html/9h2rs79qtfkqwj4sbxw5fph06rq7wljq) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/38)
 
-### CVE-2026-155908
-[CVE-2026-155908](https://nvd.nist.gov/vuln/detail/CVE-2026-155908) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+### CVE-2026-136456
+[CVE-2026-136456](https://nvd.nist.gov/vuln/detail/CVE-2026-136456) | P1 重点关注 | CVSS 9.8 | EPSS 0.5% | 披露 2026-12-17 | 入库 2026-12-19
 复现: 值得
-参考: [参考](https://github.com/Agenta-AI/agenta/blob/v0.133.1/api/oss/src/middlewares/auth.py#L798-L807) · [参考](https://github.com/Agenta-AI/agenta/blob/v0.133.1/api/oss/src/utils/env.py#L917-L918) · [参考](https://github.com/Agenta-AI/agenta/blob/v0.133.1/hosting/docker-compose/oss/env.oss.gh.example#L44)
+参考: [参考](https://github.com/apache/pinot/pull/20370) · [参考](https://lists.apache.org/thread/mtnd0bzpq2r2qkfx05n6r78m59r0xgst)
 
-### CVE-2026-155911
-[CVE-2026-155911](https://nvd.nist.gov/vuln/detail/CVE-2026-155911) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+### CVE-2026-138351
+[CVE-2026-138351](https://nvd.nist.gov/vuln/detail/CVE-2026-138351) | P1 重点关注 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-17 | 入库 2026-12-19
 复现: 值得
-参考: [参考](https://blog.quarkslab.com/linkpi-enc1-youre-live-as-root.html) · [参考](https://www.linkpi.cn/) · [参考](https://www.vulncheck.com/advisories/linkpi-enc1-builds-20231130-through-20260930-unauthenticated-rce-via-link-relay-php)
+参考: [参考](https://github.com/apache/pinot/pull/20372) · [参考](https://lists.apache.org/thread/rltx4vbsdkop7f16zhnoy6x78o490zrf)
 
-### CVE-2026-155221
-[CVE-2026-155221](https://nvd.nist.gov/vuln/detail/CVE-2026-155221) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+### CVE-2026-119786
+[CVE-2026-119786](https://nvd.nist.gov/vuln/detail/CVE-2026-119786) | P1 重点关注 | 容器/虚拟化 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-16 | 入库 2026-12-19
 复现: 值得
-参考: [参考](https://aws.amazon.com/security/security-bulletins/2026-233-aws/) · [参考](https://github.com/deepjavalibrary/djl-serving/security/advisories/GHSA-jr59-fgr8-6cw6) · [参考](https://github.com/deepjavalibrary/djl/releases/tag/v0.37.0)
+参考: [参考](https://xenbits.xenproject.org/xsa/advisory-537.html) · [参考](http://www.openwall.com/lists/oss-security/2026/12/15/10) · [参考](http://xenbits.xen.org/xsa/advisory-537.html)
 
-### CVE-2026-128891
-[CVE-2026-128891](https://nvd.nist.gov/vuln/detail/CVE-2026-128891) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+### CVE-2026-145774
+[CVE-2026-145774](https://nvd.nist.gov/vuln/detail/CVE-2026-145774) | P1 重点关注 | CVSS 9.8 | EPSS 0.2% | 披露 2026-12-17 | 入库 2026-12-19
 复现: 值得
-参考: [参考](https://www.ibm.com/support/pages/node/7301484)
+参考: [参考](https://lists.apache.org/thread.html/7o6skkx9zto3jdtofrtns0qkwd8yoq99)
+
+### CVE-2026-150834
+[CVE-2026-150834](https://nvd.nist.gov/vuln/detail/CVE-2026-150834) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+复现: 值得
+参考: [参考](https://patchstack.com/database/wordpress/plugin/social-icons-widget-by-wpzoom/vulnerability/wordpress-social-icons-widget-block-by-wpzoom-plugin-5-0-5-php-object-injection-vulnerability?_s_id=cve)
 
 ### CVE-2026-154140
 [CVE-2026-154140](https://nvd.nist.gov/vuln/detail/CVE-2026-154140) | P1 重点关注 | Web中间件 | CVSS 9.8 | 披露 2026-12-16 | 入库 2026-12-16
@@ -2285,6 +2261,20 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 [CVE-2025-64393](https://nvd.nist.gov/vuln/detail/CVE-2025-64393) | CVSS 9.4 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://www.veeam.com/KB4934)
+
+### CVE-2026-63412
+[CVE-2026-63412](https://nvd.nist.gov/vuln/detail/CVE-2026-63412) | P1 重点关注 | CVSS 9.3 | EPSS 0.5% | 披露 2026-11-18 | 入库 2026-12-19
+PoC 源码可用
+复现: 值得
+PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/janephp/janephp)
+参考: [参考](https://github.com/janephp/janephp/commit/0ea379deab5689475d62653b408de62ad3611c7a) · [参考](https://github.com/janephp/janephp/pull/960) · [参考](https://github.com/janephp/janephp/releases/tag/v7.12.0)
+
+### CVE-2026-63413
+[CVE-2026-63413](https://nvd.nist.gov/vuln/detail/CVE-2026-63413) | P1 重点关注 | CVSS 9.3 | EPSS 0.5% | 披露 2026-11-18 | 入库 2026-12-19
+PoC 源码可用
+复现: 值得
+PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/janephp/janephp)
+参考: [参考](https://github.com/janephp/janephp/commit/0ea379deab5689475d62653b408de62ad3611c7a) · [参考](https://github.com/janephp/janephp/pull/960) · [参考](https://github.com/janephp/janephp/releases/tag/v7.12.0)
 
 ### Movable Type向导脚本命令注入
 [CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | P1 重点关注 | CVSS 9.3 | 披露 2026-12-01 | 入库 2026-12-01
