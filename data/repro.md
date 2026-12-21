@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-19 02:37 UTC · 共 **366** 条(强烈推荐 71 / 值得 295)
+**更新**: 2026-12-21 00:32 UTC · 共 **376** 条(强烈推荐 71 / 值得 305)
 
 ---
 
@@ -1554,6 +1554,30 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-153047
+[CVE-2026-153047](https://nvd.nist.gov/vuln/detail/CVE-2026-153047) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+影响: Ubuntu(产品与版本待 NVD/厂商补充)
+参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-5xhv-jp7g-fwpq)
+
+### CVE-2026-153050
+[CVE-2026-153050](https://nvd.nist.gov/vuln/detail/CVE-2026-153050) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+影响: Ubuntu(产品与版本待 NVD/厂商补充)
+参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-pvgj-qmxc-244m)
+
+### CVE-2026-153053
+[CVE-2026-153053](https://nvd.nist.gov/vuln/detail/CVE-2026-153053) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+影响: Ubuntu(产品与版本待 NVD/厂商补充)
+参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-wv58-grgp-4xjh)
+
+### CVE-2026-153056
+[CVE-2026-153056](https://nvd.nist.gov/vuln/detail/CVE-2026-153056) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+影响: Ubuntu(产品与版本待 NVD/厂商补充)
+参考: [参考](https://discourse.ubuntu.com/t/security-advisory-fixes-available-for-multiple-vulnerabilities-affecting-lxd/93377) · [参考](https://github.com/canonical/lxd/security/advisories/GHSA-6vv6-2xcf-pj85)
+
 ### CVE-2026-153034
 [CVE-2026-153034](https://nvd.nist.gov/vuln/detail/CVE-2026-153034) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
 复现: 值得
@@ -1605,6 +1629,41 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### XOA updater未授权命令执行
+[CVE-2026-91974](https://nvd.nist.gov/vuln/detail/CVE-2026-91974) | P1 重点关注 | 容器/虚拟化 | CVSS 9.8 | EPSS 0.8% | 披露 2026-12-20 | 入库 2026-12-21
+未授权攻击者连接/api/updater WebSocket调用update()拉取恶意npm包，以root执行代码。
+复现: 值得 — 入口/api/updater WebSocket无鉴权，调用update()指定URL与SHA-1 · 影响面: 虚拟化管理平台XOA，虚拟化控制面
+处置: 升级xoa-updater至0.53.0以上，限制管理面网络暴露
+参考: [参考](https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-49m6-wr7w-2vch) · [参考](https://www.vulncheck.com/advisories/xen-orchestra-before-0.53.0-unauthenticated-rce-via-api-updater-websocket)
+
+### OpenGrok未认证HTTP高危漏洞
+[CVE-2026-127465](https://nvd.nist.gov/vuln/detail/CVE-2026-127465) | P1 重点关注 | CVSS 9.8 | EPSS 0.5% | 披露 2026-12-20 | 入库 2026-12-21
+OpenGrok 存在易利用漏洞，未认证攻击者通过 HTTP 网络访问即可入侵，可能完全控制该服务
+复现: 值得 — 未认证经 HTTP 访问 OpenGrok 服务入口触发；细节待公告 · 影响面: 内网代码搜索服务，泄露源码
+处置: 按 Oracle 公告升级 OpenGrok；限制 HTTP 访问来源
+影响: Oracle(产品与版本待 NVD/厂商补充)
+参考: [参考](https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html)
+
+### CVE-2026-150849
+[CVE-2026-150849](https://nvd.nist.gov/vuln/detail/CVE-2026-150849) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+复现: 值得
+参考: [参考](https://patchstack.com/database/wordpress/plugin/church-admin/vulnerability/wordpress-church-admin-plugin-5-1-16-php-object-injection-vulnerability?_s_id=cve)
+
+### CVE-2026-155119
+[CVE-2026-155119](https://nvd.nist.gov/vuln/detail/CVE-2026-155119) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015)
+
+### CVE-2026-128971
+[CVE-2026-128971](https://nvd.nist.gov/vuln/detail/CVE-2026-128971) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://offseq.com/en/research/trustlynx-signbox-path-traversal-rce/) · [参考](https://trustlynx.com/blog/post/archive-service-security-advisory-2026-12)
+
+### CVE-2026-144039
+[CVE-2026-144039](https://nvd.nist.gov/vuln/detail/CVE-2026-144039) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-18
+复现: 值得
+参考: [参考](https://patchstack.com/database/wordpress/plugin/wpo365-login/vulnerability/wordpress-wpo365-plugin-45-5-privilege-escalation-vulnerability?_s_id=cve)
 
 ### CVE-2026-155912
 [CVE-2026-155912](https://nvd.nist.gov/vuln/detail/CVE-2026-155912) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-18 | 入库 2026-12-19
