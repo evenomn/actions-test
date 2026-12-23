@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-21 00:32 UTC · 共 **376** 条(强烈推荐 71 / 值得 305)
+**更新**: 2026-12-23 03:38 UTC · 共 **386** 条(强烈推荐 71 / 值得 315)
 
 ---
 
@@ -616,6 +616,13 @@ PoC: [joedayz/cve-2026-114820-java-scan 0★(仅README)](https://github.com/joed
 
 ## 值得复现
 
+### ServiceNow AI Platform Unsafe Reflection Vulnerability
+[CVE-2026-138442](https://nvd.nist.gov/vuln/detail/CVE-2026-138442) | P0 立即处置 | ERP/业务系统 | CVSS 10.0 | EPSS 1.6% | 披露 2026-12-17 | 入库 2026-12-23
+🔥 KEV 在野利用,限期 2026-12-25
+复现: 值得
+影响: servicenow servicenow
+参考: [厂商通告](https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442)
+
 ### ADOdb SQL Injection Vulnerability
 [CVE-2025-46337](https://nvd.nist.gov/vuln/detail/CVE-2025-46337) | P0 立即处置 | 操作系统 | CVSS 10.0 | EPSS 0.8% | 披露 2025-05-01 | 入库 2026-12-16
 🔥 KEV 在野利用,限期 2026-12-19 | PoC 源码可用
@@ -1124,6 +1131,13 @@ PoC: [horizon3ai/AhsayCBS-Auth-Bypass-RCE 1★(有源码)](https://github.com/ho
 复现: 值得
 参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-146857)
 
+### Apple iOS and iPadOS SQL Injection Vulnerability
+[CVE-2026-145459](https://nvd.nist.gov/vuln/detail/CVE-2026-145459) | P0 立即处置 | 操作系统 | CVSS 7.0 | EPSS 0.4% | 披露 2026-12-21 | 入库 2026-12-23
+🔥 KEV 在野利用,限期 2026-12-25
+复现: 值得
+影响: apple ipados <27.3.1; apple iphone_os <27.3.1
+参考: [厂商通告](https://support.apple.com/en-us/150281) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459)
+
 ### Ivanti VPN提权至root
 [CVE-2026-111357](https://nvd.nist.gov/vuln/detail/CVE-2026-111357) | P0 立即处置 | 边界设备/VPN | CVSS 7.0 | EPSS 0.3% | 披露 2026-10-15 | 入库 2026-10-30
 🔥 KEV 在野利用,限期 2026-11-02
@@ -1228,6 +1242,39 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### CVE-2026-93603
+[CVE-2026-93603](https://nvd.nist.gov/vuln/detail/CVE-2026-93603) | P1 重点关注 | CVSS 10.0 | EPSS 0.5% | 披露 2026-12-22 | 入库 2026-12-23
+PoC 源码可用 | 开源,可源码审计复现
+复现: 值得
+影响: npm:vm2 <= 3.12.0(修复: 3.12.1)
+PoC: [Exploit-Index patriksimek/vm2(未验证)(有源码)](https://github.com/patriksimek/vm2)
+
+### CVE-2026-102738
+[CVE-2026-102738](https://nvd.nist.gov/vuln/detail/CVE-2026-102738) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/ZoeyVid/NPMplus/commit/a52d1eb278f34fc37dee89c3d17eac929b45ffde) · [参考](https://github.com/ZoeyVid/NPMplus/releases/tag/2026-07-23-r1) · [参考](https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r)
+
+### CVE-2026-156354
+[CVE-2026-156354](https://nvd.nist.gov/vuln/detail/CVE-2026-156354) | P1 重点关注 | 视频监控 | CVSS 10.0 | EPSS 4.2% | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/Zimo-666/cves/tree/main/d-link-dcs-933l/01-landap-change-idpassword-command-injection) · [参考](https://vuldb.com/cve/CVE-2026-156354) · [参考](https://vuldb.com/submit/1143707)
+
+### CVE-2026-156603
+[CVE-2026-156603](https://nvd.nist.gov/vuln/detail/CVE-2026-156603) | P1 重点关注 | CVSS 10.0 | EPSS 3.1% | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://hackmd.io/QLNWEETwQWun-jwpAey-4A) · [参考](https://vuldb.com/cve/CVE-2026-156603) · [参考](https://vuldb.com/submit/1143185)
+
+### CVE-2026-93606
+[CVE-2026-93606](https://nvd.nist.gov/vuln/detail/CVE-2026-93606) | P1 重点关注 | CVSS 10.0 | EPSS 0.5% | 披露 2026-12-22 | 入库 2026-12-23
+开源,可源码审计复现
+复现: 值得
+影响: npm:vm2 <= 3.12.0(修复: 3.12.1)
+
+### CVE-2026-156901
+[CVE-2026-156901](https://nvd.nist.gov/vuln/detail/CVE-2026-156901) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/AstroWarp(SDWAN)%20API%20Command%20Injection%20via%20thevirtual_ip_info%20Field%20Allows%20Arbitrary%20Command%20Execution%20as%20Root.md) · [参考](https://vuldb.com/cve/CVE-2026-156901) · [参考](https://vuldb.com/submit/1112997)
 
 ### CVE-2026-132058
 [CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
@@ -1553,6 +1600,17 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 ### CVE-2026-105135
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
+
+### CVE-2026-156910
+[CVE-2026-156910](https://nvd.nist.gov/vuln/detail/CVE-2026-156910) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/vuln-1/vuln/blob/main/Edimax/IC-5150W_V3.10/report-1.md) · [参考](https://vuldb.com/cve/CVE-2026-156910) · [参考](https://vuldb.com/submit/1113686)
+
+### CVE-2026-119015
+[CVE-2026-119015](https://nvd.nist.gov/vuln/detail/CVE-2026-119015) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+影响: Adobe(产品与版本待 NVD/厂商补充)
+参考: [参考](https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html)
 
 ### CVE-2026-153047
 [CVE-2026-153047](https://nvd.nist.gov/vuln/detail/CVE-2026-153047) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
