@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-23 03:38 UTC · 共 **386** 条(强烈推荐 71 / 值得 315)
+**更新**: 2026-12-23 19:38 UTC · 共 **396** 条(强烈推荐 71 / 值得 325)
 
 ---
 
@@ -867,6 +867,13 @@ PoC: [ShadowForge-Cyber/CVE-2026-104286-POC 0★(仅README)](https://github.com/
 复现: 值得
 参考: [参考](https://product-downloads.pingidentity.com/browse/am/all/productId:am) · [参考](https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146)
 
+### Six Apart Movable Type OS Command Injection Vulnerability
+[CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | P0 立即处置 | CVSS 9.3 | EPSS 26.4% | 披露 2026-12-01 | 入库 2026-12-01
+🔥 KEV 在野利用,限期 2026-12-26 | PoC 源码可用
+复现: 值得
+PoC: [Exploit-Index Augmaster/POC-CVE-2026-125615(未验证)(有源码)](https://github.com/Augmaster/POC-CVE-2026-125615)
+参考: [参考](https://jvn.jp/en/jp/JVN47533099/) · [参考](https://jvn.jp/en/jp/JVN73624238/) · [参考](https://movabletype.org/news/2026/12/mt-932-released.html)
+
 ### Exchange 未授权XSS伪造攻击
 [CVE-2026-145693](https://nvd.nist.gov/vuln/detail/CVE-2026-145693) | P0 立即处置 | 邮件系统 | CVSS 9.3 | 披露 2026-12-07 | 入库 2026-12-08
 🔥 KEV 在野利用,限期 2026-12-10 | PoC 源码可用
@@ -895,6 +902,13 @@ PoC: [assetnote/node2shell-scanner 74★(有源码)](https://github.com/assetnot
 处置: 升级至26.4.303以上，或临时停用内置CODE服务
 PoC: [adriyansyah-mf/cve-2026-110447 0★(有源码)](https://github.com/adriyansyah-mf/cve-2026-110447) · [sstrobl-osm/php2shell-tools 0★(有源码)](https://github.com/sstrobl-osm/php2shell-tools)
 参考: [参考](https://github.com/CollaboraOnline/richdocumentscode/issues/354) · [参考](https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447)
+
+### Quantum CatDV Server Missing Authentication for Critical Function Vulnerability
+[CVE-2026-156441](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) | P0 立即处置 | CVSS 9.1 | EPSS 0.8% | 披露 2026-12-21 | 入库 2026-12-23
+🔥 KEV 在野利用,限期 2026-12-26 | PoC 源码可用
+复现: 值得
+PoC: [foxcornlab/catdv-scanner 0★(有源码)](https://github.com/foxcornlab/catdv-scanner)
+参考: [参考](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/) · [参考](https://www.quantum.com/en/service-support/security-bulletins/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441)
 
 ### Vercel Next.js Improper Authorization Vulnerability
 [CVE-2025-29927](https://nvd.nist.gov/vuln/detail/CVE-2025-29927) | P0 立即处置 | Web框架 | CVSS 9.1 | EPSS 99.2% | 披露 2025-03-21 | 入库 2026-12-16
@@ -1004,6 +1018,12 @@ PoC: [msuiche/hotcell 5★(有源码)](https://github.com/msuiche/hotcell) · [D
 PoC: [ShadowForge-Cyber/CVE-2026-65660-Poc 1★(仅README)](https://github.com/ShadowForge-Cyber/CVE-2026-65660-Poc) · [HORKimhab/CVE-2026-65660 0★(仅README)](https://github.com/HORKimhab/CVE-2026-65660)
 参考: [厂商通告](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-65660)
 
+### Six Apart Movable Type Observable Discrepancy Vulnerability
+[CVE-2026-144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) | P0 立即处置 | ERP/业务系统 | CVSS 8.7 | EPSS 0.8% | 披露 2026-12-23 | 入库 2026-12-23
+🔥 KEV 在野利用,限期 2026-12-26
+复现: 值得
+参考: [参考](https://jvn.jp/en/jp/JVN87281170/) · [参考](https://movabletype.org/news/2026/12/mt-933-released.html) · [参考](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html)
+
 ### Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability
 [CVE-2026-155111](https://nvd.nist.gov/vuln/detail/CVE-2026-155111) | P0 立即处置 | CVSS 8.1 | 披露 2026-12-18 | 入库 2026-12-18
 🔥 KEV 在野利用,限期 2026-12-21
@@ -1067,6 +1087,13 @@ PoC: [ressl/cve-2026-87902-poc 38★(有源码)](https://github.com/ressl/cve-20
 复现: 值得
 影响: apple ipados <15.5; apple iphone_os <15.5
 参考: [厂商通告](https://support.apple.com/en-us/HT213253) · [厂商通告](https://support.apple.com/en-us/HT213254) · [厂商通告](https://support.apple.com/en-us/HT213258)
+
+### Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability
+[CVE-2026-156442](https://nvd.nist.gov/vuln/detail/CVE-2026-156442) | P0 立即处置 | CVSS 7.7 | EPSS 0.5% | 披露 2026-12-21 | 入库 2026-12-23
+🔥 KEV 在野利用,限期 2026-12-26 | PoC 源码可用
+复现: 值得
+PoC: [foxcornlab/catdv-scanner 0★(有源码)](https://github.com/foxcornlab/catdv-scanner)
+参考: [参考](https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/) · [参考](https://www.quantum.com/en/service-support/security-bulletins/) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156442)
 
 ### Argo Project Argo CD Improper Authentication Vulnerability
 [CVE-2024-37152](https://nvd.nist.gov/vuln/detail/CVE-2024-37152) | P0 立即处置 | 容器/虚拟化 | CVSS 7.5 | EPSS 2.3% | 披露 2024-06-06 | 入库 2026-12-17
@@ -1275,6 +1302,31 @@ PoC: [Exploit-Index patriksimek/vm2(未验证)(有源码)](https://github.com/pa
 [CVE-2026-156901](https://nvd.nist.gov/vuln/detail/CVE-2026-156901) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-22 | 入库 2026-12-23
 复现: 值得
 参考: [参考](https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/AstroWarp(SDWAN)%20API%20Command%20Injection%20via%20thevirtual_ip_info%20Field%20Allows%20Arbitrary%20Command%20Execution%20as%20Root.md) · [参考](https://vuldb.com/cve/CVE-2026-156901) · [参考](https://vuldb.com/submit/1112997)
+
+### CVE-2026-158537
+[CVE-2026-158537](https://nvd.nist.gov/vuln/detail/CVE-2026-158537) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/dujiaode/Tenda/tree/main/fh1201/v1.2.0.19_946/FH1201-F18) · [参考](https://vuldb.com/cve/CVE-2026-158537) · [参考](https://vuldb.com/submit/1143948)
+
+### CVE-2026-158912
+[CVE-2026-158912](https://nvd.nist.gov/vuln/detail/CVE-2026-158912) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
+### CVE-2026-158921
+[CVE-2026-158921](https://nvd.nist.gov/vuln/detail/CVE-2026-158921) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
+### CVE-2026-158923
+[CVE-2026-158923](https://nvd.nist.gov/vuln/detail/CVE-2026-158923) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
+### CVE-2026-158539
+[CVE-2026-158539](https://nvd.nist.gov/vuln/detail/CVE-2026-158539) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/limou89/vul/blob/main/D-Link_DIR-823X_backup_settings.sh_restore_settings.cgi_upgrade_firmware.cgi_Authentication_Bypass.md) · [参考](https://vuldb.com/cve/CVE-2026-158539) · [参考](https://vuldb.com/submit/1144095)
 
 ### CVE-2026-132058
 [CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
@@ -1611,6 +1663,17 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得
 影响: Adobe(产品与版本待 NVD/厂商补充)
 参考: [参考](https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html)
+
+### CVE-2026-158536
+[CVE-2026-158536](https://nvd.nist.gov/vuln/detail/CVE-2026-158536) | P1 重点关注 | OA/协同办公 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://gist.github.com/wyxstarry/1166af7326a1a3762a9c2c87901432db) · [参考](https://vuldb.com/cve/CVE-2026-158536) · [参考](https://vuldb.com/submit/1143906)
+
+### CVE-2026-158191
+[CVE-2026-158191](https://nvd.nist.gov/vuln/detail/CVE-2026-158191) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+影响: Red Hat(产品与版本待 NVD/厂商补充)
+参考: [参考](https://access.redhat.com/kb/7151146) · [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-158191)
 
 ### CVE-2026-153047
 [CVE-2026-153047](https://nvd.nist.gov/vuln/detail/CVE-2026-153047) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
@@ -2392,13 +2455,6 @@ PoC 源码可用
 复现: 值得
 PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/janephp/janephp)
 参考: [参考](https://github.com/janephp/janephp/commit/0ea379deab5689475d62653b408de62ad3611c7a) · [参考](https://github.com/janephp/janephp/pull/960) · [参考](https://github.com/janephp/janephp/releases/tag/v7.12.0)
-
-### Movable Type向导脚本命令注入
-[CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | P1 重点关注 | CVSS 9.3 | 披露 2026-12-01 | 入库 2026-12-01
-远程攻击者向mt-wizard.cgi发送特制请求，注入并执行任意OS命令，控制服务器。
-复现: 值得 — 向mt-wizard.cgi发送特制请求注入OS命令，前置为该脚本可访问 · 影响面: Movable Type CMS，公网Web站点
-处置: 升级修复版本，或临时禁用/限制mt-wizard.cgi访问
-参考: [参考](https://jvn.jp/en/jp/JVN73624238/) · [参考](https://movabletype.org/news/2026/12/mt-932-released.html) · [参考](https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html)
 
 ### Web中间件路径遍历认证绕过
 [CVE-2026-137481](https://nvd.nist.gov/vuln/detail/CVE-2026-137481) | P1 重点关注 | Web中间件 | CVSS 9.3 | 披露 2026-11-26 | 入库 2026-11-27
