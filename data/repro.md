@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-23 19:38 UTC · 共 **396** 条(强烈推荐 71 / 值得 325)
+**更新**: 2026-12-24 03:41 UTC · 共 **404** 条(强烈推荐 71 / 值得 333)
 
 ---
 
@@ -1022,7 +1022,8 @@ PoC: [ShadowForge-Cyber/CVE-2026-65660-Poc 1★(仅README)](https://github.com/S
 [CVE-2026-144980](https://nvd.nist.gov/vuln/detail/CVE-2026-144980) | P0 立即处置 | ERP/业务系统 | CVSS 8.7 | EPSS 0.8% | 披露 2026-12-23 | 入库 2026-12-23
 🔥 KEV 在野利用,限期 2026-12-26
 复现: 值得
-参考: [参考](https://jvn.jp/en/jp/JVN87281170/) · [参考](https://movabletype.org/news/2026/12/mt-933-released.html) · [参考](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html)
+影响: sixapart movable_type <2.21; sixapart movable_type <2.21
+参考: [参考](https://jvn.jp/en/jp/JVN87281170/) · [厂商通告](https://movabletype.org/news/2026/12/mt-933-released.html) · [厂商通告](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html)
 
 ### Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability
 [CVE-2026-155111](https://nvd.nist.gov/vuln/detail/CVE-2026-155111) | P0 立即处置 | CVSS 8.1 | 披露 2026-12-18 | 入库 2026-12-18
@@ -1270,6 +1271,26 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### CVE-2026-158537
+[CVE-2026-158537](https://nvd.nist.gov/vuln/detail/CVE-2026-158537) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://github.com/dujiaode/Tenda/tree/main/fh1201/v1.2.0.19_946/FH1201-F18) · [参考](https://vuldb.com/cve/CVE-2026-158537) · [参考](https://vuldb.com/submit/1143948)
+
+### CVE-2026-158912
+[CVE-2026-158912](https://nvd.nist.gov/vuln/detail/CVE-2026-158912) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
+### CVE-2026-158921
+[CVE-2026-158921](https://nvd.nist.gov/vuln/detail/CVE-2026-158921) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
+### CVE-2026-158923
+[CVE-2026-158923](https://nvd.nist.gov/vuln/detail/CVE-2026-158923) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
+
 ### CVE-2026-93603
 [CVE-2026-93603](https://nvd.nist.gov/vuln/detail/CVE-2026-93603) | P1 重点关注 | CVSS 10.0 | EPSS 0.5% | 披露 2026-12-22 | 入库 2026-12-23
 PoC 源码可用 | 开源,可源码审计复现
@@ -1302,31 +1323,6 @@ PoC: [Exploit-Index patriksimek/vm2(未验证)(有源码)](https://github.com/pa
 [CVE-2026-156901](https://nvd.nist.gov/vuln/detail/CVE-2026-156901) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-22 | 入库 2026-12-23
 复现: 值得
 参考: [参考](https://github.com/gl-inet/CVE-issues/blob/main/4.0.0/AstroWarp(SDWAN)%20API%20Command%20Injection%20via%20thevirtual_ip_info%20Field%20Allows%20Arbitrary%20Command%20Execution%20as%20Root.md) · [参考](https://vuldb.com/cve/CVE-2026-156901) · [参考](https://vuldb.com/submit/1112997)
-
-### CVE-2026-158537
-[CVE-2026-158537](https://nvd.nist.gov/vuln/detail/CVE-2026-158537) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://github.com/dujiaode/Tenda/tree/main/fh1201/v1.2.0.19_946/FH1201-F18) · [参考](https://vuldb.com/cve/CVE-2026-158537) · [参考](https://vuldb.com/submit/1143948)
-
-### CVE-2026-158912
-[CVE-2026-158912](https://nvd.nist.gov/vuln/detail/CVE-2026-158912) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
-
-### CVE-2026-158921
-[CVE-2026-158921](https://nvd.nist.gov/vuln/detail/CVE-2026-158921) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
-
-### CVE-2026-158923
-[CVE-2026-158923](https://nvd.nist.gov/vuln/detail/CVE-2026-158923) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005)
-
-### CVE-2026-158539
-[CVE-2026-158539](https://nvd.nist.gov/vuln/detail/CVE-2026-158539) | P1 重点关注 | 网络设备 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://github.com/limou89/vul/blob/main/D-Link_DIR-823X_backup_settings.sh_restore_settings.cgi_upgrade_firmware.cgi_Authentication_Bypass.md) · [参考](https://vuldb.com/cve/CVE-2026-158539) · [参考](https://vuldb.com/submit/1144095)
 
 ### CVE-2026-132058
 [CVE-2026-132058](https://nvd.nist.gov/vuln/detail/CVE-2026-132058) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-18 | 入库 2026-12-18
@@ -1653,6 +1649,16 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-158536
+[CVE-2026-158536](https://nvd.nist.gov/vuln/detail/CVE-2026-158536) | P1 重点关注 | OA/协同办公 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
+复现: 值得
+参考: [参考](https://gist.github.com/wyxstarry/1166af7326a1a3762a9c2c87901432db) · [参考](https://vuldb.com/cve/CVE-2026-158536) · [参考](https://vuldb.com/submit/1143906)
+
+### CVE-2026-158145
+[CVE-2026-158145](https://nvd.nist.gov/vuln/detail/CVE-2026-158145) | P1 重点关注 | CVSS 9.9 | EPSS 3.2% | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://github.com/nenghun/IoT/blob/main/Panabit/WRITE/Panabit_ajax_terminal_runcmd_rce.md) · [参考](https://vuldb.com/cve/CVE-2026-158145) · [参考](https://vuldb.com/submit/1122157)
+
 ### CVE-2026-156910
 [CVE-2026-156910](https://nvd.nist.gov/vuln/detail/CVE-2026-156910) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-22 | 入库 2026-12-23
 复现: 值得
@@ -1663,17 +1669,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得
 影响: Adobe(产品与版本待 NVD/厂商补充)
 参考: [参考](https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html)
-
-### CVE-2026-158536
-[CVE-2026-158536](https://nvd.nist.gov/vuln/detail/CVE-2026-158536) | P1 重点关注 | OA/协同办公 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-参考: [参考](https://gist.github.com/wyxstarry/1166af7326a1a3762a9c2c87901432db) · [参考](https://vuldb.com/cve/CVE-2026-158536) · [参考](https://vuldb.com/submit/1143906)
-
-### CVE-2026-158191
-[CVE-2026-158191](https://nvd.nist.gov/vuln/detail/CVE-2026-158191) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
-复现: 值得
-影响: Red Hat(产品与版本待 NVD/厂商补充)
-参考: [参考](https://access.redhat.com/kb/7151146) · [参考](https://access.redhat.com/security/cve/CVE-2026-133354) · [参考](https://access.redhat.com/security/cve/CVE-2026-158191)
 
 ### CVE-2026-153047
 [CVE-2026-153047](https://nvd.nist.gov/vuln/detail/CVE-2026-153047) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-18 | 入库 2026-12-18
@@ -1750,6 +1745,51 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-14284
+[CVE-2026-14284](https://nvd.nist.gov/vuln/detail/CVE-2026-14284) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://github.com/keras-team/keras/commit/55888d3becbdbb45dc16a55b489900f911e2dde5) · [参考](https://huntr.com/bounties/98fde685-0b1d-47d0-a477-805715c3de62)
+
+### CVE-2026-158897
+[CVE-2026-158897](https://nvd.nist.gov/vuln/detail/CVE-2026-158897) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/api/strategy.py#L428-L448) · [参考](https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/api/strategy.py#L665-L670) · [参考](https://github.com/shy3130/tick-stock-panel/blob/v0.1.85/backend/app/strategy/ai_generator.py#L123-L144)
+
+### CVE-2026-158924
+[CVE-2026-158924](https://nvd.nist.gov/vuln/detail/CVE-2026-158924) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0006)
+
+### CVE-2026-155818
+[CVE-2026-155818](https://nvd.nist.gov/vuln/detail/CVE-2026-155818) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://www.vulncheck.com/advisories/zbtlink-wg3526-and-z8103ax-webapi-set-wifi-client-unauthenticated-command-injection) · [参考](https://www.zbtlink.com/products/wg3526-smart-wifi-wireless-router-4g-dual-band-gigabit-long-range-router-with-sim-card) · [参考](https://www.zbtlink.com/products/z8103ax-outdoor-2975mbps-wifi-6-waterproof-router)
+
+### CVE-2026-146269
+[CVE-2026-146269](https://nvd.nist.gov/vuln/detail/CVE-2026-146269) | P1 重点关注 | 操作系统 | CVSS 9.8 | EPSS 0.6% | 披露 2026-12-22 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://git.kernel.org/stable/c/34e616231b295ba71371d4dfcf47f677639e7597) · [参考](https://git.kernel.org/stable/c/715fc832e42553716b16b8564f9128cf50a797cf)
+
+### CVE-2026-157121
+[CVE-2026-157121](https://nvd.nist.gov/vuln/detail/CVE-2026-157121) | P1 重点关注 | CVSS 9.8 | EPSS 0.6% | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://www.twcert.org.tw/en/cp-139-11616-dfbe3-2.html) · [参考](https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html)
+
+### CVE-2026-157122
+[CVE-2026-157122](https://nvd.nist.gov/vuln/detail/CVE-2026-157122) | P1 重点关注 | CVSS 9.8 | EPSS 0.6% | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://www.twcert.org.tw/en/cp-139-11616-dfbe3-2.html) · [参考](https://www.twcert.org.tw/tw/cp-132-11615-a370f-1.html)
+
+### CVE-2026-133008
+[CVE-2026-133008](https://nvd.nist.gov/vuln/detail/CVE-2026-133008) | P1 重点关注 | CVSS 9.8 | EPSS 0.5% | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1807)
+
+### CVE-2026-19235
+[CVE-2026-19235](https://nvd.nist.gov/vuln/detail/CVE-2026-19235) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1808)
 
 ### XOA updater未授权命令执行
 [CVE-2026-91974](https://nvd.nist.gov/vuln/detail/CVE-2026-91974) | P1 重点关注 | 容器/虚拟化 | CVSS 9.8 | EPSS 0.8% | 披露 2026-12-20 | 入库 2026-12-21
