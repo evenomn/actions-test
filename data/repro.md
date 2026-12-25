@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-24 03:41 UTC · 共 **404** 条(强烈推荐 71 / 值得 333)
+**更新**: 2026-12-25 03:21 UTC · 共 **414** 条(强烈推荐 71 / 值得 343)
 
 ---
 
@@ -1271,6 +1271,11 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
 
+### CVE-2026-159443
+[CVE-2026-159443](https://nvd.nist.gov/vuln/detail/CVE-2026-159443) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://cwasecurity.com/research/facilemanager-ghsa-5qxh-hgqp-268p/) · [参考](https://github.com/facileManager/facileManager/blob/v6.0.10-complete/server/fm-modules/facileManager/pages/admin-servers.php#L25-L63) · [参考](https://github.com/facileManager/facileManager/blob/v6.0.10-complete/server/fm-modules/fmDNS/classes/class_servers.php#L275-L311)
+
 ### CVE-2026-158537
 [CVE-2026-158537](https://nvd.nist.gov/vuln/detail/CVE-2026-158537) | P1 重点关注 | Web中间件 | CVSS 10.0 | 披露 2026-12-23 | 入库 2026-12-23
 复现: 值得
@@ -1649,6 +1654,27 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-159640
+[CVE-2026-159640](https://nvd.nist.gov/vuln/detail/CVE-2026-159640) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-25 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/db/schema/patch.ts#L56-L63) · [参考](https://github.com/Dokploy/dokploy/blob/v0.30.6/packages/server/src/services/patch.ts#L136-L176) · [参考](https://github.com/Dokploy/dokploy/commit/0c424ec35de5570cce692a25cd08dd3cab7dec29)
+
+### CVE-2026-159562
+[CVE-2026-159562](https://nvd.nist.gov/vuln/detail/CVE-2026-159562) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m) · [参考](https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git)
+
+### CVE-2026-159564
+[CVE-2026-159564](https://nvd.nist.gov/vuln/detail/CVE-2026-159564) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw) · [参考](https://www.vulncheck.com/advisories/argo-cd-2.1.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-kustomize-helm-releasename)
+
+### CVE-2026-119016
+[CVE-2026-119016](https://nvd.nist.gov/vuln/detail/CVE-2026-119016) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-22 | 入库 2026-12-23
+复现: 值得
+影响: Adobe(产品与版本待 NVD/厂商补充)
+参考: [参考](https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html)
+
 ### CVE-2026-158536
 [CVE-2026-158536](https://nvd.nist.gov/vuln/detail/CVE-2026-158536) | P1 重点关注 | OA/协同办公 | CVSS 9.9 | 披露 2026-12-23 | 入库 2026-12-23
 复现: 值得
@@ -1745,6 +1771,11 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2020-37295
+[CVE-2020-37295](https://nvd.nist.gov/vuln/detail/CVE-2020-37295) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/joeyism/node-git-lib/blob/v1.6.0/git.js#L11-L22) · [参考](https://github.com/joeyism/node-git-lib/issues/2) · [参考](https://github.com/joeyism/node-git-lib/pull/5)
 
 ### CVE-2026-14284
 [CVE-2026-14284](https://nvd.nist.gov/vuln/detail/CVE-2026-14284) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-23 | 入库 2026-12-24
@@ -2616,6 +2647,13 @@ PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/ja
 影响: Apache(产品与版本待 NVD/厂商补充)
 参考: [参考](https://lists.apache.org/thread.html/gmbsmrs2lycl9nld7rd0h1r1fc4t75qr) · [参考](http://www.openwall.com/lists/oss-security/2026/10/07/27)
 
+### CVE-2026-159278
+[CVE-2026-159278](https://nvd.nist.gov/vuln/detail/CVE-2026-159278) | P1 重点关注 | CVSS 9.2 | EPSS 0.6% | 披露 2026-12-24 | 入库 2026-12-25
+PoC 源码可用
+复现: 值得
+PoC: [googlesky/CVE-2026-159278 0★(有源码)](https://github.com/googlesky/CVE-2026-159278)
+参考: [参考](https://github.com/Lookyloo/PlaywrightCapture/commit/828c87b8367f84bb515d6c5615dca79be4313e10)
+
 ### CVE-2026-149647
 [CVE-2026-149647](https://nvd.nist.gov/vuln/detail/CVE-2026-149647) | P1 重点关注 | CVSS 9.2 | 披露 2026-12-16 | 入库 2026-12-16
 复现: 值得
@@ -2657,6 +2695,16 @@ PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/ja
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### CVE-2026-159629
+[CVE-2026-159629](https://nvd.nist.gov/vuln/detail/CVE-2026-159629) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-25 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/dariol83/ccsds/blob/v1.0.8/eu.dariolucia.ccsds.cfdp/src/main/java/eu/dariolucia/ccsds/cfdp/entity/internal/IncomingCfdpTransaction.java#L1319-L1320) · [参考](https://github.com/dariol83/ccsds/blob/v1.0.8/eu.dariolucia.ccsds.cfdp/src/main/java/eu/dariolucia/ccsds/cfdp/filestore/impl/FilesystemBasedFilestore.java#L296-L303) · [参考](https://github.com/dariol83/ccsds/commit/e88167191707724b2a59c9fdf41d12734d2a1324)
+
+### CVE-2026-159417
+[CVE-2026-159417](https://nvd.nist.gov/vuln/detail/CVE-2026-159417) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://github.com/convex/convex-auth/blob/v0.0.98/src/server/implementation/mutations/createVerificationCode.ts#L40-L74) · [参考](https://github.com/convex/convex-auth/commit/a0474d3b8fa2757fb2c24915603e65aaea94c88a) · [参考](https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6)
 
 ### CVE-2026-144507
 [CVE-2026-144507](https://nvd.nist.gov/vuln/detail/CVE-2026-144507) | P1 重点关注 | CVSS 9.1 | EPSS 0.3% | 披露 2026-12-08 | 入库 2026-12-16
@@ -2802,6 +2850,11 @@ PoC: [abraxas/cve-2026-135150-lab 1★(有源码)](https://github.com/abraxas/cv
 [CVE-2026-63569](https://nvd.nist.gov/vuln/detail/CVE-2026-63569) | CVSS 9.1 | 披露 2026-10-02 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://github.com/bcgit/bc-csharp/commit/fe236ad207c5960eeae1ebb6560c783a3bb5b692) · [参考](https://github.com/bcgit/bc-csharp/wiki/CVE-2026-63569)
+
+### CVE-2026-128953
+[CVE-2026-128953](https://nvd.nist.gov/vuln/detail/CVE-2026-128953) | P1 重点关注 | CVSS 9.0 | 披露 2026-12-24 | 入库 2026-12-25
+复现: 值得
+参考: [参考](https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities)
 
 ### CVE-2026-16516
 [CVE-2026-16516](https://nvd.nist.gov/vuln/detail/CVE-2026-16516) | CVSS 9.0 | 披露 2026-10-07 | 入库 2026-10-08
