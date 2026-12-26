@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-25 03:21 UTC · 共 **414** 条(强烈推荐 71 / 值得 343)
+**更新**: 2026-12-26 03:20 UTC · 共 **424** 条(强烈推荐 71 / 值得 353)
 
 ---
 
@@ -1654,6 +1654,11 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
+### CVE-2026-146900
+[CVE-2026-146900](https://nvd.nist.gov/vuln/detail/CVE-2026-146900) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://solace.com/support/cve-2026-146900-web-transport-heap-buffer-overflow-length-calculation/)
+
 ### CVE-2026-159640
 [CVE-2026-159640](https://nvd.nist.gov/vuln/detail/CVE-2026-159640) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-25 | 入库 2026-12-25
 复现: 值得
@@ -1771,6 +1776,16 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-150062
+[CVE-2026-150062](https://nvd.nist.gov/vuln/detail/CVE-2026-150062) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://support.haivision.com/s/vulnerabilities#target-CVE-2026-150062) · [参考](https://www.haivision.com/products/streamhub-receiver-decoder/)
+
+### CVE-2026-103052
+[CVE-2026-103052](https://nvd.nist.gov/vuln/detail/CVE-2026-103052) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://community.rsa.com/s/article/RSA-2026-21-Critical-Security-Update-for-RSA-Authentication-Manager) · [参考](https://community.rsa.com/s/article/RSA-Authentication-Manager-Patch-Updates)
 
 ### CVE-2020-37295
 [CVE-2020-37295](https://nvd.nist.gov/vuln/detail/CVE-2020-37295) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-24 | 入库 2026-12-25
@@ -2411,6 +2426,11 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 影响: watchguard fireware >=12.0 <12.5.21; watchguard fireware >=12.12 <12.12.3
 参考: [厂商通告](https://psirt.watchguard.com/CVE-2026-86131)
 
+### CVE-2026-108172
+[CVE-2026-108172](https://nvd.nist.gov/vuln/detail/CVE-2026-108172) | P1 重点关注 | CVSS 9.6 | 披露 2026-12-25 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://blog.redteam-pentesting.de/2026/docusnap-deserialization/) · [参考](https://www.docusnap.com/de/on-premises/docs/release-notes/2026-10-27/) · [参考](https://www.docusnap.com/en/on-premises/download)
+
 ### CVE-2026-152952
 [CVE-2026-152952](https://nvd.nist.gov/vuln/detail/CVE-2026-152952) | P1 重点关注 | OA/协同办公 | CVSS 9.6 | 披露 2026-12-15 | 入库 2026-12-16
 复现: 值得
@@ -2512,6 +2532,21 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 [CVE-2025-64393](https://nvd.nist.gov/vuln/detail/CVE-2025-64393) | CVSS 9.4 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://www.veeam.com/KB4934)
+
+### CVE-2026-112890
+[CVE-2026-112890](https://nvd.nist.gov/vuln/detail/CVE-2026-112890) | P1 重点关注 | CVSS 9.3 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://supportinfoscale.cloud.com/support-home/kbsearch/article?articleNumber=1000766234&articleTitle=InfoScale_License_Management_Service_LMS_Security_Bulletin_for_CVE_2026_112890&) · [参考](https://www.infoscale.com) · [参考](https://www.veritas.com/support/en_US/doc/170200499-170200512-1)
+
+### CVE-2026-113346
+[CVE-2026-113346](https://nvd.nist.gov/vuln/detail/CVE-2026-113346) | P1 重点关注 | ERP/业务系统 | CVSS 9.3 | EPSS 0.5% | 披露 2026-12-25 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://jpn.nec.com/security-info/secinfo/nv26-007_en.html)
+
+### CVE-2026-143802
+[CVE-2026-143802](https://nvd.nist.gov/vuln/detail/CVE-2026-143802) | P1 重点关注 | CVSS 9.3 | EPSS 0.4% | 披露 2026-12-25 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://firebasestorage.googleapis.com/v0/b/vestel-shield.firebasestorage.app/o/PRODUCTION%2F5%2FVSA-5.pdf?alt=media) · [参考](https://tajapps.com/advisories/TAJ-2026-005/)
 
 ### CVE-2026-63412
 [CVE-2026-63412](https://nvd.nist.gov/vuln/detail/CVE-2026-63412) | P1 重点关注 | CVSS 9.3 | EPSS 0.5% | 披露 2026-11-18 | 入库 2026-12-19
@@ -2647,6 +2682,12 @@ PoC: [Exploit-Index janephp/janephp(未验证)(有源码)](https://github.com/ja
 影响: Apache(产品与版本待 NVD/厂商补充)
 参考: [参考](https://lists.apache.org/thread.html/gmbsmrs2lycl9nld7rd0h1r1fc4t75qr) · [参考](http://www.openwall.com/lists/oss-security/2026/10/07/27)
 
+### CVE-2026-110355
+[CVE-2026-110355](https://nvd.nist.gov/vuln/detail/CVE-2026-110355) | P1 重点关注 | CVSS 9.2 | 披露 2026-12-26 | 入库 2026-12-26
+nuclei 模板
+复现: 值得
+参考: [参考](https://www.pirobase-imperia.com/de/solutions/imperia-cms) · [参考](https://www.rcesecurity.com/advisories/cve-2026-110355/)
+
 ### CVE-2026-159278
 [CVE-2026-159278](https://nvd.nist.gov/vuln/detail/CVE-2026-159278) | P1 重点关注 | CVSS 9.2 | EPSS 0.6% | 披露 2026-12-24 | 入库 2026-12-25
 PoC 源码可用
@@ -2695,6 +2736,16 @@ PoC: [googlesky/CVE-2026-159278 0★(有源码)](https://github.com/googlesky/CV
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### CVE-2026-160086
+[CVE-2026-160086](https://nvd.nist.gov/vuln/detail/CVE-2026-160086) | P1 重点关注 | 开发库/依赖 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://github.com/goauthentik/authentik/blob/version/2026.5.8/internal/outpost/proxyv2/application/mode_forward.go#L147-L151) · [参考](https://github.com/goauthentik/authentik/blob/version/2026.8.6/src/outpost/proxy/application/handlers/forward.rs#L186-L190) · [参考](https://github.com/goauthentik/authentik/commit/2286e7d90e49a17a50e0bb4251de2f7694e21d1e)
+
+### CVE-2026-160093
+[CVE-2026-160093](https://nvd.nist.gov/vuln/detail/CVE-2026-160093) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-26
+复现: 值得
+参考: [参考](https://github.com/OpenSignLabs/OpenSign/blob/v3.0.1/apps/OpenSignServer/cloud/parsefunction/AuthLoginAsMail.js#L15-L24) · [参考](https://github.com/OpenSignLabs/OpenSign/blob/v3.0.1/apps/OpenSignServer/cloud/parsefunction/SendMailOTPv1.js#L53-L72) · [参考](https://github.com/OpenSignLabs/OpenSign/commit/602c05caba444664b5978154afceadfbdca134a1)
 
 ### CVE-2026-159629
 [CVE-2026-159629](https://nvd.nist.gov/vuln/detail/CVE-2026-159629) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-25 | 入库 2026-12-25
