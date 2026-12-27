@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-26 03:20 UTC · 共 **424** 条(强烈推荐 71 / 值得 353)
+**更新**: 2026-12-27 02:50 UTC · 共 **433** 条(强烈推荐 71 / 值得 362)
 
 ---
 
@@ -1654,11 +1654,6 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 [CVE-2026-105135](https://nvd.nist.gov/vuln/detail/CVE-2026-105135) | P1 重点关注 | CVSS 10.0 | 披露 2026-10-04 | 入库 2026-10-04
 复现: 值得
 
-### CVE-2026-146900
-[CVE-2026-146900](https://nvd.nist.gov/vuln/detail/CVE-2026-146900) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-26 | 入库 2026-12-26
-复现: 值得
-参考: [参考](https://solace.com/support/cve-2026-146900-web-transport-heap-buffer-overflow-length-calculation/)
-
 ### CVE-2026-159640
 [CVE-2026-159640](https://nvd.nist.gov/vuln/detail/CVE-2026-159640) | P1 重点关注 | CVSS 9.9 | 披露 2026-12-25 | 入库 2026-12-25
 复现: 值得
@@ -1776,6 +1771,43 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### CVE-2026-160415
+[CVE-2026-160415](https://nvd.nist.gov/vuln/detail/CVE-2026-160415) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+PoC 源码可用
+复现: 值得
+PoC: [googlesky/CVE-2026-160415 0★(有源码)](https://github.com/googlesky/CVE-2026-160415)
+参考: [参考](https://github.com/volumio/volumio3-backend/blob/bfc5bc242ecdc0e4bdda1dd5eadf831638dd0a94/app/index.js#L1090-L1102) · [参考](https://github.com/volumio/volumio3-backend/blob/bfc5bc242ecdc0e4bdda1dd5eadf831638dd0a94/app/plugins/system_controller/system/index.js#L1696-L1703) · [参考](https://github.com/volumio/volumio3-backend/blob/bfc5bc242ecdc0e4bdda1dd5eadf831638dd0a94/app/plugins/user_interface/websocket/index.js#L329-L337)
+
+### CVE-2026-160131
+[CVE-2026-160131](https://nvd.nist.gov/vuln/detail/CVE-2026-160131) | P1 重点关注 | OA/协同办公 | CVSS 9.8 | EPSS 2.3% | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://gist.github.com/VanyaCherneha/66e906dcbfd15e8b9ada615a20f0e583#file-writeup-smenikdov-libreoffice-convert-md) · [参考](https://github.com/smenikdov/libreoffice-convert/blob/v1.0.5/index.ts#L10-L21) · [参考](https://github.com/smenikdov/libreoffice-convert/commit/87a69ce100c0ce14915982ada0931fa441232a9a)
+
+### CVE-2026-160205
+[CVE-2026-160205](https://nvd.nist.gov/vuln/detail/CVE-2026-160205) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/studio-dots-ai/dots.ocr/blob/36d7248878f181c6257dc1cbd799ae940970444f/demo/demo_gradio_batch.py#L2760-L2777) · [参考](https://github.com/studio-dots-ai/dots.ocr/blob/36d7248878f181c6257dc1cbd799ae940970444f/demo/demo_gradio_batch.py#L534-L565) · [参考](https://github.com/studio-dots-ai/dots.ocr/blob/36d7248878f181c6257dc1cbd799ae940970444f/demo/demo_gradio_batch.py#L624-L660)
+
+### CVE-2026-160222
+[CVE-2026-160222](https://nvd.nist.gov/vuln/detail/CVE-2026-160222) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/daq-tools/kotori/blob/0.29.1/kotori/io/export/plot.py#L228) · [参考](https://github.com/daq-tools/kotori/blob/0.29.1/kotori/io/protocol/influx.py#L40) · [参考](https://github.com/daq-tools/kotori/blob/0.29.1/kotori/io/protocol/util.py#L265-L286)
+
+### CVE-2026-160227
+[CVE-2026-160227](https://nvd.nist.gov/vuln/detail/CVE-2026-160227) | P1 重点关注 | 安全设备 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/PGYER/codefever/blob/5045eab84cfc4bf7565ed9f8b80d940fb46c2a9a/application/controllers/user.php#L240-L268) · [参考](https://github.com/PGYER/codefever/blob/5045eab84cfc4bf7565ed9f8b80d940fb46c2a9a/application/libraries/service/Utility/TOTP.php#L9-L65) · [参考](https://github.com/PGYER/codefever/commit/1a89c07dcfff062eee4fbf43015b9086ed5bd700)
+
+### CVE-2026-160191
+[CVE-2026-160191](https://nvd.nist.gov/vuln/detail/CVE-2026-160191) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820)
+
+### CVE-2026-160235
+[CVE-2026-160235](https://nvd.nist.gov/vuln/detail/CVE-2026-160235) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/ycode/ycode/blob/1.42.2/proxy.ts#L107-L115) · [参考](https://github.com/ycode/ycode/blob/1.42.2/proxy.ts#L36-L58) · [参考](https://github.com/ycode/ycode/commit/b490bba9b506ceed0dda4b1fa57419fd9245788a)
 
 ### CVE-2026-150062
 [CVE-2026-150062](https://nvd.nist.gov/vuln/detail/CVE-2026-150062) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-26
@@ -2478,6 +2510,11 @@ PoC: [tc4dy/CVE-2026-53921-PoC-Exploit 6★(有源码)](https://github.com/tc4dy
 复现: 值得
 参考: [参考](https://portal.perforce.com/s/cve/a91Qi000003FDw5IAG/authentication-bypass-via-blank-auth-token-in-p4search)
 
+### CVE-2026-160190
+[CVE-2026-160190](https://nvd.nist.gov/vuln/detail/CVE-2026-160190) | P1 重点关注 | CVSS 9.4 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820)
+
 ### CVE-2026-19759
 [CVE-2026-19759](https://nvd.nist.gov/vuln/detail/CVE-2026-19759) | CVSS 9.4 | 披露 2026-09-28 | 入库 2026-10-08
 复现: 值得
@@ -2736,6 +2773,16 @@ PoC: [googlesky/CVE-2026-159278 0★(有源码)](https://github.com/googlesky/CV
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### CVE-2026-105084
+[CVE-2026-105084](https://nvd.nist.gov/vuln/detail/CVE-2026-105084) | P1 重点关注 | CVSS 9.1 | EPSS 0.5% | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/translate5/translate5/blob/master/docs/CHANGELOG.md) · [参考](https://www.translate5.net/en/resources#changelog)
+
+### CVE-2026-160189
+[CVE-2026-160189](https://nvd.nist.gov/vuln/detail/CVE-2026-160189) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://siberguvenlik.gov.tr/guvenlik-bildirimleri/detay/tr-26-1820)
 
 ### CVE-2026-160086
 [CVE-2026-160086](https://nvd.nist.gov/vuln/detail/CVE-2026-160086) | P1 重点关注 | 开发库/依赖 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-26
