@@ -1,9 +1,9 @@
 {
  "schema": 2,
- "updated_at": "2026-12-27T02:50:14+00:00",
- "count": 433,
- "count_recommended": 71,
- "pending_count": 24,
+ "updated_at": "2026-12-31T03:52:05+00:00",
+ "count": 442,
+ "count_recommended": 73,
+ "pending_count": 5,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
   {
@@ -114,6 +114,55 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-152654",
+   "title": "SMA1000管理API认证绕过",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-17",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权访问管理控制台REST API，构造请求绕过认证读配置",
+   "impact_scope": "边界VPN设备，管理面常暴露公网",
+   "action_zh": "升级至12.4.3-03670，限制管理接口公网暴露",
+   "summary_zh": "未认证远程攻击者访问管理控制台REST API，绕过认证读取配置并修改安全设置",
+   "category": "边界设备/VPN",
+   "cvss": 9.8,
+   "epss": 0.02702,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-31",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/0x45dd/CVE-2026-152654",
+     "label": "0x45dd/CVE-2026-152654 0★(仅README)"
+    },
+    {
+     "url": "https://github.com/Keller-EC/NullConsole",
+     "label": "Keller-EC/NullConsole 0★(有源码)"
+    }
+   ],
+   "affected": "sonicwall sma8200v >=12.4.0 <12.4.3-03670; sonicwall sma7210_firmware >=12.4.0 <12.4.3-03670",
+   "patched": null,
+   "refs": [
+    {
+     "label": "厂商通告",
+     "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
    "change_note": null
   },
   {
@@ -1572,6 +1621,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110264",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-71999",
+   "title": "Robustel M1200登录命令注入RCE",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权POST /weblogin，用户名注入$(...)命令以root执行",
+   "impact_scope": "蜂窝路由器/边界设备，常暴露公网",
+   "action_zh": "升级至5.3.7，限制管理界面访问并过滤命令替换字符",
+   "summary_zh": "未认证远程攻击者在/weblogin用户名中注入$(...)命令，以root执行任意命令",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download"
+    },
+    {
+     "label": "参考",
+     "url": "https://support.robustel.com/portal/en/kb/vulnerability-reports"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-unauthenticated-os-command-injection-via-login-username"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-71999",
    "change_note": null
   },
   {
@@ -4483,6 +4576,55 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-139968",
+   "title": "Movable Type未授权代码注入",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-23",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问代码注入入口并提交恶意Perl代码，具体接口待核实",
+   "impact_scope": "老牌CMS，常用于企业站点",
+   "action_zh": "升级至2.21或更高版本，限制发布与管理接口访问",
+   "summary_zh": "远程未认证攻击者注入Perl代码，在Movable Type服务端执行任意代码",
+   "category": null,
+   "cvss": 9.3,
+   "epss": 0.09362,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2026-12-31",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "code",
+   "poc": [
+    {
+     "url": "https://github.com/Christbowel/movabletype2shell",
+     "label": "Exploit-Index Christbowel/movabletype2shell(未验证)(有源码)"
+    }
+   ],
+   "affected": "sixapart movable_type <2.21; sixapart movable_type <2.21",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://jvn.jp/en/jp/JVN87281170/"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-125615",
    "title": "Six Apart Movable Type OS Command Injection Vulnerability",
    "first_seen": "2026-12-01",
@@ -4684,6 +4826,46 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-110447",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-107105",
+   "title": "HX Console认证绕过致任意上传",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-14",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问HX控制台，构造数据绕过授权上传文件至更新目录",
+   "impact_scope": "终端安全管理平台，内网高价值",
+   "action_zh": "升级至修复版本，限制HX控制台访问并校验上传目录",
+   "summary_zh": "未认证远程攻击者构造数据绕过全部授权，向安全内容更新目录上传任意文件",
+   "category": null,
+   "cvss": 9.1,
+   "epss": 0.00798,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2027-01-02",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "trellix endpoint_security_hx_server <=10.0.5",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://support.trellix.com/s/article/000015975"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
    "change_note": null
   },
   {
@@ -6830,6 +7012,138 @@
    "patched": null,
    "refs": [],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-162121",
+   "title": "Mercury路由器命令行注入RCE",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "远程访问/bin/ated相关功能，传入特制参数触发命令注入",
+   "impact_scope": "家用/小型边界路由器",
+   "action_zh": "暂无官方修复，隔离设备、限制管理面公网暴露",
+   "summary_zh": "远程攻击者可向/bin/ated注入系统命令执行任意指令并获取设备权限，厂商未回应且无修复。",
+   "category": null,
+   "cvss": 10.0,
+   "epss": 0.02824,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://gist.github.com/aaaakkun/0b757621a24fb677d9b4652e213dad89"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-162121"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1140130"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162121",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-162122",
+   "title": "Mercury路由器命令注入RCE",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "远程访问设备管理相关接口，构造参数触发命令注入",
+   "impact_scope": "家用/小型边界路由器",
+   "action_zh": "暂无官方修复，停用或隔离设备并关闭外网管理",
+   "summary_zh": "远程攻击者通过未明功能点向设备注入系统命令即可获得设备控制权，厂商未提供修复。",
+   "category": null,
+   "cvss": 10.0,
+   "epss": 0.02824,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Axelioc/CVE/blob/main/SUCHAI/suchai-fsw/obc_system/obc_system.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-162122"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1140712"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162122",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-162124",
+   "title": "Mercury路由器文件名参数命令注入",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "远程调用含file_name参数的功能，参数中拼接命令即可",
+   "impact_scope": "家用/小型边界路由器",
+   "action_zh": "暂无官方修复，隔离设备并限制管理面访问",
+   "summary_zh": "远程攻击者控制file_name参数即可注入系统命令并执行任意代码，厂商未回应、无补丁。",
+   "category": null,
+   "cvss": 10.0,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Axelioc/CVE/blob/main/SUCHAI/suchai-fsw/tm_merge_file/tm_merge_file.md"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-162124"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1140880"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162124",
    "change_note": null
   },
   {
@@ -10164,6 +10478,81 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120228",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-160458",
+   "title": "GitLab密码重置认证绕过",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问/id/页面，已知用户名和邮箱生成重置链接",
+   "impact_scope": "代码托管平台，常暴露公网",
+   "action_zh": "升级至修复版本，限制/id/页面访问并启用MFA",
+   "summary_zh": "无需邮箱访问，仅知用户名和邮箱即可生成有效重置链接并重置密码接管账户",
+   "category": "安全设备",
+   "cvss": 9.8,
+   "epss": 0.00991,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "GitLab(产品与版本待 NVD/厂商补充)",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/"
+    },
+    {
+     "label": "参考",
+     "url": "https://docs.chef.io/versions/"
+    },
+    {
+     "label": "参考",
+     "url": "https://gitlab.com/cinc-project/upstream/chef-server/-/commit/8264485419481d1a9b6b0181a77a85ce1a3f5cd8"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160458",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-64625",
+   "title": "AVideo直播发布接口命令注入",
+   "first_seen": "2026-12-31",
+   "last_seen": "2026-12-31",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": true,
+   "published": "2026-12-30",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权访问plugin/Live/on_publish.php，参数中含$()或反引号",
+   "impact_scope": "开源视频直播平台,可暴露公网",
+   "action_zh": "升级AVideo至29.1.0修复版本",
+   "summary_zh": "访问Live/on_publish.php传入含$()或反引号的参数可绕过转义执行命令，影响29.0及之前版本。",
+   "category": "开发库/依赖",
+   "cvss": 9.8,
+   "epss": 0.00351,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": "composer:wwbn/avideo <= 29.0(修复: 29.1.0)",
+   "patched": true,
+   "refs": [],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-64625",
    "change_note": null
   },
   {
@@ -18007,511 +18396,6 @@
    "queued": "2026-12-24"
   },
   {
-   "id": "CVE-2026-148704",
-   "title": "CVE-2026-148704",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-09",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "边界设备/VPN",
-   "cvss": 9.8,
-   "epss": 0.00796,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "n-able n-central <=2026.4",
-   "patched": null,
-   "refs": [
-    {
-     "label": "厂商通告",
-     "url": "https://me.n-able.com/s/security-advisory/aArVy0000002tV3KAI"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-148704",
-   "change_note": "评分 8.6→9.8(升分)",
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-152654",
-   "title": "CVE-2026-152654",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-17",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "边界设备/VPN",
-   "cvss": 9.8,
-   "epss": 0.01991,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": "readme",
-   "poc": [
-    {
-     "url": "https://github.com/0x45dd/CVE-2026-152654",
-     "label": "0x45dd/CVE-2026-152654 0★(仅README)"
-    }
-   ],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
-   "change_note": "新增评分 9.8",
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-153640",
-   "title": "CVE-2026-153640",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-18",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": 0.00273,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/tecnickcom/TCPDF/commit/d0e8dd17f8a1df3c97b94b9af8356e88e811ed59"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/tecnickcom/TCPDF/commit/ea258d4d16e02c799beb58bb75fe192dd26c49d1"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/tecnickcom/TCPDF/issues/801"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-153640",
-   "change_note": "新增评分 9.8",
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-135104",
-   "title": "CVE-2026-135104",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": 0.00224,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/mxwxw5pl1tmskq1x5wpt5jt6yr8q70od"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-135104",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2020-37293",
-   "title": "CVE-2020-37293",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "安全设备",
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/keymetrics/vizion/blob/551bd456b03949d3b40d73db445e070dc5c10fd6/lib/git/git.js#L226-L232"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/keymetrics/vizion/blob/551bd456b03949d3b40d73db445e070dc5c10fd6/lib/vizion.js#L44-L53"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/keymetrics/vizion/commit/1df37801c3a464ff0678c605aa98333e2301a44d"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-37293",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-127107",
-   "title": "CVE-2026-127107",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": 0.00224,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/2spjtdbx3otgx0cnf2hc160c55509f5b"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127107",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-107235",
-   "title": "CVE-2026-107235",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-core/commit/1b8cf8618fad2960d9ba217cbb2125181238568c"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-core/commit/c51a2caa61526cd7b9d32599d7f75efc82489e58"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread/2fc2t6ondcs3c25y3vh496xwvzqxmcrx"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107235",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-125422",
-   "title": "CVE-2026-125422",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-nimble/commit/5ce1ce740673213971bd2d8eecd2f594dba00023"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-nimble/commit/98bae95a23f7cd415ad3e4525482968012817fe6"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread/vhybmvs7qp62ybb0wh7bvqc1z1ftwh8l"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125422",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-125427",
-   "title": "CVE-2026-125427",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-core/commit/d87a42d832fdd158a5ce337e69ffc18668c74baa"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread/vlr4kzqoj0ht7jljjgqhjso5lto77j8k"
-    },
-    {
-     "label": "参考",
-     "url": "http://www.openwall.com/lists/oss-security/2026/12/22/7"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125427",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-158813",
-   "title": "CVE-2026-158813",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/milvus-io/milvus/blob/v3.0.2/internal/coordinator/restful_mgr_routes.go#L1278-L1300"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/milvus-io/milvus/commit/3f63d4e744d48c4c934a6405513094c568f5821e"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/milvus-io/milvus/commit/8dc64e96051f677a9b36a0ad04f9de98f839d0ea"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158813",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-17205",
-   "title": "CVE-2026-17205",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.ibm.com/support/pages/node/7301977"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-17205",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-158987",
-   "title": "CVE-2026-158987",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/goshs-labs/goshs/blob/v2.1.8/config/config.go#L139"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/goshs-labs/goshs/blob/v2.1.8/httpserver/server.go#L128"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/goshs-labs/goshs/blob/v2.1.8/sanity/checks.go#L87-L99"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158987",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
    "id": "CVE-2026-158545",
    "title": "CVE-2026-158545",
    "first_seen": "2026-12-24",
@@ -18553,371 +18437,6 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158545",
-   "change_note": null,
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-157275",
-   "title": "CVE-2026-157275",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.4,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/doobidoo/mcp-memory-service/blob/v11.8.1/src/mcp_memory_service/web/oauth/authorization.py#L816-L842"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/doobidoo/mcp-memory-service/commit/abfadad4e8da99ed83afb61cf28426cd68d40a76"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/doobidoo/mcp-memory-service/releases/tag/v11.8.2"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157275",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-157999",
-   "title": "CVE-2026-157999",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": "开发运维/CI",
-   "cvss": 9.4,
-   "epss": null,
-   "difficulty": "低(远程·需低权限)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/fabric-testbed/AMHandlers/pull/171"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/fabric-testbed/AMHandlers/security/advisories/GHSA-29qx-3cjq-jm47"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157999",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-139968",
-   "title": "CVE-2026-139968",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.3,
-   "epss": 0.01089,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://jvn.jp/en/jp/JVN87281170/"
-    },
-    {
-     "label": "参考",
-     "url": "https://movabletype.org/news/2026/12/mt-933-released.html"
-    },
-    {
-     "label": "参考",
-     "url": "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
-   "change_note": null,
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-140326",
-   "title": "CVE-2026-140326",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": 0.00198,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jonswar/perl-chi/commit/8c988a9da5a62db9c64c9cd9ef57f751560ec941.patch"
-    },
-    {
-     "label": "参考",
-     "url": "https://metacpan.org/release/ASB/CHI-0.63/changes"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140326",
-   "change_note": "新增评分 9.1",
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-154895",
-   "title": "CVE-2026-154895",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": 0.00301,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/xmf8szk77ro4qzw9rrdzpcv8nyrpm0b8"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154895",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-143863",
-   "title": "CVE-2026-143863",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": 0.0018,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/63znrj9lc3v4mx99ldrw5zrszjs36rtt"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-143863",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-152139",
-   "title": "CVE-2026-152139",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": 0.00205,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread.html/o1cx9pyt58vb3x8krzy9by77x5onqr8p"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152139",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-107760",
-   "title": "CVE-2026-107760",
-   "first_seen": "2026-12-23",
-   "last_seen": "2026-12-23",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-22",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": "Apache(产品与版本待 NVD/厂商补充)",
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-nimble/commit/c01acb720986ebc71b7336e40d6b96768d742fad"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/apache/mynewt-nimble/issues/2353"
-    },
-    {
-     "label": "参考",
-     "url": "https://lists.apache.org/thread/4oqmfgbqx3vb28h70b8rhbf6xqkgvqh9"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107760",
-   "change_note": null,
-   "queued": "2026-12-23"
-  },
-  {
-   "id": "CVE-2026-16995",
-   "title": "CVE-2026-16995",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.0,
-   "epss": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.ibm.com/support/pages/node/7301977"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-16995",
    "change_note": null,
    "queued": "2026-12-24"
   },
@@ -18965,6 +18484,84 @@
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160414",
    "change_note": null,
    "queued": "2026-12-27"
+  },
+  {
+   "id": "CVE-2026-140326",
+   "title": "CVE-2026-140326",
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-23",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.1,
+   "epss": 0.00198,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/jonswar/perl-chi/commit/8c988a9da5a62db9c64c9cd9ef57f751560ec941.patch"
+    },
+    {
+     "label": "参考",
+     "url": "https://metacpan.org/release/ASB/CHI-0.63/changes"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140326",
+   "change_note": "新增评分 9.1",
+   "queued": "2026-12-24"
+  },
+  {
+   "id": "CVE-2026-16995",
+   "title": "CVE-2026-16995",
+   "first_seen": "2026-12-24",
+   "last_seen": "2026-12-24",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-23",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.0,
+   "epss": null,
+   "difficulty": "低(远程·利用条件苛刻·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://www.ibm.com/support/pages/node/7301977"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-16995",
+   "change_note": null,
+   "queued": "2026-12-24"
   }
  ]
 }

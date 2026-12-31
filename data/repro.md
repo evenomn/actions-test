@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-27 02:50 UTC · 共 **433** 条(强烈推荐 71 / 值得 362)
+**更新**: 2026-12-31 03:52 UTC · 共 **442** 条(强烈推荐 73 / 值得 369)
 
 ---
 
@@ -29,6 +29,16 @@ PoC: [jburgess-r7/CVE-2026-97229-PoC 63★(有源码)](https://github.com/jburge
 影响: proftpd proftpd
 PoC: [t0kx/exploit-CVE-2015-3306 152★(有源码)](https://github.com/t0kx/exploit-CVE-2015-3306) · [nootropics/propane 2★(有源码)](https://github.com/nootropics/propane) · [NVD exploit 引用](https://www.exploit-db.com/exploits/36803/)
 参考: [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157053.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157054.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157581.html)
+
+### SMA1000管理API认证绕过
+[CVE-2026-152654](https://nvd.nist.gov/vuln/detail/CVE-2026-152654) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | EPSS 2.7% | 披露 2026-12-17 | 入库 2026-12-31
+🔥 KEV 在野利用,限期 2026-12-31 | PoC 源码可用
+未认证远程攻击者访问管理控制台REST API，绕过认证读取配置并修改安全设置
+复现: 强烈推荐 — 未授权访问管理控制台REST API，构造请求绕过认证读配置 · 影响面: 边界VPN设备，管理面常暴露公网
+处置: 升级至12.4.3-03670，限制管理接口公网暴露
+影响: sonicwall sma8200v >=12.4.0 <12.4.3-03670; sonicwall sma7210_firmware >=12.4.0 <12.4.3-03670
+PoC: [0x45dd/CVE-2026-152654 0★(仅README)](https://github.com/0x45dd/CVE-2026-152654) · [Keller-EC/NullConsole 0★(有源码)](https://github.com/Keller-EC/NullConsole)
+参考: [厂商通告](https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-152654)
 
 ### Fortinet边界设备认证绕过RCE
 [CVE-2026-147577](https://nvd.nist.gov/vuln/detail/CVE-2026-147577) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-09 | 入库 2026-12-10
@@ -310,6 +320,13 @@ PoC: [CoreUpdate-com/CVE-2026-125690-selfassessment 0★(有源码)](https://git
 处置: 升级至18.11.13/19.3.6/19.4.3/19.5.1等修复版
 影响: GitLab(产品与版本待 NVD/厂商补充)
 参考: [参考](https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-5-1-released/) · [参考](https://gitlab.com/gitlab-org/gitlab/-/work_items/633633) · [参考](https://hackerone.com/reports/4093475)
+
+### Robustel M1200登录命令注入RCE
+[CVE-2026-71999](https://nvd.nist.gov/vuln/detail/CVE-2026-71999) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-30 | 入库 2026-12-31
+未认证远程攻击者在/weblogin用户名中注入$(...)命令，以root执行任意命令
+复现: 强烈推荐 — 未授权POST /weblogin，用户名注入$(...)命令以root执行 · 影响面: 蜂窝路由器/边界设备，常暴露公网
+处置: 升级至5.3.7，限制管理界面访问并过滤命令替换字符
+参考: [参考](https://support.robustel.com/portal/en/kb/articles/m1200-firmware-download) · [参考](https://support.robustel.com/portal/en/kb/vulnerability-reports) · [参考](https://www.vulncheck.com/advisories/robustel-m1200-before-5.3.7-unauthenticated-os-command-injection-via-login-username)
 
 ### FusionPBX传真钩子未授权命令注入
 [CVE-2026-151154](https://nvd.nist.gov/vuln/detail/CVE-2026-151154) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-14 | 入库 2026-12-14
@@ -867,6 +884,16 @@ PoC: [ShadowForge-Cyber/CVE-2026-104286-POC 0★(仅README)](https://github.com/
 复现: 值得
 参考: [参考](https://product-downloads.pingidentity.com/browse/am/all/productId:am) · [参考](https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146)
 
+### Movable Type未授权代码注入
+[CVE-2026-139968](https://nvd.nist.gov/vuln/detail/CVE-2026-139968) | P0 立即处置 | CVSS 9.3 | EPSS 9.4% | 披露 2026-12-23 | 入库 2026-12-31
+🔥 KEV 在野利用,限期 2026-12-31 | PoC 源码可用
+远程未认证攻击者注入Perl代码，在Movable Type服务端执行任意代码
+复现: 值得 — 未授权访问代码注入入口并提交恶意Perl代码，具体接口待核实 · 影响面: 老牌CMS，常用于企业站点
+处置: 升级至2.21或更高版本，限制发布与管理接口访问
+影响: sixapart movable_type <2.21; sixapart movable_type <2.21
+PoC: [Exploit-Index Christbowel/movabletype2shell(未验证)(有源码)](https://github.com/Christbowel/movabletype2shell)
+参考: [参考](https://jvn.jp/en/jp/JVN87281170/) · [厂商通告](https://movabletype.org/news/2026/12/mt-933-released.html) · [厂商通告](https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html)
+
 ### Six Apart Movable Type OS Command Injection Vulnerability
 [CVE-2026-125615](https://nvd.nist.gov/vuln/detail/CVE-2026-125615) | P0 立即处置 | CVSS 9.3 | EPSS 26.4% | 披露 2026-12-01 | 入库 2026-12-01
 🔥 KEV 在野利用,限期 2026-12-26 | PoC 源码可用
@@ -902,6 +929,15 @@ PoC: [assetnote/node2shell-scanner 74★(有源码)](https://github.com/assetnot
 处置: 升级至26.4.303以上，或临时停用内置CODE服务
 PoC: [adriyansyah-mf/cve-2026-110447 0★(有源码)](https://github.com/adriyansyah-mf/cve-2026-110447) · [sstrobl-osm/php2shell-tools 0★(有源码)](https://github.com/sstrobl-osm/php2shell-tools)
 参考: [参考](https://github.com/CollaboraOnline/richdocumentscode/issues/354) · [参考](https://help.nextcloud.com/t/to-collabora-built-in-user-update-asap/250516) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-110447)
+
+### HX Console认证绕过致任意上传
+[CVE-2026-107105](https://nvd.nist.gov/vuln/detail/CVE-2026-107105) | P0 立即处置 | CVSS 9.1 | EPSS 0.8% | 披露 2026-12-14 | 入库 2026-12-31
+🔥 KEV 在野利用,限期 2027-01-02
+未认证远程攻击者构造数据绕过全部授权，向安全内容更新目录上传任意文件
+复现: 值得 — 未授权访问HX控制台，构造数据绕过授权上传文件至更新目录 · 影响面: 终端安全管理平台，内网高价值
+处置: 升级至修复版本，限制HX控制台访问并校验上传目录
+影响: trellix endpoint_security_hx_server <=10.0.5
+参考: [参考](https://support.trellix.com/s/article/000015975) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-107105)
 
 ### Quantum CatDV Server Missing Authentication for Critical Function Vulnerability
 [CVE-2026-156441](https://nvd.nist.gov/vuln/detail/CVE-2026-156441) | P0 立即处置 | CVSS 9.1 | EPSS 0.8% | 披露 2026-12-21 | 入库 2026-12-23
@@ -1270,6 +1306,27 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### Mercury路由器命令行注入RCE
+[CVE-2026-162121](https://nvd.nist.gov/vuln/detail/CVE-2026-162121) | P1 重点关注 | CVSS 10.0 | EPSS 2.8% | 披露 2026-12-30 | 入库 2026-12-31
+远程攻击者可向/bin/ated注入系统命令执行任意指令并获取设备权限，厂商未回应且无修复。
+复现: 值得 — 远程访问/bin/ated相关功能，传入特制参数触发命令注入 · 影响面: 家用/小型边界路由器
+处置: 暂无官方修复，隔离设备、限制管理面公网暴露
+参考: [参考](https://gist.github.com/aaaakkun/0b757621a24fb677d9b4652e213dad89) · [参考](https://vuldb.com/cve/CVE-2026-162121) · [参考](https://vuldb.com/submit/1140130)
+
+### Mercury路由器命令注入RCE
+[CVE-2026-162122](https://nvd.nist.gov/vuln/detail/CVE-2026-162122) | P1 重点关注 | CVSS 10.0 | EPSS 2.8% | 披露 2026-12-30 | 入库 2026-12-31
+远程攻击者通过未明功能点向设备注入系统命令即可获得设备控制权，厂商未提供修复。
+复现: 值得 — 远程访问设备管理相关接口，构造参数触发命令注入 · 影响面: 家用/小型边界路由器
+处置: 暂无官方修复，停用或隔离设备并关闭外网管理
+参考: [参考](https://github.com/Axelioc/CVE/blob/main/SUCHAI/suchai-fsw/obc_system/obc_system.md) · [参考](https://vuldb.com/cve/CVE-2026-162122) · [参考](https://vuldb.com/submit/1140712)
+
+### Mercury路由器文件名参数命令注入
+[CVE-2026-162124](https://nvd.nist.gov/vuln/detail/CVE-2026-162124) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-30 | 入库 2026-12-31
+远程攻击者控制file_name参数即可注入系统命令并执行任意代码，厂商未回应、无补丁。
+复现: 值得 — 远程调用含file_name参数的功能，参数中拼接命令即可 · 影响面: 家用/小型边界路由器
+处置: 暂无官方修复，隔离设备并限制管理面访问
+参考: [参考](https://github.com/Axelioc/CVE/blob/main/SUCHAI/suchai-fsw/tm_merge_file/tm_merge_file.md) · [参考](https://vuldb.com/cve/CVE-2026-162124) · [参考](https://vuldb.com/submit/1140880)
 
 ### CVE-2026-159443
 [CVE-2026-159443](https://nvd.nist.gov/vuln/detail/CVE-2026-159443) | P1 重点关注 | CVSS 10.0 | 披露 2026-12-24 | 入库 2026-12-25
@@ -1771,6 +1828,22 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — ioos服务sub_416D88，group_id/group_name参数拼接命令 · 影响面: 无线AP/路由器，边界暴露面
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
+
+### GitLab密码重置认证绕过
+[CVE-2026-160458](https://nvd.nist.gov/vuln/detail/CVE-2026-160458) | P1 重点关注 | 安全设备 | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-30 | 入库 2026-12-31
+无需邮箱访问，仅知用户名和邮箱即可生成有效重置链接并重置密码接管账户
+复现: 值得 — 未授权访问/id/页面，已知用户名和邮箱生成重置链接 · 影响面: 代码托管平台，常暴露公网
+处置: 升级至修复版本，限制/id/页面访问并启用MFA
+影响: GitLab(产品与版本待 NVD/厂商补充)
+参考: [参考](https://cinc.sh/blog/2026/12/cve-2026-160458-oc-id-links/) · [参考](https://docs.chef.io/versions/) · [参考](https://gitlab.com/cinc-project/upstream/chef-server/-/commit/8264485419481d1a9b6b0181a77a85ce1a3f5cd8)
+
+### AVideo直播发布接口命令注入
+[CVE-2026-64625](https://nvd.nist.gov/vuln/detail/CVE-2026-64625) | P1 重点关注 | 开发库/依赖 | CVSS 9.8 | EPSS 0.4% | 披露 2026-12-30 | 入库 2026-12-31
+开源,可源码审计复现
+访问Live/on_publish.php传入含$()或反引号的参数可绕过转义执行命令，影响29.0及之前版本。
+复现: 值得 — 未授权访问plugin/Live/on_publish.php，参数中含$()或反引号 · 影响面: 开源视频直播平台,可暴露公网
+处置: 升级AVideo至29.1.0修复版本
+影响: composer:wwbn/avideo <= 29.0(修复: 29.1.0)
 
 ### CVE-2026-160415
 [CVE-2026-160415](https://nvd.nist.gov/vuln/detail/CVE-2026-160415) | P1 重点关注 | CVSS 9.8 | 披露 2026-12-26 | 入库 2026-12-27
