@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2027-01-01T04:00:13+00:00",
- "count": 446,
+ "updated_at": "2027-01-01T08:36:12+00:00",
+ "count": 447,
  "count_recommended": 74,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -10619,6 +10619,42 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162911",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-156884",
+   "title": "Pexip会议节点越界写可远程执行代码",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2027-01-01",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "向会议节点暴露服务接口发送畸形输入，触发越界写致中止或代码执行。",
+   "impact_scope": "视频会议边界节点，常暴露公网",
+   "action_zh": "升级至41.3或42.2及以上；临时限制会议节点公网访问。",
+   "summary_zh": "远程攻击者可向会议节点发送畸形输入触发越界写，以非特权用户执行代码或致服务中止。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://docs.pexip.com/admin/security_bulletins.htm"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156884",
    "change_note": null
   },
   {

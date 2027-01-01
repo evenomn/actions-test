@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2027-01-01 04:00 UTC · 共 **446** 条(强烈推荐 74 / 值得 372)
+**更新**: 2027-01-01 08:36 UTC · 共 **447** 条(强烈推荐 74 / 值得 373)
 
 ---
 
@@ -1852,6 +1852,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 复现: 值得 — 经SIP中继呼入，主叫号码含)与:注入ExecIf触发命令执行 · 影响面: IP语音总机，常暴露于公网SIP中继
 处置: 升级至2026.12.32及以上，过滤SIP主叫号码特殊字符
 参考: [参考](https://github.com/mikopbx/Core/blob/2026.11.1/src/Core/Asterisk/Configs/Generators/Extensions/IncomingContexts.php#L280) · [参考](https://github.com/mikopbx/Core/commit/ce550b03562445fefec12a770439f15319d34e6b) · [参考](https://github.com/mikopbx/Core/commit/f9fb8eb18f7af7d59b4c76f7dc6f3adc2a0a82db)
+
+### Pexip会议节点越界写可远程执行代码
+[CVE-2026-156884](https://nvd.nist.gov/vuln/detail/CVE-2026-156884) | P1 重点关注 | CVSS 9.8 | 披露 2027-01-01 | 入库 2027-01-01
+远程攻击者可向会议节点发送畸形输入触发越界写，以非特权用户执行代码或致服务中止。
+复现: 值得 — 向会议节点暴露服务接口发送畸形输入，触发越界写致中止或代码执行。 · 影响面: 视频会议边界节点，常暴露公网
+处置: 升级至41.3或42.2及以上；临时限制会议节点公网访问。
+参考: [参考](https://docs.pexip.com/admin/security_bulletins.htm)
 
 ### GitLab密码重置认证绕过
 [CVE-2026-160458](https://nvd.nist.gov/vuln/detail/CVE-2026-160458) | P1 重点关注 | 安全设备 | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-30 | 入库 2026-12-31
