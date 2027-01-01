@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2026-12-31 03:52 UTC · 共 **442** 条(强烈推荐 73 / 值得 369)
+**更新**: 2027-01-01 04:00 UTC · 共 **446** 条(强烈推荐 74 / 值得 372)
 
 ---
 
@@ -29,6 +29,16 @@ PoC: [jburgess-r7/CVE-2026-97229-PoC 63★(有源码)](https://github.com/jburge
 影响: proftpd proftpd
 PoC: [t0kx/exploit-CVE-2015-3306 152★(有源码)](https://github.com/t0kx/exploit-CVE-2015-3306) · [nootropics/propane 2★(有源码)](https://github.com/nootropics/propane) · [NVD exploit 引用](https://www.exploit-db.com/exploits/36803/)
 参考: [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157053.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157054.html) · [参考](http://lists.fedoraproject.org/pipermail/package-announce/2015-May/157581.html)
+
+### HaloPSA 票单接口匿名认证绕过
+[CVE-2026-160777](https://nvd.nist.gov/vuln/detail/CVE-2026-160777) | P0 立即处置 | CMS | CVSS 9.8 | EPSS 1.4% | 披露 2026-12-28 | 入库 2027-01-01
+🔥 KEV 在野利用,限期 2027-01-03 | 有PoC
+未授权请求 /api/Tickets 并置 _isimport=slack，即被当作可信 Slack 导入，越权读写票单数据。
+复现: 强烈推荐 — 未授权 POST /api/Tickets，设 _isimport=slack 与 _importtype · 影响面: ITSM/PSA 平台，多暴露内网及公网
+处置: 升级 2.250.115/2.264.9;限制外网访问/api/Tickets
+影响: usehalo halopsa <2.250.115; usehalo halopsa >=2.251.0 <2.264.9
+PoC: [Exploit-Index MSPNightmare/CVEs(未验证)(仅README)](https://github.com/MSPNightmare/CVEs) · [NVD exploit 引用](https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets)
+参考: [参考](https://blog.previdian.com/halo2shell-halopsa/) · [厂商通告](https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306) · [参考](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777)
 
 ### SMA1000管理API认证绕过
 [CVE-2026-152654](https://nvd.nist.gov/vuln/detail/CVE-2026-152654) | P0 立即处置 | 边界设备/VPN | CVSS 9.8 | EPSS 2.7% | 披露 2026-12-17 | 入库 2026-12-31
@@ -1829,6 +1839,20 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
 
+### Kroki未授权TikZ渲染命令注入RCE
+[CVE-2026-162920](https://nvd.nist.gov/vuln/detail/CVE-2026-162920) | P1 重点关注 | CVSS 9.8 | EPSS 2.2% | 披露 2026-12-31 | 入库 2027-01-01
+未授权攻击者向默认TikZ渲染端点提交恶意图形源码，以容器用户身份执行任意命令
+复现: 值得 — POST默认TikZ渲染端点提交含命令的图形源码，无需认证 · 影响面: 内网文档/图表渲染服务，常在CI链路暴露
+处置: 升级Kroki至0.37.1及以上，或禁用TikZ渲染端点
+参考: [参考](https://github.com/mgieseki/dvisvgm/pull/306) · [参考](https://github.com/yuzutech/kroki/releases/tag/v0.37.1) · [参考](https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq)
+
+### MikoPBX拨号计划注入致RCE
+[CVE-2026-162911](https://nvd.nist.gov/vuln/detail/CVE-2026-162911) | P1 重点关注 | CVSS 9.8 | EPSS 1.2% | 披露 2026-12-31 | 入库 2027-01-01
+未认证攻击者通过SIP中继主叫号码注入Asterisk拨号计划，以root执行系统命令
+复现: 值得 — 经SIP中继呼入，主叫号码含)与:注入ExecIf触发命令执行 · 影响面: IP语音总机，常暴露于公网SIP中继
+处置: 升级至2026.12.32及以上，过滤SIP主叫号码特殊字符
+参考: [参考](https://github.com/mikopbx/Core/blob/2026.11.1/src/Core/Asterisk/Configs/Generators/Extensions/IncomingContexts.php#L280) · [参考](https://github.com/mikopbx/Core/commit/ce550b03562445fefec12a770439f15319d34e6b) · [参考](https://github.com/mikopbx/Core/commit/f9fb8eb18f7af7d59b4c76f7dc6f3adc2a0a82db)
+
 ### GitLab密码重置认证绕过
 [CVE-2026-160458](https://nvd.nist.gov/vuln/detail/CVE-2026-160458) | P1 重点关注 | 安全设备 | CVSS 9.8 | EPSS 1.0% | 披露 2026-12-30 | 入库 2026-12-31
 无需邮箱访问，仅知用户名和邮箱即可生成有效重置链接并重置密码接管账户
@@ -2846,6 +2870,11 @@ PoC: [googlesky/CVE-2026-159278 0★(有源码)](https://github.com/googlesky/CV
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### CVE-2026-160414
+[CVE-2026-160414](https://nvd.nist.gov/vuln/detail/CVE-2026-160414) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-27
+复现: 值得
+参考: [参考](https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/ContactBookAftersave.js#L28-L33) · [参考](https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/editContact.js#L45-L50) · [参考](https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/linkContactToDoc.js#L220-L225)
 
 ### CVE-2026-105084
 [CVE-2026-105084](https://nvd.nist.gov/vuln/detail/CVE-2026-105084) | P1 重点关注 | CVSS 9.1 | EPSS 0.5% | 披露 2026-12-26 | 入库 2026-12-27

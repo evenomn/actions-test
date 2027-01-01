@@ -1,9 +1,9 @@
 {
  "schema": 2,
- "updated_at": "2026-12-31T03:52:05+00:00",
- "count": 442,
- "count_recommended": 73,
- "pending_count": 5,
+ "updated_at": "2027-01-01T04:00:13+00:00",
+ "count": 446,
+ "count_recommended": 74,
+ "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
  "items": [
   {
@@ -114,6 +114,59 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2015-3306",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-160777",
+   "title": "HaloPSA 票单接口匿名认证绕过",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-28",
+   "urgency": "P0 立即处置",
+   "repro_worthy": "强烈推荐",
+   "repro_note": "未授权 POST /api/Tickets，设 _isimport=slack 与 _importtype",
+   "impact_scope": "ITSM/PSA 平台，多暴露内网及公网",
+   "action_zh": "升级 2.250.115/2.264.9;限制外网访问/api/Tickets",
+   "summary_zh": "未授权请求 /api/Tickets 并置 _isimport=slack，即被当作可信 Slack 导入，越权读写票单数据。",
+   "category": "CMS",
+   "cvss": 9.8,
+   "epss": 0.01446,
+   "difficulty": "低(远程·免认证)",
+   "kev": true,
+   "kev_due": "2027-01-03",
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": "readme",
+   "poc": [
+    {
+     "url": "https://github.com/MSPNightmare/CVEs",
+     "label": "Exploit-Index MSPNightmare/CVEs(未验证)(仅README)"
+    },
+    {
+     "url": "https://www.vulncheck.com/advisories/halopsa-2.250.115-and-beta-2.264.9-unauthenticated-authentication-bypass-via-slack-import-in-api-tickets",
+     "label": "NVD exploit 引用"
+    }
+   ],
+   "affected": "usehalo halopsa <2.250.115; usehalo halopsa >=2.251.0 <2.264.9",
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://blog.previdian.com/halo2shell-halopsa/"
+    },
+    {
+     "label": "厂商通告",
+     "url": "https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306"
+    },
+    {
+     "label": "参考",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-160777"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
    "change_note": null
   },
   {
@@ -10481,6 +10534,94 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-162920",
+   "title": "Kroki未授权TikZ渲染命令注入RCE",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-31",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "POST默认TikZ渲染端点提交含命令的图形源码，无需认证",
+   "impact_scope": "内网文档/图表渲染服务，常在CI链路暴露",
+   "action_zh": "升级Kroki至0.37.1及以上，或禁用TikZ渲染端点",
+   "summary_zh": "未授权攻击者向默认TikZ渲染端点提交恶意图形源码，以容器用户身份执行任意命令",
+   "category": null,
+   "cvss": 9.8,
+   "epss": 0.02197,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/mgieseki/dvisvgm/pull/306"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/yuzutech/kroki/releases/tag/v0.37.1"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/yuzutech/kroki/security/advisories/GHSA-h3hf-44rq-5jfq"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162920",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-162911",
+   "title": "MikoPBX拨号计划注入致RCE",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-31",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "经SIP中继呼入，主叫号码含)与:注入ExecIf触发命令执行",
+   "impact_scope": "IP语音总机，常暴露于公网SIP中继",
+   "action_zh": "升级至2026.12.32及以上，过滤SIP主叫号码特殊字符",
+   "summary_zh": "未认证攻击者通过SIP中继主叫号码注入Asterisk拨号计划，以root执行系统命令",
+   "category": null,
+   "cvss": 9.8,
+   "epss": 0.012,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/mikopbx/Core/blob/2026.11.1/src/Core/Asterisk/Configs/Generators/Extensions/IncomingContexts.php#L280"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/mikopbx/Core/commit/ce550b03562445fefec12a770439f15319d34e6b"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/mikopbx/Core/commit/f9fb8eb18f7af7d59b4c76f7dc6f3adc2a0a82db"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-162911",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-160458",
    "title": "GitLab密码重置认证绕过",
    "first_seen": "2026-12-31",
@@ -17156,6 +17297,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-160414",
+   "title": "CVE-2026-160414",
+   "first_seen": "2026-12-27",
+   "last_seen": "2027-01-01",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2026-12-26",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": null,
+   "impact_scope": null,
+   "action_zh": null,
+   "summary_zh": null,
+   "category": null,
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/ContactBookAftersave.js#L28-L33"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/editContact.js#L45-L50"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/linkContactToDoc.js#L220-L225"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160414",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-105084",
    "title": "CVE-2026-105084",
    "first_seen": "2026-12-27",
@@ -18349,219 +18534,5 @@
    "change_note": "新增公开 PoC 引用"
   }
  ],
- "pending": [
-  {
-   "id": "CVE-2026-159153",
-   "title": "CVE-2026-159153",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-24",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.8,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://cwasecurity.com/research/platypush-ghsa-8722-g7jc-8v8r/"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/blacklight/platypush/blob/v1.4.1/platypush/backend/http/app/routes/resources.py#L29-L66"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/blacklight/platypush/commit/6909191220f949e8965d0577ecfc37ceb9e6ba9c"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159153",
-   "change_note": null,
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-158545",
-   "title": "CVE-2026-158545",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.6,
-   "epss": null,
-   "difficulty": "低(远程·免认证·需用户交互)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://hackmd.io/iC8Tl3htSXWakVKp6LXFKA"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/cve/CVE-2026-158545"
-    },
-    {
-     "label": "参考",
-     "url": "https://vuldb.com/submit/1143742"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158545",
-   "change_note": null,
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-160414",
-   "title": "CVE-2026-160414",
-   "first_seen": "2026-12-27",
-   "last_seen": "2026-12-27",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-26",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": null,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/ContactBookAftersave.js#L28-L33"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/editContact.js#L45-L50"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/OpenSignLabs/OpenSign/blob/v3.3.3/apps/OpenSignServer/cloud/parsefunction/linkContactToDoc.js#L220-L225"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160414",
-   "change_note": null,
-   "queued": "2026-12-27"
-  },
-  {
-   "id": "CVE-2026-140326",
-   "title": "CVE-2026-140326",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.1,
-   "epss": 0.00198,
-   "difficulty": "低(远程·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/jonswar/perl-chi/commit/8c988a9da5a62db9c64c9cd9ef57f751560ec941.patch"
-    },
-    {
-     "label": "参考",
-     "url": "https://metacpan.org/release/ASB/CHI-0.63/changes"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140326",
-   "change_note": "新增评分 9.1",
-   "queued": "2026-12-24"
-  },
-  {
-   "id": "CVE-2026-16995",
-   "title": "CVE-2026-16995",
-   "first_seen": "2026-12-24",
-   "last_seen": "2026-12-24",
-   "ai_judged": true,
-   "third_party": false,
-   "open_source": false,
-   "published": "2026-12-23",
-   "urgency": "P1 重点关注",
-   "repro_worthy": "值得",
-   "repro_note": null,
-   "impact_scope": null,
-   "action_zh": null,
-   "summary_zh": null,
-   "category": null,
-   "cvss": 9.0,
-   "epss": null,
-   "difficulty": "低(远程·利用条件苛刻·免认证)",
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "nuclei": false,
-   "poc_quality": null,
-   "poc": [],
-   "affected": null,
-   "patched": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://www.ibm.com/support/pages/node/7301977"
-    }
-   ],
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-16995",
-   "change_note": null,
-   "queued": "2026-12-24"
-  }
- ]
+ "pending": []
 }
