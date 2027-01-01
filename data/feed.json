@@ -1,18 +1,18 @@
 {
  "version": 3,
- "generated_at": "2027-01-01T08:36:12+00:00",
+ "generated_at": "2027-01-01T17:37:22+00:00",
  "lookback_hours": 5,
- "count": 1,
+ "count": 4,
  "stats": {
-  "total": 1,
+  "total": 4,
   "by_tier": {
-   "critical": 1
+   "critical": 4
   },
   "by_urgency": {
-   "P1 重点关注": 1
+   "P1 重点关注": 4
   },
   "by_category": {
-   "未知": 1
+   "未知": 4
   },
   "kev": 0,
   "with_poc": 0,
@@ -22,30 +22,30 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-156884",
+   "id": "CVE-2026-160013",
    "tier": "critical",
-   "title": "Pexip会议节点越界写可远程执行代码",
-   "title_zh": "Pexip会议节点越界写可远程执行代码",
-   "summary_zh": "远程攻击者可向会议节点发送畸形输入触发越界写，以非特权用户执行代码或致服务中止。",
-   "published": "2027-01-01T07:18:08.633",
-   "cvss": 9.8,
+   "title": "Contest Gallery 代码注入",
+   "title_zh": "Contest Gallery 代码注入",
+   "summary_zh": "攻击者可向 Contest Gallery 插件注入代码并远程包含执行，影响 35.0.3 之前所有版本",
+   "published": "2027-01-01T14:18:42.440",
+   "cvss": 9.9,
    "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "越界写入"
+    "代码注入(RCE)"
    ],
-   "vuln_class": null,
+   "vuln_class": "RCE",
    "fame_term": null,
-   "difficulty": "低(远程·免认证)",
+   "difficulty": "低(远程·需低权限)",
    "products": [],
    "affected": null,
    "ghsa_url": null,
    "refs": [
     {
      "label": "参考",
-     "url": "https://docs.pexip.com/admin/security_bulletins.htm"
+     "url": "https://patchstack.com/database/wordpress/plugin/contest-gallery/vulnerability/wordpress-contest-gallery-plugin-35-0-3-remote-code-execution-rce-vulnerability?_s_id=cve"
     }
    ],
    "poc": [],
@@ -56,14 +56,189 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级至41.3或42.2及以上；临时限制会议节点公网访问。",
-   "repro_worthy": "值得",
-   "repro_note": "向会议节点暴露服务接口发送畸形输入，触发越界写致中止或代码执行。",
-   "impact_scope": "视频会议边界节点，常暴露公网",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156884",
-   "description": "Pexip Infinity before 41.3, plus 42.0 and 42.1, is affected by improper input validation that allows a remote attacker to trigger an abort or execute code remotely as an unprivileged user on a Pexip Infinity Conferencing Node."
+   "action_zh": "升级 Contest Gallery 至 35.0.3 或更高版本",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "WordPress 站点插件，公网暴露多",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160013",
+   "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wasiliy Strecker Contest Gallery contest-gallery allows Remote Code Inclusion.This issue affects Contest Gallery: from n/a before 35.0.3."
+  },
+  {
+   "id": "CVE-2026-163905",
+   "tier": "critical",
+   "title": "NocoBase 集合越权访问提权接管",
+   "title_zh": "NocoBase 集合越权访问提权接管",
+   "summary_zh": "普通注册用户可覆盖 targetCollection 参数越权访问其他集合并自授管理员，读取他人信息",
+   "published": "2027-01-01T15:17:32.033",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "授权错误"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/nocobase/nocobase/blob/v2.2.58/packages/core/database/src/repository.ts#L543-L546"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/nocobase/nocobase/commit/b5f353b063741417f868fa45463c423d93c338b3"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级 NocoBase 至 2.2.59；关闭自助注册或收紧集合权限",
+   "repro_worthy": "一般",
+   "repro_note": "注册账号后调用 uiSchemaTemplates:get 并注入目标集合覆盖参数提权",
+   "impact_scope": "低代码平台，内网/公网均有部署",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905",
+   "description": "NocoBase before 2.2.59 contains an incorrect authorization vulnerability in the @nocobase/database Repository that allows authenticated users to access unauthorized collections by supplying a targetCollection or values.__collection override. Attackers with self sign-up accounts can call actions like uiSchemaTemplates:get to read other users' e-mails and roles and grant themselves the admin role."
+  },
+  {
+   "id": "CVE-2027-26730",
+   "tier": "critical",
+   "title": "Cozy-Nest 缺失认证文件读取删除",
+   "title_zh": "Cozy-Nest 缺失认证文件读取删除",
+   "summary_zh": "未授权攻击者向 /cozy-nest/image 传 path 参数可读任意文件，泄露 API/Gradio 凭据并可删文件",
+   "published": "2027-01-01T17:17:41.897",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Nevysha/Cozy-Nest"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Nevysha/Cozy-Nest/blob/v2.4.4/scripts/nevysha_cozy_nest.py#L214-L214"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Nevysha/Cozy-Nest/blob/v2.4.4/scripts/nevysha_cozy_nest.py#L242-L268"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "暂无修复版本；对 /cozy-nest/image 增加认证或限制访问",
+   "repro_worthy": "一般",
+   "repro_note": "未授权 GET/DELETE /cozy-nest/image?path=/proc/self/cmdline 即可",
+   "impact_scope": "AI 绘图前端服务，多内网/公网暴露",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730",
+   "description": "Cozy-Nest through 2.4.4 contains a missing authentication vulnerability in the get_image and delete_image handlers that allows unauthenticated attackers to read and delete arbitrary files via the path parameter. Attackers can send GET or DELETE requests to /cozy-nest/image to read files like /proc/self/cmdline, disclosing --api-auth and --gradio-auth credentials, or remove files."
+  },
+  {
+   "id": "CVE-2027-26756",
+   "tier": "critical",
+   "title": "Jellyfin MonWUI 插件缺失认证",
+   "title_zh": "Jellyfin MonWUI 插件缺失认证",
+   "summary_zh": "未授权攻击者可访问 JMSFusion 接口修改插件配置并读取文件，影响 3.7.0 及之前版本",
+   "published": "2027-01-01T17:17:42.097",
+   "cvss": 9.8,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "缺失认证"
+   ],
+   "vuln_class": "未授权访问",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin/blob/v3.7.0/Controllers/JMSFusionApiController.cs#L17-L56"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin/blob/v3.7.0/Controllers/SliderAssetsController.cs#L10-L37"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "暂无官方修复；禁用或移除该插件，限制接口访问",
+   "repro_worthy": "不建议",
+   "repro_note": null,
+   "impact_scope": "Jellyfin 第三方插件，公网实例多",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2027-26756",
+   "description": "Jellyfin-MonWUI-Plugin (JMSFusion) through 3.7.0 contains a missing authentication vulnerability in JMSFusionApiController and SliderAssetsController that allows unauthenticated attackers to change plugin configuration and read files. Attackers can POST to /Plugins/JMSFusion/Configuration to set ScriptDirectory to root, then read the Jellyfin database via /slider to steal administrator access tokens."
   }
  ],
  "media": [],
- "commits": []
+ "commits": [
+  {
+   "repo": "python/cpython",
+   "sha": "18d854f11d5e2810d9eb6cd798ffb5ccc709c19c",
+   "url": "https://github.com/python/cpython/commit/18d854f11d5e2810d9eb6cd798ffb5ccc709c19c",
+   "title": "gh-163410: Fix heap buffer overflow in ctypes/libffi on macOS ARM64 (GH-163773)",
+   "date": "2027-01-01T14:51:34",
+   "score": 2,
+   "matched": [
+    "缓冲区溢出"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "apache/httpd",
+   "sha": "0afc5f782113b268dd777009f23d547ca02d6f43",
+   "url": "https://github.com/apache/httpd/commit/0afc5f782113b268dd777009f23d547ca02d6f43",
+   "title": "mod_xml2enc: Fix a use-after-free of carried-over input, and don't abort when the response body fails part way through (",
+   "date": "2027-01-01T13:21:53",
+   "score": 2,
+   "matched": [
+    "UAF"
+   ],
+   "cve": null
+  }
+ ]
 }
