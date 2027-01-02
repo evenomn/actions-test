@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2027-01-02 02:04 UTC · 共 **448** 条(强烈推荐 74 / 值得 374)
+**更新**: 2027-01-02 03:41 UTC · 共 **450** 条(强烈推荐 74 / 值得 376)
 
 ---
 
@@ -1846,6 +1846,13 @@ PoC: [murrez/CVE-2026-100721 0★(有源码)](https://github.com/murrez/CVE-2026
 处置: 升级厂商修复固件；关闭公网管理面，仅内网受控访问
 参考: [参考](https://github.com/senxitoyshuyi-ui/IOT-CVE/blob/main/vulns/WAVLINK%20WN553X1-B%20Router.md) · [参考](https://vuldb.com/cve/CVE-2026-120228) · [参考](https://vuldb.com/submit/919151)
 
+### 数据分析Agent未授权MCP接口RCE
+[CVE-2026-163973](https://nvd.nist.gov/vuln/detail/CVE-2026-163973) | P1 重点关注 | CVSS 9.8 | 披露 2027-01-01 | 入库 2027-01-02
+未授权攻击者向/api/mcp/servers注册恶意stdio服务，借BROWSER环境变量注入，以应用权限执行命令。
+复现: 值得 — 未授权POST /api/mcp/servers注册python3等stdio服务并设BROWSER变量 · 影响面: AI数据分析Agent，内网自建服务
+处置: 升级到1.7.2；临时禁止未授权访问该接口并关闭stdio服务注册
+参考: [参考](https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/agent/mcp_manager.py#L170-L192) · [参考](https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/api/__init__.py#L227-L232) · [参考](https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/api/mcp.py#L16-L41)
+
 ### Kroki未授权TikZ渲染命令注入RCE
 [CVE-2026-162920](https://nvd.nist.gov/vuln/detail/CVE-2026-162920) | P1 重点关注 | CVSS 9.8 | EPSS 2.2% | 披露 2026-12-31 | 入库 2027-01-01
 未授权攻击者向默认TikZ渲染端点提交恶意图形源码，以容器用户身份执行任意命令
@@ -2884,6 +2891,13 @@ PoC: [googlesky/CVE-2026-159278 0★(有源码)](https://github.com/googlesky/CV
 [CVE-2026-107194](https://nvd.nist.gov/vuln/detail/CVE-2026-107194) | CVSS 9.2 | 披露 2026-10-07 | 入库 2026-10-08
 复现: 值得
 参考: [参考](https://jakkaru.de/articles/sungrow-vulnerability-exposes-gigawatts-worldwide) · [参考](https://www.sungrowpower.com/en/products/cloud-software/isolarcloud)
+
+### OpenLearnX钱包登录签名校验绕过
+[CVE-2026-163975](https://nvd.nist.gov/vuln/detail/CVE-2026-163975) | P1 重点关注 | CVSS 9.1 | 披露 2027-01-01 | 入库 2027-01-02
+未授权攻击者提交任意钱包地址与任意签名即可换取JWT，接管或新建对应钱包账户。
+复现: 值得 — 未授权POST /api/auth/wallet-login，任意地址加任意签名换取JWT · 影响面: 钱包登录类小众Web应用
+处置: 升级到3.0.1；临时在网关拦截/api/auth/wallet-login
+参考: [参考](https://github.com/th30d4y/OpenLearnX/blob/v2.0.4/backend/main.py#L651-L700) · [参考](https://github.com/th30d4y/OpenLearnX/blob/v2.0.4/backend/main.py#L717-L722) · [参考](https://github.com/th30d4y/OpenLearnX/commit/3361a43ef0e9fb0507d959262261b13a49b863c9)
 
 ### CVE-2026-160414
 [CVE-2026-160414](https://nvd.nist.gov/vuln/detail/CVE-2026-160414) | P1 重点关注 | CVSS 9.1 | 披露 2026-12-26 | 入库 2026-12-27

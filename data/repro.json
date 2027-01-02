@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "updated_at": "2027-01-02T02:04:25+00:00",
- "count": 448,
+ "updated_at": "2027-01-02T03:41:16+00:00",
+ "count": 450,
  "count_recommended": 74,
  "pending_count": 0,
  "raw_md": "https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.md",
@@ -10578,6 +10578,50 @@
    "change_note": null
   },
   {
+   "id": "CVE-2026-163973",
+   "title": "数据分析Agent未授权MCP接口RCE",
+   "first_seen": "2027-01-02",
+   "last_seen": "2027-01-02",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2027-01-01",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权POST /api/mcp/servers注册python3等stdio服务并设BROWSER变量",
+   "impact_scope": "AI数据分析Agent，内网自建服务",
+   "action_zh": "升级到1.7.2；临时禁止未授权访问该接口并关闭stdio服务注册",
+   "summary_zh": "未授权攻击者向/api/mcp/servers注册恶意stdio服务，借BROWSER环境变量注入，以应用权限执行命令。",
+   "category": null,
+   "cvss": 9.8,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/agent/mcp_manager.py#L170-L192"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/api/__init__.py#L227-L232"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/Zafer-Liu/Data-Analysis-Agent/blob/v1.7.1/api/mcp.py#L16-L41"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163973",
+   "change_note": null
+  },
+  {
    "id": "CVE-2026-162920",
    "title": "Kroki未授权TikZ渲染命令注入RCE",
    "first_seen": "2027-01-01",
@@ -17374,6 +17418,50 @@
     }
    ],
    "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107194",
+   "change_note": null
+  },
+  {
+   "id": "CVE-2026-163975",
+   "title": "OpenLearnX钱包登录签名校验绕过",
+   "first_seen": "2027-01-02",
+   "last_seen": "2027-01-02",
+   "ai_judged": true,
+   "third_party": false,
+   "open_source": false,
+   "published": "2027-01-01",
+   "urgency": "P1 重点关注",
+   "repro_worthy": "值得",
+   "repro_note": "未授权POST /api/auth/wallet-login，任意地址加任意签名换取JWT",
+   "impact_scope": "钱包登录类小众Web应用",
+   "action_zh": "升级到3.0.1；临时在网关拦截/api/auth/wallet-login",
+   "summary_zh": "未授权攻击者提交任意钱包地址与任意签名即可换取JWT，接管或新建对应钱包账户。",
+   "category": null,
+   "cvss": 9.1,
+   "epss": null,
+   "difficulty": "低(远程·免认证)",
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "nuclei": false,
+   "poc_quality": null,
+   "poc": [],
+   "affected": null,
+   "patched": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/th30d4y/OpenLearnX/blob/v2.0.4/backend/main.py#L651-L700"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/th30d4y/OpenLearnX/blob/v2.0.4/backend/main.py#L717-L722"
+    },
+    {
+     "label": "参考",
+     "url": "https://github.com/th30d4y/OpenLearnX/commit/3361a43ef0e9fb0507d959262261b13a49b863c9"
+    }
+   ],
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163975",
    "change_note": null
   },
   {
