@@ -1,18 +1,19 @@
 {
  "version": 3,
- "generated_at": "2027-01-01T17:37:22+00:00",
+ "generated_at": "2027-01-02T02:04:25+00:00",
  "lookback_hours": 5,
- "count": 4,
+ "count": 2,
  "stats": {
-  "total": 4,
+  "total": 2,
   "by_tier": {
-   "critical": 4
+   "critical": 2
   },
   "by_urgency": {
-   "P1 重点关注": 4
+   "P1 重点关注": 2
   },
   "by_category": {
-   "未知": 4
+   "视频监控": 1,
+   "网络设备": 1
   },
   "kev": 0,
   "with_poc": 0,
@@ -22,19 +23,71 @@
  "briefing": [],
  "items": [
   {
-   "id": "CVE-2026-160013",
+   "id": "CVE-2026-163802",
    "tier": "critical",
-   "title": "Contest Gallery 代码注入",
-   "title_zh": "Contest Gallery 代码注入",
-   "summary_zh": "攻击者可向 Contest Gallery 插件注入代码并远程包含执行，影响 35.0.3 之前所有版本",
-   "published": "2027-01-01T14:18:42.440",
+   "title": "D-Link摄像头命令注入RCE",
+   "title_zh": "D-Link摄像头命令注入RCE",
+   "summary_zh": "远程攻击者可经 websKernalParameter 的 Currenttime 参数注入系统命令，控制设备",
+   "published": "2027-01-01T22:19:47.653",
+   "cvss": 10.0,
+   "severity": "CRITICAL",
+   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "epss": null,
+   "epss_percentile": null,
+   "cwe_labels": [
+    "命令注入",
+    "命令注入(RCE)"
+   ],
+   "vuln_class": "RCE",
+   "fame_term": null,
+   "difficulty": "低(远程·免认证)",
+   "products": [],
+   "affected": null,
+   "ghsa_url": null,
+   "refs": [
+    {
+     "label": "参考",
+     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/tree/main/d-link/dcs-932l/1.14.04/DCS932L-F1"
+    },
+    {
+     "label": "参考",
+     "url": "https://raw.githubusercontent.com/ruanyi101/router-firmware-security-advisories/main/d-link/dcs-932l/1.14.04/DCS932L-F1/poc-request.txt"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-163802"
+    }
+   ],
+   "poc": [],
+   "nuclei": false,
+   "patched": null,
+   "kev": false,
+   "kev_due": null,
+   "ransomware": false,
+   "keyword_hit": null,
+   "urgency": "P1 重点关注",
+   "action_zh": "升级至修复固件，关闭公网管理并限制管理口访问",
+   "repro_worthy": "值得",
+   "repro_note": "websKernalParameter 处理 Currenttime 参数触发注入",
+   "impact_scope": "老旧网络摄像头，常暴露公网",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163802",
+   "description": "A vulnerability has been found in D-Link DCS-932L 1.14.04. This impacts the function websKernalParameter of the file /bin/alphapd. Such manipulation of the argument Currenttime leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used."
+  },
+  {
+   "id": "CVE-2026-163799",
+   "tier": "critical",
+   "title": "网络设备命令注入cmd参数",
+   "title_zh": "网络设备命令注入cmd参数",
+   "summary_zh": "可访问接口的攻击者可通过 cmd 参数注入系统命令，导致设备命令执行或失陷",
+   "published": "2027-01-01T21:18:03.117",
    "cvss": 9.9,
    "severity": "CRITICAL",
    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
    "epss": null,
    "epss_percentile": null,
    "cwe_labels": [
-    "代码注入(RCE)"
+    "命令注入",
+    "命令注入(RCE)"
    ],
    "vuln_class": "RCE",
    "fame_term": null,
@@ -45,7 +98,15 @@
    "refs": [
     {
      "label": "参考",
-     "url": "https://patchstack.com/database/wordpress/plugin/contest-gallery/vulnerability/wordpress-contest-gallery-plugin-35-0-3-remote-code-execution-rce-vulnerability?_s_id=cve"
+     "url": "https://github.com/ruanyi101/router-firmware-security-advisories/tree/main/d-link/dap-1360/6.15e.ub01__latest_firmware__eol__also_verified_on_6.08b01/DAP1360-F1"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/cve/CVE-2026-163799"
+    },
+    {
+     "label": "参考",
+     "url": "https://vuldb.com/submit/1174675"
     }
    ],
    "poc": [],
@@ -56,187 +117,49 @@
    "ransomware": false,
    "keyword_hit": null,
    "urgency": "P1 重点关注",
-   "action_zh": "升级 Contest Gallery 至 35.0.3 或更高版本",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "WordPress 站点插件，公网暴露多",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160013",
-   "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Wasiliy Strecker Contest Gallery contest-gallery allows Remote Code Inclusion.This issue affects Contest Gallery: from n/a before 35.0.3."
-  },
-  {
-   "id": "CVE-2026-163905",
-   "tier": "critical",
-   "title": "NocoBase 集合越权访问提权接管",
-   "title_zh": "NocoBase 集合越权访问提权接管",
-   "summary_zh": "普通注册用户可覆盖 targetCollection 参数越权访问其他集合并自授管理员，读取他人信息",
-   "published": "2027-01-01T15:17:32.033",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "授权错误"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/nocobase/nocobase/blob/v2.2.58/packages/core/database/src/repository.ts#L543-L546"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/nocobase/nocobase/commit/b5f353b063741417f868fa45463c423d93c338b3"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/nocobase/nocobase/releases/tag/v2.2.59"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "升级 NocoBase 至 2.2.59；关闭自助注册或收紧集合权限",
+   "action_zh": "隔离设备并排查 cmd 参数，关注厂商修复通告",
    "repro_worthy": "一般",
-   "repro_note": "注册账号后调用 uiSchemaTemplates:get 并注入目标集合覆盖参数提权",
-   "impact_scope": "低代码平台，内网/公网均有部署",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163905",
-   "description": "NocoBase before 2.2.59 contains an incorrect authorization vulnerability in the @nocobase/database Repository that allows authenticated users to access unauthorized collections by supplying a targetCollection or values.__collection override. Attackers with self sign-up accounts can call actions like uiSchemaTemplates:get to read other users' e-mails and roles and grant themselves the admin role."
-  },
-  {
-   "id": "CVE-2027-26730",
-   "tier": "critical",
-   "title": "Cozy-Nest 缺失认证文件读取删除",
-   "title_zh": "Cozy-Nest 缺失认证文件读取删除",
-   "summary_zh": "未授权攻击者向 /cozy-nest/image 传 path 参数可读任意文件，泄露 API/Gradio 凭据并可删文件",
-   "published": "2027-01-01T17:17:41.897",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/Nevysha/Cozy-Nest"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/Nevysha/Cozy-Nest/blob/v2.4.4/scripts/nevysha_cozy_nest.py#L214-L214"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/Nevysha/Cozy-Nest/blob/v2.4.4/scripts/nevysha_cozy_nest.py#L242-L268"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "暂无修复版本；对 /cozy-nest/image 增加认证或限制访问",
-   "repro_worthy": "一般",
-   "repro_note": "未授权 GET/DELETE /cozy-nest/image?path=/proc/self/cmdline 即可",
-   "impact_scope": "AI 绘图前端服务，多内网/公网暴露",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2027-26730",
-   "description": "Cozy-Nest through 2.4.4 contains a missing authentication vulnerability in the get_image and delete_image handlers that allows unauthenticated attackers to read and delete arbitrary files via the path parameter. Attackers can send GET or DELETE requests to /cozy-nest/image to read files like /proc/self/cmdline, disclosing --api-auth and --gradio-auth credentials, or remove files."
-  },
-  {
-   "id": "CVE-2027-26756",
-   "tier": "critical",
-   "title": "Jellyfin MonWUI 插件缺失认证",
-   "title_zh": "Jellyfin MonWUI 插件缺失认证",
-   "summary_zh": "未授权攻击者可访问 JMSFusion 接口修改插件配置并读取文件，影响 3.7.0 及之前版本",
-   "published": "2027-01-01T17:17:42.097",
-   "cvss": 9.8,
-   "severity": "CRITICAL",
-   "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-   "epss": null,
-   "epss_percentile": null,
-   "cwe_labels": [
-    "缺失认证"
-   ],
-   "vuln_class": "未授权访问",
-   "fame_term": null,
-   "difficulty": "低(远程·免认证)",
-   "products": [],
-   "affected": null,
-   "ghsa_url": null,
-   "refs": [
-    {
-     "label": "参考",
-     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin/blob/v3.7.0/Controllers/JMSFusionApiController.cs#L17-L56"
-    },
-    {
-     "label": "参考",
-     "url": "https://github.com/G-grbz/Jellyfin-MonWUI-Plugin/blob/v3.7.0/Controllers/SliderAssetsController.cs#L10-L37"
-    }
-   ],
-   "poc": [],
-   "nuclei": false,
-   "patched": null,
-   "kev": false,
-   "kev_due": null,
-   "ransomware": false,
-   "keyword_hit": null,
-   "urgency": "P1 重点关注",
-   "action_zh": "暂无官方修复；禁用或移除该插件，限制接口访问",
-   "repro_worthy": "不建议",
-   "repro_note": null,
-   "impact_scope": "Jellyfin 第三方插件，公网实例多",
-   "link": "https://nvd.nist.gov/vuln/detail/CVE-2027-26756",
-   "description": "Jellyfin-MonWUI-Plugin (JMSFusion) through 3.7.0 contains a missing authentication vulnerability in JMSFusionApiController and SliderAssetsController that allows unauthenticated attackers to change plugin configuration and read files. Attackers can POST to /Plugins/JMSFusion/Configuration to set ScriptDirectory to root, then read the Jellyfin database via /slider to steal administrator access tokens."
+   "repro_note": "cmd 参数进入系统命令，需先定位受影响网络设备",
+   "impact_scope": "未知网络设备，暴露面待确认",
+   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-163799",
+   "description": "A security vulnerability has been detected in D-Link DAP-1360 6.08b01/6.15E.UB01. The affected element is the function UPGCGI_WebShell of the file /cgi-bin/webupg. The manipulation of the argument cmd leads to os command injection. It is possible to initiate the attack remotely. The exploit has been disclosed publicly and may be used. This vulnerability only affects products that are no longer supported by the maintainer."
   }
  ],
  "media": [],
  "commits": [
   {
-   "repo": "python/cpython",
-   "sha": "18d854f11d5e2810d9eb6cd798ffb5ccc709c19c",
-   "url": "https://github.com/python/cpython/commit/18d854f11d5e2810d9eb6cd798ffb5ccc709c19c",
-   "title": "gh-163410: Fix heap buffer overflow in ctypes/libffi on macOS ARM64 (GH-163773)",
-   "date": "2027-01-01T14:51:34",
+   "repo": "nodejs/node",
+   "sha": "48049acce974761c5e010744369c93a4f99f1e73",
+   "url": "https://github.com/nodejs/node/commit/48049acce974761c5e010744369c93a4f99f1e73",
+   "title": "net: keep maxConnections on worker transfer",
+   "date": "2027-01-01T17:59:43",
    "score": 2,
    "matched": [
-    "缓冲区溢出"
+    "反序列化"
    ],
    "cve": null
   },
   {
-   "repo": "apache/httpd",
-   "sha": "0afc5f782113b268dd777009f23d547ca02d6f43",
-   "url": "https://github.com/apache/httpd/commit/0afc5f782113b268dd777009f23d547ca02d6f43",
-   "title": "mod_xml2enc: Fix a use-after-free of carried-over input, and don't abort when the response body fails part way through (",
-   "date": "2027-01-01T13:21:53",
+   "repo": "phpmyadmin/phpmyadmin",
+   "sha": "b2994026312f35147615d351e62496c554634ba0",
+   "url": "https://github.com/phpmyadmin/phpmyadmin/commit/b2994026312f35147615d351e62496c554634ba0",
+   "title": "Fix POST-only SQL injection via maxPlotLimit in Zoom search",
+   "date": "2027-01-01T15:31:42",
    "score": 2,
    "matched": [
-    "UAF"
+    "注入"
+   ],
+   "cve": null
+  },
+  {
+   "repo": "qemu/qemu",
+   "sha": "8614a9f3517926e7c34acbbadbe6468b60eb8c07",
+   "url": "https://github.com/qemu/qemu/commit/8614a9f3517926e7c34acbbadbe6468b60eb8c07",
+   "title": "hw/audio/sb16: validate restored mixer register index",
+   "date": "2027-01-01T15:13:13",
+   "score": 2,
+   "matched": [
+    "越界读写"
    ],
    "cve": null
   }

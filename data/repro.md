@@ -4,7 +4,7 @@
 > 机器可读版: [`data/repro.json`](https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json)
 > 内网拉取: `git pull` 后读 `data/repro.md`,或 `curl https://raw.githubusercontent.com/evenomn/actions-test/main/data/repro.json`
 
-**更新**: 2027-01-01 17:37 UTC · 共 **447** 条(强烈推荐 74 / 值得 373)
+**更新**: 2027-01-02 02:04 UTC · 共 **448** 条(强烈推荐 74 / 值得 374)
 
 ---
 
@@ -1316,6 +1316,13 @@ PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/C
 复现: 值得 — 未授权发送带服务前缀参数的请求，验证角色校验被绕过 · 影响面: GIS服务中间件，常直接暴露公网
 处置: 升级GeoServer至修复版本，并复核服务级角色配置
 PoC: [Crypto-Cat/geoserver-unauth-rce-poc 37★(有源码)](https://github.com/Crypto-Cat/geoserver-unauth-rce-poc)
+
+### D-Link摄像头命令注入RCE
+[CVE-2026-163802](https://nvd.nist.gov/vuln/detail/CVE-2026-163802) | P1 重点关注 | 视频监控 | CVSS 10.0 | 披露 2027-01-01 | 入库 2027-01-02
+远程攻击者可经 websKernalParameter 的 Currenttime 参数注入系统命令，控制设备
+复现: 值得 — websKernalParameter 处理 Currenttime 参数触发注入 · 影响面: 老旧网络摄像头，常暴露公网
+处置: 升级至修复固件，关闭公网管理并限制管理口访问
+参考: [参考](https://github.com/ruanyi101/router-firmware-security-advisories/tree/main/d-link/dcs-932l/1.14.04/DCS932L-F1) · [参考](https://raw.githubusercontent.com/ruanyi101/router-firmware-security-advisories/main/d-link/dcs-932l/1.14.04/DCS932L-F1/poc-request.txt) · [参考](https://vuldb.com/cve/CVE-2026-163802)
 
 ### Mercury路由器命令行注入RCE
 [CVE-2026-162121](https://nvd.nist.gov/vuln/detail/CVE-2026-162121) | P1 重点关注 | CVSS 10.0 | EPSS 2.8% | 披露 2026-12-30 | 入库 2026-12-31
